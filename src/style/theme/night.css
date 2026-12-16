@@ -1,7 +1,5 @@
-/* Same --md-* tokens as dark mode, just mapped to different roles. */
 [data-theme="night"] {
   --color-bg-input: var(--md-surface-container-high);
-  --color-bg-input-lowest: var(--md-surface-container-lowest);
   --color-bg-base: var(--md-surface-container-lowest);
   --color-bg-ghost: var(--md-surface-container-lowest);
 

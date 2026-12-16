@@ -86,13 +86,6 @@ export function ScreenPokedexHelp(): ReactNode {
             {t("pokedexHelp.searchExamples.singleType.description")}
           </FancyText>
         </Section>
-
-        <Flex gap="small" align="center">
-          <IconBack />
-          <FancyText tag="span" fontSize="large" fontWeight="medium">
-            <FancyLink to="/pokedex/">{t("pokedexHelp.back")}</FancyLink>
-          </FancyText>
-        </Flex>
       </Flex>
     </main>
   );

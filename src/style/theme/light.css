@@ -2,8 +2,7 @@
   --hue-ui: var(--hue-gold);
 
   --color-bg-input: var(--md-surface-container-highest);
-  --color-bg-input-lowest: var(--md-surface-container-lowest);
-  --color-bg-base: var(--md-background);
+  --color-bg-base: var(--md-surface);
   --color-bg-ghost: var(--md-surface-container-lowest);
 
   --color-card-bg: var(--md-surface-container);

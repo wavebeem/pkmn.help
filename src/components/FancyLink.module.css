@@ -24,13 +24,15 @@
   align-items: center;
   justify-content: center;
   gap: var(--padding2);
-  border: 1px solid rgb(from currentColor r g b / 30%);
-  color: var(--color-link);
   border-radius: var(--border-radius-pill);
   padding: var(--padding2) var(--padding3);
   font-weight: var(--label-font-weight);
   letter-spacing: var(--label-letter-spacing);
   min-height: calc(2px + round(up, 2rem, 1px));
+
+  border: 1px transparent;
+  color: var(--color-secondary-container-fg);
+  background: var(--color-secondary-container-bg);
 
   &[data-size="small"] {
     padding: var(--padding1) var(--padding2);

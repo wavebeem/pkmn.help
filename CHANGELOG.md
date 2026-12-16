@@ -21,6 +21,8 @@ A list of user-facing changes to PKMN.help in newest-first order.
   - Notably, Carracosta with Solid Rock was missing from the table in many type
     matchups, due to its effectiveness not being a power of two
 
+- Updated theme to use neutral background colors
+
 ## 2026-10-01
 
 - Outage follow-up
