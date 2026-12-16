@@ -8,7 +8,7 @@
   grid-template-columns: max-content 1fr 7ch 7ch;
   justify-content: center;
   align-items: center;
-  gap: var(--padding0) var(--padding1);
+  gap: 0 var(--padding1);
 
   > * {
     display: contents;

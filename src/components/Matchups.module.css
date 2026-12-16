@@ -26,7 +26,7 @@
   display: grid;
   grid-template-columns: max-content 1fr 7ch;
   align-items: center;
-  gap: 4px;
+  gap: var(--padding1);
   font-variant-numeric: tabular-nums;
 
   :where(th, td) {

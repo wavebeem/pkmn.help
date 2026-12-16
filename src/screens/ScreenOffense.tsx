@@ -231,31 +231,41 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
           <Card size="small">
             <Flex direction="column" gap="large">
               <Flex direction="column" gap="small">
-                <Flex direction="row" gap="medium" align="center">
+                <Flex direction="row" align="center" gap="medium">
                   <FancyLink
+                    size="small"
                     outlined
-                    to="/settings/"
-                    aria-label={t("navigation.settings")}
                     iconOnly
+                    to="/settings/"
+                    aria-label={[
+                      t("navigation.settings"),
+                      versionGroupName,
+                    ].join(", ")}
+                    title={t("navigation.settings")}
                   >
-                    <IconSettings size={24} />
+                    <IconSettings size={16} />
                   </FancyLink>
-                  <FancyText tag="span" fontWeight="normal">
+                  <FancyText tag="div" fontWeight="medium">
                     {versionGroupName}
                   </FancyText>
                 </Flex>
-
-                <Flex align="center" gap="medium">
+                <Flex direction="row" align="center" gap="medium">
                   <FancyLink
+                    size="small"
                     outlined
                     iconOnly
                     to="/offense/coverage/"
-                    aria-label={t("offense.coverage.edit")}
                     title={t("offense.coverage.edit")}
+                    aria-label={[
+                      t("offense.coverage.edit"),
+                      listLengthFormatted,
+                    ].join(", ")}
                   >
-                    <IconEdit size={24} />
-                  </FancyLink>{" "}
-                  ({listLengthFormatted})
+                    <IconEdit size={16} />
+                  </FancyLink>
+                  <FancyText tag="div" fontWeight="medium">
+                    {t("offense.coverage.edit")} ({listLengthFormatted})
+                  </FancyText>
                 </Flex>
               </Flex>
               <DexCoverage

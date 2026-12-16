@@ -5,12 +5,13 @@ import { EmptyState } from "../components/EmptyState";
 import { FancyLink } from "../components/FancyLink";
 import { FancyText } from "../components/FancyText";
 import { Flex } from "../components/Flex";
-import { IconBack } from "../components/icons";
 import { PageTitle } from "../components/PageTitle";
 import { Paginator } from "../components/Paginator";
 import { PlainBadge } from "../components/PlainBadge";
 import { useAppContext } from "../hooks/useAppContext";
+import { useBattleVariant } from "../hooks/useBattleVariant";
 import { useSearch } from "../hooks/useSearch";
+import { useVersionGroup } from "../hooks/useVersionGroup";
 import { MatchupKey, partitionMatchups } from "../misc/data-matchups";
 import {
   AbilityName,
@@ -20,8 +21,6 @@ import {
 } from "../misc/data-types";
 import { formatMonsterNumber } from "../misc/formatMonsterNumber";
 import styles from "./ScreenCoverageList.module.css";
-import { useBattleVariant } from "../hooks/useBattleVariant";
-import { useVersionGroup } from "../hooks/useVersionGroup";
 
 interface CoverageListProps {
   mode: "weakness" | "resistance" | "normal";
@@ -142,15 +141,6 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
             );
           }}
         />
-
-        {items.length > 0 && (
-          <Flex gap="small" align="center">
-            <IconBack />
-            <FancyText tag="span" fontSize="large" fontWeight="medium">
-              <FancyLink to="/offense/">{t("coverage.back")}</FancyLink>
-            </FancyText>
-          </Flex>
-        )}
       </Flex>
     </main>
   );

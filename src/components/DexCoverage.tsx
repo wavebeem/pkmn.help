@@ -79,15 +79,14 @@ export function DexCoverage({
         <tr>
           <td>
             <FancyLink
+              size="small"
               outlined
               iconOnly
               to={`/offense/coverage/weakness/?${params}`}
               aria-label={t(`general.matchupKeys.superEffective`)}
               title={t(`general.matchupKeys.superEffective`)}
             >
-              <Flex inline gap="small" align="center">
-                <IconSuperEffective />
-              </Flex>
+              <IconSuperEffective size={16} />
             </FancyLink>
           </td>
           <td>
@@ -103,15 +102,14 @@ export function DexCoverage({
         <tr>
           <td>
             <FancyLink
+              size="small"
               outlined
               iconOnly
               to={`/offense/coverage/normal/?${params}`}
               aria-label={t(`general.matchupKeys.effective`)}
               title={t(`general.matchupKeys.effective`)}
             >
-              <Flex inline gap="small" align="center">
-                <IconEffective />
-              </Flex>
+              <IconEffective size={16} />
             </FancyLink>
           </td>
           <td>
@@ -127,15 +125,14 @@ export function DexCoverage({
         <tr>
           <td>
             <FancyLink
+              size="small"
               outlined
               iconOnly
               to={`/offense/coverage/resistance/?${params}`}
               aria-label={t(`general.matchupKeys.notVeryEffective`)}
               title={t(`general.matchupKeys.notVeryEffective`)}
             >
-              <Flex inline gap="small" align="center">
-                <IconNotVeryEffective />
-              </Flex>
+              <IconNotVeryEffective size={16} />
             </FancyLink>
           </td>
           <td>
