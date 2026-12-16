@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--padding2);
-  border: 1px solid rgb(from currentColor r g b / 20%);
+  border: 1px solid rgb(from currentColor r g b / 30%);
   color: var(--color-link);
   border-radius: var(--border-radius-pill);
   padding: var(--padding2) var(--padding3);

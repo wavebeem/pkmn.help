@@ -8,7 +8,7 @@
   grid-template-columns: max-content 1fr 7ch 7ch;
   justify-content: center;
   align-items: center;
-  gap: 0 var(--padding1);
+  gap: var(--padding1);
 
   > * {
     display: contents;
@@ -20,7 +20,7 @@
       text-align: right;
       background: var(--color-bg-ghost);
       border-radius: var(--border-radius0);
-      padding: 0px 8px;
+      padding: var(--padding0) var(--padding2);
     }
   }
 }
