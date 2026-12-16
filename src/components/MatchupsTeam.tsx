@@ -1,33 +1,20 @@
 import { clsx } from "clsx";
 import { Fragment, ReactNode, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { clamp } from "../misc/clamp";
-import { BattleVariant, matchupFor } from "../misc/data-matchups";
+import {
+  BattleVariant,
+  effectivenessToMatchupKey,
+  matchupFor,
+  MatchupKey,
+  matchupKeys,
+} from "../misc/data-matchups";
 import { AbilityName, Type, typesForVersionGroup } from "../misc/data-types";
 import { VersionGroup } from "../misc/data-version-groups";
 import { useBrowserSize } from "../misc/useBrowserSize";
 import { Badge } from "./Badge";
 import { CollapsibleSection } from "./CollapsibleSection";
 import { EffectivenessSymbol } from "./EffectivenessSymbol";
-import { MatchupKey, matchupKeys } from "../misc/data-matchups";
 import styles from "./MatchupsTeam.module.css";
-
-function toMatchupKey(eff: number): MatchupKey {
-  let snapped = 0;
-  if (eff > 0) {
-    // Neareset power of two
-    snapped = 2 ** Math.round(Math.log2(eff));
-    // Nobody cares about triple effectiveness really
-    snapped = clamp(snapped, 1 / 4, 4);
-  }
-  if (snapped === 4) return "extremelyEffective";
-  if (snapped === 2) return "superEffective";
-  if (snapped === 1) return "effective";
-  if (snapped === 1 / 2) return "notVeryEffective";
-  if (snapped === 1 / 4) return "mostlyIneffective";
-  if (snapped === 0) return "hasNoEffect";
-  throw new Error("invalid effectiveness");
-}
 
 export interface MatchupsTeamProps {
   battleVariant: BattleVariant;
@@ -67,7 +54,7 @@ export function MatchupsTeam({
         abilityName: abilityList[typeIndex],
         offenseAbilityName: "none",
       });
-      counts[toMatchupKey(eff)]++;
+      counts[effectivenessToMatchupKey(eff)]++;
     }
 
     return { type: genType, counts };
@@ -114,7 +101,12 @@ export function MatchupsTeam({
               <tr>
                 <th className={styles.thCorner}>{t("defense.team.type")}</th>
                 {matchupKeys.map((key) => (
-                  <th key={key} className={styles.thTop}>
+                  <th
+                    key={key}
+                    className={styles.thTop}
+                    aria-label={t(`general.matchupKeys.${key}`)}
+                    title={t(`general.matchupKeys.${key}`)}
+                  >
                     <EffectivenessSymbol value={key} />
                   </th>
                 ))}
@@ -141,7 +133,7 @@ export function MatchupsTeam({
         </div>
       </div>
       <CollapsibleSection
-        heading={t("general.symbolDefinitions.heading")}
+        heading={t("general.matchupKeys.heading")}
         size="small"
       >
         <dl className={styles.symbolMeanings}>
@@ -150,7 +142,7 @@ export function MatchupsTeam({
               <dt>
                 <EffectivenessSymbol value={key} />
               </dt>
-              <dd>{t(`general.symbolDefinitions.${key}`)}</dd>
+              <dd>{t(`general.matchupKeys.${key}`)}</dd>
             </Fragment>
           ))}
         </dl>

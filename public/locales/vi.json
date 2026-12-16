@@ -12,7 +12,6 @@
   },
   "offense": {
     "chooseTypes": "Chọn hệ tấn công",
-    "dealsXTo": "Gây {{ x }} sát thương đến",
     "mode": {
       "combination": "Song hệ",
       "single": "Đơn hệ"
@@ -20,7 +19,6 @@
     "matchups": {
       "summary": {
         "heading": "Tóm tắt số liệu sát thương",
-        "damage": "Sát thương",
         "combinations": {
           "heading": "Tổ hợp đơn/song hệ",
           "empty": "Không có đơn/song hệ nào"
@@ -43,23 +41,11 @@
     },
     "coverage": {
       "heading": "Danh sách khả năng bao phủ của tất cả Pokémon trong Pokédex",
-      "edit": "Sửa danh sách",
-      "weakness": "Các Pokémon yếu",
-      "normal": "Các Pokémon không yếu hay kháng cự",
-      "resistance": "Các Pokémon kháng cự"
+      "edit": "Sửa danh sách"
     },
     "teraPokemon": "Pokémon Tera hóa",
     "coverageList": {
-      "empty": "Không có Pokémon nào hoặc không có hệ được chọn",
-      "weakness": {
-        "heading": "Danh sách các Pokémon yếu"
-      },
-      "normal": {
-        "heading": "Danh sách các Pokémon không yếu hay kháng cự"
-      },
-      "resistance": {
-        "heading": "Danh sách các Pokémon kháng cự"
-      }
+      "empty": "Không có Pokémon nào hoặc không có hệ được chọn"
     }
   },
   "coverage": {
@@ -92,12 +78,10 @@
       "exported": "Xuất tệp các hình dạng Pokémon mặc định",
       "reset": "Load các hình dạng Pokémon mặc định",
       "errored": "Lỗi tải CSV. Bạn đừng thay đổi tiêu đề."
-    },
-    "back": "Quay lại trang Tấn Công"
+    }
   },
   "defense": {
     "chooseTypes": "Chọn hệ (tối đa hai, ba nếu điều chỉnh cài đặt)",
-    "takesXFrom": "Nhận {{ x }} sát thương từ",
     "chooseAbility": "Chọn Đặc Tính",
     "chooseTeraType": "Chọn hệ tera",
     "abilityNames": {
@@ -218,8 +202,7 @@
         "query": "co trong",
         "description": "Tìm kiếm các Pokémon chỉ thuộc hệ Cỏ và không hệ thứ hai nào khác (ví dụ: Tangela, Chikorita, Lilligant)."
       }
-    },
-    "back": "Quay lại trang Pokédex"
+    }
   },
   "about": {
     "easterEgg": {

@@ -1,13 +1,14 @@
 import { ReactNode } from "react";
 import { MatchupKey } from "../misc/data-matchups";
 import {
-  IconImmune,
-  IconNeutral,
-  IconResist,
-  IconResist2,
-  IconWeak,
-  IconWeak2,
+  IconHasNoEffect,
+  IconEffective,
+  IconNotVeryEffective,
+  IconMostlyIneffective,
+  IconSuperEffective,
+  IconExtremelyEffective,
 } from "./icons";
+import { assertNever } from "../misc/assertNever";
 
 export function EffectivenessSymbol({
   value,
@@ -16,18 +17,18 @@ export function EffectivenessSymbol({
 }): ReactNode {
   switch (value) {
     default:
-      return "???";
+      assertNever(value);
     case "extremelyEffective":
-      return <IconWeak2 />;
+      return <IconExtremelyEffective />;
     case "superEffective":
-      return <IconWeak />;
+      return <IconSuperEffective />;
     case "effective":
-      return <IconNeutral />;
+      return <IconEffective />;
     case "notVeryEffective":
-      return <IconResist />;
+      return <IconNotVeryEffective />;
     case "mostlyIneffective":
-      return <IconResist2 />;
+      return <IconMostlyIneffective />;
     case "hasNoEffect":
-      return <IconImmune />;
+      return <IconHasNoEffect />;
   }
 }

@@ -12,7 +12,6 @@
   },
   "offense": {
     "chooseTypes": "選擇招式屬性",
-    "dealsXTo": "造成 {{ x }} 傷害",
     "mode": {
       "combination": "雙屬性",
       "single": "單屬性"
@@ -20,7 +19,6 @@
     "matchups": {
       "summary": {
         "heading": "相剋結果總覽",
-        "damage": "傷害倍率",
         "combinations": {
           "heading": "屬性組合",
           "empty": "無"
@@ -43,23 +41,11 @@
     },
     "coverage": {
       "heading": "寶可夢圖鑑涵蓋範圍",
-      "edit": "編輯列表",
-      "weakness": "弱點",
-      "normal": "正常",
-      "resistance": "減傷"
+      "edit": "編輯列表"
     },
     "teraPokemon": "太晶寶可夢",
     "coverageList": {
-      "empty": "未找到寶可夢或未選擇屬性",
-      "weakness": {
-        "heading": "弱點寶可夢列表"
-      },
-      "normal": {
-        "heading": "效果正常寶可夢列表"
-      },
-      "resistance": {
-        "heading": "減傷寶可夢列表"
-      }
+      "empty": "未找到寶可夢或未選擇屬性"
     }
   },
   "coverage": {
@@ -92,12 +78,10 @@
       "exported": "匯出了預設的寶可夢種類",
       "reset": "載入了預設的寶可夢種類",
       "errored": "載入 CSV 時出錯。不要更改表格標題名稱。"
-    },
-    "back": "返回攻擊"
+    }
   },
   "defense": {
     "chooseTypes": "選擇屬性",
-    "takesXFrom": "承受 {{ x }} 傷害屬性",
     "chooseAbility": "選擇特性",
     "chooseTeraType": "選擇太晶屬性",
     "abilityNames": {
@@ -218,8 +202,7 @@
         "query": "草 無",
         "description": "搜尋僅具有草屬性的寶可夢，沒有第二屬性（例如，蔓藤怪，菊草葉，裙兒小姐）。"
       }
-    },
-    "back": "返回寶可夢圖鑑"
+    }
   },
   "about": {
     "easterEgg": {

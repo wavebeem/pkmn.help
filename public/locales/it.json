@@ -12,7 +12,6 @@
   },
   "offense": {
     "chooseTypes": "Scegli i tipi",
-    "dealsXTo": "Infligge {{ x }} a",
     "mode": {
       "combination": "Doppio",
       "single": "Singolo"
@@ -20,7 +19,6 @@
     "matchups": {
       "summary": {
         "heading": "Riassunto del matchup",
-        "damage": "Danno",
         "combinations": {
           "heading": "Combinazioni",
           "empty": "Nessun tipo"
@@ -43,23 +41,11 @@
     },
     "coverage": {
       "heading": "Copertura debolezze",
-      "edit": "Modifica elenco",
-      "weakness": "Debole",
-      "normal": "Normale",
-      "resistance": "Resistente"
+      "edit": "Modifica elenco"
     },
     "teraPokemon": "Teracristal",
     "coverageList": {
-      "empty": "Nessun Pokémon trovato o nessun tipo selezionato",
-      "weakness": {
-        "heading": "Elenco della copertura debolezze"
-      },
-      "normal": {
-        "heading": "Elenco della copertura efficacia normale"
-      },
-      "resistance": {
-        "heading": "Elenco della copertura resistenze"
-      }
+      "empty": "Nessun Pokémon trovato o nessun tipo selezionato"
     }
   },
   "coverage": {
@@ -92,12 +78,10 @@
       "exported": "Forme Pokémon predefinite esportate",
       "reset": "Forme Pokémon predefinite caricate",
       "errored": "Errore nel caricamento del CSV. Non cambiare nomi alle intestazioni."
-    },
-    "back": "Torna all'offensiva"
+    }
   },
   "defense": {
     "chooseTypes": "Scegli i tipi",
-    "takesXFrom": "Subisce {{ x }} da",
     "chooseAbility": "Scegli un'abilità",
     "chooseTeraType": "Scegli il tipo di tera",
     "abilityNames": {
@@ -218,8 +202,7 @@
         "query": "erba nessuno",
         "description": "Cerca i Pokémon che hanno solo il tipo erba, senza tipo secondario (es: Tangela, Chikorita)."
       }
-    },
-    "back": "Torna al Pokédex"
+    }
   },
   "about": {
     "easterEgg": {

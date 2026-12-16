@@ -7,7 +7,6 @@
   },
   "offense": {
     "chooseTypes": "複数のタイプを選択",
-    "dealsXTo": "{{ x }}を与える",
     "abilities": {
       "choose": "特性を選択"
     },
@@ -21,23 +20,11 @@
     },
     "coverage": {
       "heading": "ポケモン図鑑内のタイプ相性",
-      "edit": "リストを編集",
-      "weakness": "ばつぐん",
-      "normal": "普通",
-      "resistance": "耐性"
+      "edit": "リストを編集"
     },
     "teraPokemon": "テラスタルポケモン",
     "coverageList": {
-      "empty": "ポケモンが見つからないか、タイプが未選択です。",
-      "weakness": {
-        "heading": "弱点カバーリスト"
-      },
-      "normal": {
-        "heading": "普通カバーリスト"
-      },
-      "resistance": {
-        "heading": "抵抗カバーリスト"
-      }
+      "empty": "ポケモンが見つからないか、タイプが未選択です。"
     }
   },
   "coverage": {
@@ -70,11 +57,9 @@
       "exported": "デフォルトのポケモンのすがたを書き出した",
       "reset": "デフォルトのポケモンのすがたを読み込んだ",
       "errored": "CSV読み込みエラー。ヘッダーの名前を変えないでください"
-    },
-    "back": "こうげきに戻る"
+    }
   },
   "defense": {
-    "takesXFrom": "{{ x }}を受ける",
     "chooseAbility": "特性",
     "chooseTeraType": "テラスタイプ",
     "abilityNames": {
@@ -189,8 +174,7 @@
         "query": "くさ　なし",
         "description": "くさタイプだけをもち、2つ目のタイプを持たないポケモンを検索する。(例モンジャラ、チコリータ)"
       }
-    },
-    "back": "ポケモンずかんにもどる"
+    }
   },
   "more": {
     "contact": {

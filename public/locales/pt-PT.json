@@ -12,7 +12,6 @@
   },
   "offense": {
     "chooseTypes": "Escolher tipos de ataque",
-    "dealsXTo": "Causa {{ x }} de dano a",
     "mode": {
       "combination": "Duo",
       "single": "Singular"
@@ -20,7 +19,6 @@
     "matchups": {
       "summary": {
         "heading": "Resumo da partida",
-        "damage": "Dano",
         "combinations": {
           "heading": "Combinações",
           "empty": "Sem tipos"
@@ -43,23 +41,11 @@
     },
     "coverage": {
       "heading": "Cobertura da Pokédex",
-      "edit": "Editar lista",
-      "weakness": "Fraco",
-      "normal": "Neutro",
-      "resistance": "Resistente"
+      "edit": "Editar lista"
     },
     "teraPokemon": "Pokémon Tera",
     "coverageList": {
-      "empty": "Nenhum Pokémon encontrado ou nenhum tipo selecionado",
-      "weakness": {
-        "heading": "Lista de cobertura de fraquezas"
-      },
-      "normal": {
-        "heading": "Lista de coberturas com eficácia neutra"
-      },
-      "resistance": {
-        "heading": "Lista de cobertura de resistências"
-      }
+      "empty": "Nenhum Pokémon encontrado ou nenhum tipo selecionado"
     }
   },
   "coverage": {
@@ -92,12 +78,10 @@
       "exported": "Formas de Pokémon predefinidas exportadas",
       "reset": "Formas de Pokémon predefinidas carregadas",
       "errored": "Erro ao carregar CSV. Não alterar os nomes dos cabeçalhos."
-    },
-    "back": "Voltar a ataque"
+    }
   },
   "defense": {
     "chooseTypes": "Escolher tipos",
-    "takesXFrom": "Recebe {{ x }} de",
     "chooseAbility": "Escolher habilidade",
     "chooseTeraType": "Selecionar o tipo de tera",
     "abilityNames": {
@@ -218,8 +202,7 @@
         "query": "relva nenhum",
         "description": "Pesquisar por Pokémons que sejam apenas do tipo erva, sem 2º tipo (por exemplo, Tangela, Chikorita, Lilligant)."
       }
-    },
-    "back": "Voltar à Pokédex"
+    }
   },
   "about": {
     "easterEgg": {

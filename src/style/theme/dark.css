@@ -7,7 +7,6 @@
   --color-bg-ghost: var(--md-surface-container-lowest);
 
   --color-card-bg: var(--md-surface-container);
-  --color-card-highlight: var(--md-surface-container-high);
 
   --color-primary: var(--md-on-surface);
   --color-secondary: var(--md-on-surface-variant);
@@ -21,11 +20,9 @@
   --color-header-fg: var(--md-on-primary-container);
 
   --color-tabs-base: var(--md-surface-container);
-  --color-tabs-highlight: var(--md-surface-container-high);
   --color-tabs-text: var(--md-on-surface);
 
   --color-sidebar-base: var(--md-surface-container);
-  --color-sidebar-highlight: var(--md-surface-container-highest);
   --color-sidebar-text: var(--md-on-surface);
 
   --color-nav-selected-bg: var(--md-secondary);

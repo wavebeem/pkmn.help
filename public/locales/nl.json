@@ -7,26 +7,13 @@
   },
   "offense": {
     "chooseTypes": "Kies Types",
-    "dealsXTo": "Deelt {{ x }} schade aan",
     "coverage": {
       "heading": "Pokédex overschaduwing",
-      "edit": "Bewerk lijst",
-      "weakness": "Zwak",
-      "normal": "Normaal",
-      "resistance": "Weerstand"
+      "edit": "Bewerk lijst"
     },
     "teraPokemon": "Tera Pokémon",
     "coverageList": {
-      "empty": "Geen Pokémon gevonden of geen types geselecteerd",
-      "weakness": {
-        "heading": "Zwakte Overschaduwingslijst"
-      },
-      "normal": {
-        "heading": "Normale Overschaduwingslijst"
-      },
-      "resistance": {
-        "heading": "Weerstandige Overschaduwingslijst"
-      }
+      "empty": "Geen Pokémon gevonden of geen types geselecteerd"
     }
   },
   "coverage": {
@@ -59,11 +46,9 @@
       "exported": "Geëxporteerde standaard Pokémonvormen",
       "reset": "Geladen standaard Pokémonvormen",
       "errored": "Error met het laden van CSV. Verander kopnamen niet."
-    },
-    "back": "Terug naar offensief"
+    }
   },
   "defense": {
-    "takesXFrom": "Krijgt {{ x }} van",
     "chooseAbility": "Kies vaardigheid",
     "chooseTeraType": "Kies tera type",
     "abilityNames": {
@@ -175,8 +160,7 @@
         "query": "gras geen",
         "description": "Zoekt op Pokémon die alleen gras type zijn, geen 2e type (bijv. Tangela, Chikorita, Lilligant)."
       }
-    },
-    "back": "Terug naar Pokédex"
+    }
   },
   "more": {
     "contact": {

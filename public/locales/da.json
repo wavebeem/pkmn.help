@@ -7,21 +7,12 @@
   },
   "offense": {
     "chooseTypes": "Vælg typer/type",
-    "dealsXTo": "Skader {{ x }} til",
     "coverage": {
       "heading": "Pokédex dækning",
-      "edit": "Rediger listen",
-      "weakness": "Svag",
-      "resistance": "Resistent"
+      "edit": "Rediger listen"
     },
     "coverageList": {
-      "empty": "Ingen Pokèmon blev fundet eller ingen typer valgt",
-      "weakness": {
-        "heading": "Liste der dækker over svagheder"
-      },
-      "resistance": {
-        "heading": "Liste der dækker over resistens"
-      }
+      "empty": "Ingen Pokèmon blev fundet eller ingen typer valgt"
     }
   },
   "coverage": {
@@ -54,11 +45,9 @@
       "exported": "Eksporterede standard Pokémon former",
       "reset": "Loadede standard Pokémon",
       "errored": "Fejl ved loading af CSV. Ændre ikke sidehoved navne"
-    },
-    "back": "Tilbage til Angreb"
+    }
   },
   "defense": {
-    "takesXFrom": "Tager {{ x }} Fra",
     "abilityNames": {
       "filter": "Filter",
       "tera_shell": "Tera Shell",
@@ -143,8 +132,7 @@
         "query": "Gras ingen",
         "description": "Søg efter Pokémon der kun er gras typer, ingen anden type (Fx Tangela, Chikorita, Lilligant)"
       }
-    },
-    "back": "Gå tilbage til Pokédexet"
+    }
   },
   "more": {
     "contact": {

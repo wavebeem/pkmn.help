@@ -14,12 +14,14 @@ export interface FlexProps extends HTMLAttributes<HTMLDivElement> {
   padding?: "small" | "medium" | "large";
   paddingX?: "small" | "medium" | "large";
   paddingY?: "small" | "medium" | "large";
+  inline?: boolean;
 }
 
 export function Flex({
   hidden = false,
   className,
-  tag: Tag = "div",
+  inline = false,
+  tag: Tag = inline ? "span" : "div",
   flex,
   direction = "row",
   wrap = false,
@@ -44,6 +46,7 @@ export function Flex({
       data-padding={padding}
       data-padding-x={paddingX}
       data-padding-y={paddingY}
+      data-inline={inline}
       {...props}
     />
   );

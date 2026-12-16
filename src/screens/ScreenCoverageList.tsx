@@ -11,7 +11,7 @@ import { Paginator } from "../components/Paginator";
 import { PlainBadge } from "../components/PlainBadge";
 import { useAppContext } from "../hooks/useAppContext";
 import { useSearch } from "../hooks/useSearch";
-import { partitionMatchups } from "../misc/data-matchups";
+import { MatchupKey, partitionMatchups } from "../misc/data-matchups";
 import {
   AbilityName,
   SpecialMove,
@@ -48,6 +48,12 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
     specialMoves: moves,
   });
   const items = partitionedMatchups[mode];
+  const matchup: MatchupKey =
+    mode === "weakness"
+      ? "superEffective"
+      : mode === "normal"
+        ? "effective"
+        : "notVeryEffective";
   return (
     <main className="center content-wide">
       <Flex
@@ -56,14 +62,7 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
         gap="large"
         padding="large"
       >
-        <PageTitle title={t(`offense.coverageList.${mode}.heading`)} />
-
-        <Flex gap="small" align="center">
-          <IconBack />
-          <FancyText tag="span" fontSize="large" fontWeight="medium">
-            <FancyLink to="/offense/">{t("coverage.back")}</FancyLink>
-          </FancyText>
-        </Flex>
+        <PageTitle title={t(`general.matchupKeys.${matchup}`)} />
 
         {types.length > 0 && (
           <Flex wrap gap="medium">

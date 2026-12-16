@@ -76,32 +76,35 @@ function createStarPoints(): string {
   }).join(" ");
 }
 
-export const IconWeak2 = createLucideIcon("IconWeak2", [
+export const IconExtremelyEffective = createLucideIcon(
+  "IconExtremelyEffective",
   [
-    "polygon",
-    {
-      points: createStarPoints(),
-      fill: "currentColor",
-      stroke: "none",
-      key: "1",
-    },
+    [
+      "polygon",
+      {
+        points: createStarPoints(),
+        fill: "currentColor",
+        stroke: "none",
+        key: "1",
+      },
+    ],
   ],
-]);
+);
 
-export const IconWeak = createLucideIcon("IconWeak", [
+export const IconSuperEffective = createLucideIcon("IconSuperEffective", [
   ["circle", { cx: "12", cy: "12", r: "9", key: "1" }],
   ["circle", { cx: "12", cy: "12", r: "4.5", key: "2" }],
 ]);
 
-export const IconNeutral = createLucideIcon("IconNeutral", [
+export const IconEffective = createLucideIcon("IconEffective", [
   ["circle", { cx: "12", cy: "12", r: "9", key: "1" }],
 ]);
 
-export const IconResist = createLucideIcon("IconResist", [
+export const IconNotVeryEffective = createLucideIcon("IconNotVeryEffective", [
   ["polygon", { points: "12 4 21 19 3 19", strokeLinejoin: "miter", key: "1" }],
 ]);
 
-export const IconResist2 = createLucideIcon("IconResist2", [
+export const IconMostlyIneffective = createLucideIcon("IconMostlyIneffective", [
   [
     "polygon",
     {
@@ -113,7 +116,7 @@ export const IconResist2 = createLucideIcon("IconResist2", [
   ],
 ]);
 
-export const IconImmune = createLucideIcon("IconImmune", [
+export const IconHasNoEffect = createLucideIcon("IconHasNoEffect", [
   ["path", { d: "M18 6 6 18", strokeLinecap: "square", key: "1" }],
   ["path", { d: "m6 6 12 12", strokeLinecap: "square", key: "2" }],
 ]);

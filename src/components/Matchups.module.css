@@ -24,7 +24,7 @@
   width: 100%;
 
   display: grid;
-  grid-template-columns: 7ch 1fr 7ch;
+  grid-template-columns: max-content 1fr 7ch;
   align-items: center;
   gap: 4px;
   font-variant-numeric: tabular-nums;
@@ -39,7 +39,7 @@
     font-size: var(--font-size0);
   }
 
-  :where(tbody, thead, tr) {
+  :where(tbody, thead, tfoot, tr) {
     display: contents;
   }
 }

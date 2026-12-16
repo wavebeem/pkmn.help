@@ -6,7 +6,10 @@ import { characters } from "../misc/characters";
 import {
   BattleVariant,
   defensiveMatchups,
+  effectivenessToMatchupKey,
   GroupedMatchups,
+  matchupKeys,
+  matchupKeyToEffectiveness,
   offensiveMatchups,
 } from "../misc/data-matchups";
 import { AbilityName, SpecialMove, Type } from "../misc/data-types";
@@ -22,6 +25,7 @@ import { IconAdd } from "./icons";
 import styles from "./Matchups.module.css";
 import { Meter } from "./Meter";
 import { PlainBadge } from "./PlainBadge";
+import { EffectivenessSymbol } from "./EffectivenessSymbol";
 
 interface MatchupsProps {
   kind: "offense-single" | "offense-combination" | "defense";
@@ -93,24 +97,22 @@ export function Matchups({
 
             <Card size="small">
               <table className={styles.offenseSummary}>
-                <thead>
-                  <tr>
-                    <th>{t("offense.matchups.summary.damage")}</th>
-                    <th>
-                      {t("offense.matchups.summary.combinations.heading")} (
-                      {matchups.matchups.length})
-                    </th>
-                    <th />
-                  </tr>
-                </thead>
                 <tbody>
-                  {effs.map((eff, i) => {
+                  {matchupKeys.map((m, i) => {
+                    const eff = matchupKeyToEffectiveness(m);
                     return (
                       <tr key={i}>
-                        <td className={styles.tableNumber}>
-                          {formatEffectiveness(eff, i18n.languages)}
+                        <td
+                          className={styles.tableIcon}
+                          aria-label={t(`general.matchupKeys.${m}`)}
+                          title={t(`general.matchupKeys.${m}`)}
+                        >
+                          <Flex align="center" justify="flex-start">
+                            <EffectivenessSymbol value={m} />
+                          </Flex>
                         </td>
-                        <td>
+
+                        <td aria-hidden="true">
                           <Meter
                             value={matchups.typesFor(eff).length}
                             max={matchups.matchups.length}
@@ -130,6 +132,10 @@ export function Matchups({
                 </tbody>
               </table>
             </Card>
+            <FancyText tag="div" fontSize="small" textAlign="right">
+              {t("offense.matchups.summary.combinations.heading")} (
+              {matchups.matchups.length})
+            </FancyText>
           </Flex>
 
           <Flex direction="column" gap="small">
@@ -141,10 +147,7 @@ export function Matchups({
                 const list = matchups.matchups.filter(
                   (m) => m.effectiveness === eff,
                 );
-                const effectivenessDisplay = formatEffectiveness(
-                  eff,
-                  i18n.languages,
-                );
+                const effCat = effectivenessToMatchupKey(eff);
                 return (
                   <CollapsibleSection
                     size="small"
@@ -153,11 +156,10 @@ export function Matchups({
                     key={`${eff}-${i}`}
                     heading={
                       <Flex>
-                        <div>
-                          {t("offense.dealsXTo", {
-                            x: effectivenessDisplay,
-                          })}
-                        </div>
+                        <Flex gap="medium">
+                          <EffectivenessSymbol value={effCat} />
+                          <div>{t(`general.matchupKeys.${effCat}`)}</div>
+                        </Flex>
                         <div>&nbsp;&nbsp;</div>
                         <Flex flex="auto" />
                         <div>{matchups.typesFor(eff).length}</div>
@@ -216,15 +218,14 @@ export function Matchups({
             return null;
           }
           const eff = list[0].effectiveness;
-          const effectivenessDisplay = formatEffectiveness(eff, i18n.languages);
+          const effCat = effectivenessToMatchupKey(eff);
           return (
             <Flex direction="column" gap="medium" key={i}>
               <FancyText tag="h2" fontWeight="medium" fontSize="large">
-                {/* TODO... */}
-                {/* <EffectivenessSymbol value="1" /> */}
-                {kind === "offense-single"
-                  ? t("offense.dealsXTo", { x: effectivenessDisplay })
-                  : t("defense.takesXFrom", { x: effectivenessDisplay })}
+                <Flex gap="medium" align="center">
+                  <EffectivenessSymbol value={effCat} />
+                  {t(`general.matchupKeys.${effCat}`)}
+                </Flex>
               </FancyText>
               <div
                 className={clsx(styles.grid)}

@@ -8,6 +8,7 @@ export interface FancyLinkProps extends LinkProps {
   outlined?: true;
   iconOnly?: boolean;
   external?: boolean;
+  block?: boolean;
 }
 
 // Anything that resolves to a different origin than the current page (other

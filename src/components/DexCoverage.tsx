@@ -14,6 +14,12 @@ import { Meter } from "./Meter";
 import { Spinner } from "./Spinner";
 import { ReactNode } from "react";
 import { VersionGroup } from "../misc/data-version-groups";
+import { EffectivenessSymbol } from "./EffectivenessSymbol";
+import {
+  IconEffective,
+  IconNotVeryEffective,
+  IconSuperEffective,
+} from "./icons";
 
 interface DexCoverageProps {
   battleVariant: BattleVariant;
@@ -78,12 +84,16 @@ export function DexCoverage({
             background="var(--color-bg-base)"
           />
           <Flex gap="medium">
-            <div>
-              {getPercent(weak.length)}%{" "}
-              <FancyLink to={`/offense/coverage/weakness/?${params}`}>
-                {t("offense.coverage.weakness")}
-              </FancyLink>
-            </div>
+            <span>{getPercent(weak.length)}% </span>
+            <FancyLink
+              underline="always"
+              to={`/offense/coverage/weakness/?${params}`}
+            >
+              <Flex inline gap="small" align="center">
+                <IconSuperEffective width={16} height={16} />
+                <span>{t(`general.matchupKeys.superEffective`)}</span>
+              </Flex>
+            </FancyLink>
             <Flex flex="auto" />
             <FancyText tag="div" textAlign="right">
               ({weak.length.toLocaleString(i18n.languages)})
@@ -98,12 +108,18 @@ export function DexCoverage({
             background="var(--color-bg-base)"
           />
           <Flex gap="medium">
-            <div>
+            <Flex gap="medium">
               {getPercent(normal.length)}%{" "}
-              <FancyLink to={`/offense/coverage/normal/?${params}`}>
-                {t("offense.coverage.normal")}
+              <FancyLink
+                underline="always"
+                to={`/offense/coverage/normal/?${params}`}
+              >
+                <Flex inline gap="small" align="center">
+                  <IconEffective width={16} height={16} />
+                  <span>{t(`general.matchupKeys.effective`)}</span>
+                </Flex>
               </FancyLink>
-            </div>
+            </Flex>
             <Flex flex="auto" />
             <FancyText tag="div" textAlign="right">
               ({normal.length.toLocaleString(i18n.languages)})
@@ -118,12 +134,18 @@ export function DexCoverage({
             background="var(--color-bg-base)"
           />
           <Flex gap="medium">
-            <div>
+            <Flex gap="medium">
               {getPercent(resist.length)}%{" "}
-              <FancyLink to={`/offense/coverage/resistance/?${params}`}>
-                {t("offense.coverage.resistance")}
+              <FancyLink
+                underline="always"
+                to={`/offense/coverage/resistance/?${params}`}
+              >
+                <Flex inline gap="small" align="center">
+                  <IconNotVeryEffective width={16} height={16} />
+                  <span>{t(`general.matchupKeys.notVeryEffective`)}</span>
+                </Flex>
               </FancyLink>
-            </div>
+            </Flex>
             <Flex flex="auto" />
             <FancyText tag="div" textAlign="right">
               ({resist.length.toLocaleString(i18n.languages)})

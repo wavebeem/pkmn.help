@@ -12,7 +12,6 @@
   },
   "offense": {
     "chooseTypes": "Typen auswählen",
-    "dealsXTo": "Richtet {{ x }} Schaden an bei",
     "mode": {
       "combination": "Kombination",
       "single": "Einzeln"
@@ -20,7 +19,6 @@
     "matchups": {
       "summary": {
         "heading": "Zusammenfassung der Paarungen",
-        "damage": "Schaden",
         "combinations": {
           "heading": "Kombinationen",
           "empty": "Keine Typen"
@@ -43,23 +41,11 @@
     },
     "coverage": {
       "heading": "Pokédex-Abdeckung",
-      "edit": "Liste bearbeiten",
-      "weakness": "Sehr effektiv",
-      "normal": "Normal effektiv",
-      "resistance": "Nicht sehr effektiv"
+      "edit": "Liste bearbeiten"
     },
     "teraPokemon": "Terakristall-Pokémon",
     "coverageList": {
-      "empty": "Keine Pokémon gefunden oder keine Typen ausgewählt",
-      "weakness": {
-        "heading": "Schwächen-Abdeckungsliste"
-      },
-      "normal": {
-        "heading": "Neutrale Effektivitäts-Abdeckungsliste"
-      },
-      "resistance": {
-        "heading": "Resistenzen-Abdeckungsliste"
-      }
+      "empty": "Keine Pokémon gefunden oder keine Typen ausgewählt"
     }
   },
   "coverage": {
@@ -92,12 +78,10 @@
       "exported": "Standard-Pokémon-Formen exportiert",
       "reset": "Standard-Pokémon-Formen geladen",
       "errored": "Fehler beim Laden der CSV. Ändere keine Kopfzeilennamen."
-    },
-    "back": "Zurück zum Angriff"
+    }
   },
   "defense": {
     "chooseTypes": "Verteidigende Typen auswählen",
-    "takesXFrom": "Erhält {{ x }} Schaden von",
     "chooseAbility": "Fähigkeit auswählen",
     "chooseTeraType": "Tera-Typ auswählen",
     "abilityNames": {
@@ -218,8 +202,7 @@
         "query": "Pflanze Kein",
         "description": "Suche nach Pokémon, die nur vom Typ Pflanze sind und keinen Zweittyp besitzen (z. B. Tangela, Endivie, Dressella)."
       }
-    },
-    "back": "Zurück zum Pokédex"
+    }
   },
   "about": {
     "easterEgg": {
