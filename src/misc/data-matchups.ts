@@ -10,6 +10,7 @@ import {
   typesForVersionGroup,
 } from "./data-types";
 import { VersionGroup } from "./data-version-groups";
+import { ItemOf } from "./util";
 
 export const battleVariants = ["regular", "inverse_battle"] as const;
 export type BattleVariant = (typeof battleVariants)[number];
@@ -557,3 +558,13 @@ export function defensiveMatchups({
   });
   return new GroupedMatchups(matchups);
 }
+export const matchupKeys = [
+  "extremelyEffective",
+  "superEffective",
+  "effective",
+  "notVeryEffective",
+  "mostlyIneffective",
+  "hasNoEffect",
+] as const;
+
+export type MatchupKey = ItemOf<typeof matchupKeys>;

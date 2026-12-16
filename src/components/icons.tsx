@@ -1,3 +1,5 @@
+import { createLucideIcon } from "lucide-react";
+
 export {
   // Gender select
   VenusAndMars as IconGender,
@@ -51,3 +53,67 @@ export {
   // Who's that Pokémon?
   Dices as IconRandom,
 } from "lucide-react";
+
+const phi = (1 + Math.sqrt(5)) / 2;
+
+// Rotate an angle around the center of a two different circles, plotting points
+// evenly. This makes the points a star! An inner radius factor of 1 gives the
+// "perfect" star, but we want ours to look a little thicker.
+function createStarPoints(): string {
+  // Center of the viewBox="0 0 24 24"
+  const cx = 12;
+  const cy = 12;
+  // Don't go all the way to the edge of the viewbox
+  const radius = 10;
+  const innerRadiusFactor = 1.25;
+  const innerRadius = (radius / phi ** 2) * innerRadiusFactor;
+  return Array.from({ length: 5 * 2 }, (_, i) => {
+    const r = i % 2 === 0 ? radius : innerRadius;
+    const angle = (Math.PI / 5) * i - Math.PI / 2;
+    const x = (cx + r * Math.cos(angle)).toFixed(2);
+    const y = (cy + r * Math.sin(angle)).toFixed(2);
+    return `${x} ${y}`;
+  }).join(" ");
+}
+
+export const IconWeak2 = createLucideIcon("IconWeak2", [
+  [
+    "polygon",
+    {
+      points: createStarPoints(),
+      fill: "currentColor",
+      stroke: "none",
+      key: "1",
+    },
+  ],
+]);
+
+export const IconWeak = createLucideIcon("IconWeak", [
+  ["circle", { cx: "12", cy: "12", r: "9", key: "1" }],
+  ["circle", { cx: "12", cy: "12", r: "4.5", key: "2" }],
+]);
+
+export const IconNeutral = createLucideIcon("IconNeutral", [
+  ["circle", { cx: "12", cy: "12", r: "9", key: "1" }],
+]);
+
+export const IconResist = createLucideIcon("IconResist", [
+  ["polygon", { points: "12 4 21 19 3 19", strokeLinejoin: "miter", key: "1" }],
+]);
+
+export const IconResist2 = createLucideIcon("IconResist2", [
+  [
+    "polygon",
+    {
+      points: "3 5 21 5 12 20",
+      fill: "currentColor",
+      stroke: "none",
+      key: "1",
+    },
+  ],
+]);
+
+export const IconImmune = createLucideIcon("IconImmune", [
+  ["path", { d: "M18 6 6 18", strokeLinecap: "square", key: "1" }],
+  ["path", { d: "m6 6 12 12", strokeLinecap: "square", key: "2" }],
+]);

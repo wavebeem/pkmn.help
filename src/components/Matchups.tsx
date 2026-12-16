@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import { Fragment, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useMediaQuery } from "usehooks-ts";
 import { characters } from "../misc/characters";
 import {
   BattleVariant,
@@ -9,6 +10,7 @@ import {
   offensiveMatchups,
 } from "../misc/data-matchups";
 import { AbilityName, SpecialMove, Type } from "../misc/data-types";
+import { VersionGroup } from "../misc/data-version-groups";
 import { Badge } from "./Badge";
 import { Card } from "./Card";
 import { CollapsibleSection } from "./CollapsibleSection";
@@ -20,8 +22,6 @@ import { IconAdd } from "./icons";
 import styles from "./Matchups.module.css";
 import { Meter } from "./Meter";
 import { PlainBadge } from "./PlainBadge";
-import { useMediaQuery } from "usehooks-ts";
-import { VersionGroup } from "../misc/data-version-groups";
 
 interface MatchupsProps {
   kind: "offense-single" | "offense-combination" | "defense";
@@ -152,19 +152,17 @@ export function Matchups({
                     // different groups
                     key={`${eff}-${i}`}
                     heading={
-                      <FancyText tag="h3" fontWeight="normal" fontSize="medium">
-                        <Flex>
-                          <div>
-                            {t("offense.dealsXTo", {
-                              x: effectivenessDisplay,
-                            })}
-                          </div>
-                          <div>&nbsp;&nbsp;</div>
-                          <Flex flex="auto" />
-                          <div>{matchups.typesFor(eff).length}</div>
-                          <div>&nbsp;&nbsp;</div>
-                        </Flex>
-                      </FancyText>
+                      <Flex>
+                        <div>
+                          {t("offense.dealsXTo", {
+                            x: effectivenessDisplay,
+                          })}
+                        </div>
+                        <div>&nbsp;&nbsp;</div>
+                        <Flex flex="auto" />
+                        <div>{matchups.typesFor(eff).length}</div>
+                        <div>&nbsp;&nbsp;</div>
+                      </Flex>
                     }
                   >
                     {list.length === 0 && (
@@ -222,6 +220,8 @@ export function Matchups({
           return (
             <Flex direction="column" gap="medium" key={i}>
               <FancyText tag="h2" fontWeight="medium" fontSize="large">
+                {/* TODO... */}
+                {/* <EffectivenessSymbol value="1" /> */}
                 {kind === "offense-single"
                   ? t("offense.dealsXTo", { x: effectivenessDisplay })
                   : t("defense.takesXFrom", { x: effectivenessDisplay })}

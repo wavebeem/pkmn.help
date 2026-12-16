@@ -2,13 +2,32 @@
 
 A list of user-facing changes to PKMN.help in newest-first order.
 
+## 2026-12-15
+
+- Type matchups are now always bucketed into one of six choices
+
+- To better match the games, these buckets use the Pokémon Champions names and
+  symbols
+
+  - Extremely effective
+  - Super effective
+  - Effective
+  - Not very effective
+  - Mostly ineffective
+  - Has no effect
+
+- Fixed an issue where team defense matchups were not put in the correct buckets
+
+  - Notably, Carracosta with Solid Rock was missing from the table in many type
+    matchups, due to its effectiveness not being a power of two
+
 ## 2026-10-01
 
 - Outage follow-up
 
   - I found more files that were exempt from the previous outage failure mode
 
-  - They have now been fixed to serve 404 responses if they're misisng
+  - They have now been fixed to serve 404 responses if they're missing
 
   - The app now has multiple levels of "self-healing" to deal with unexpected
     problems

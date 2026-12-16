@@ -337,6 +337,15 @@
   },
   "general": {
     "copyLink": "Copy link",
-    "clearChoices": "Clear choices"
+    "clearChoices": "Clear choices",
+    "symbolDefinitions": {
+      "heading": "Symbol definitions",
+      "extremelyEffective": "Extremely effective",
+      "superEffective": "Super effective",
+      "effective": "Effective",
+      "notVeryEffective": "Not very effective",
+      "mostlyIneffective": "Mostly ineffective",
+      "hasNoEffect": "Has no effect"
+    }
   }
 }

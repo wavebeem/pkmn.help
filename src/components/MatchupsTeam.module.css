@@ -1,4 +1,10 @@
 .root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding2);
+}
+
+.tableWrapperWrapper {
   border-radius: var(--border-radius1);
 }
 
@@ -73,6 +79,11 @@
 
 .thTop {
   min-width: 4rem;
+
+  > * {
+    /* Center SVGs */
+    vertical-align: middle;
+  }
 }
 
 .thLeft {
@@ -82,5 +93,17 @@
 @media (width >= 30rem) {
   .root {
     max-width: max-content;
+  }
+}
+
+.symbolMeanings {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--padding1) var(--padding2);
+
+  &,
+  dt,
+  dd {
+    margin: 0;
   }
 }
