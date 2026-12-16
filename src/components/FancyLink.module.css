@@ -34,7 +34,7 @@
 
   &[data-size="small"] {
     padding: var(--padding1) var(--padding2);
-    min-height: calc(2px + round(up, 1.5rem, 1px));
+    min-height: calc(0px + round(up, 1.5rem, 1px));
   }
 
   &.iconOnly {
@@ -45,7 +45,7 @@
 
     &[data-size="small"] {
       padding: var(--padding0);
-      height: calc(2px + round(up, 1.5rem, 1px));
+      height: calc(0px + round(up, 1.5rem, 1px));
       width: auto;
     }
   }
