@@ -14,7 +14,6 @@ import { Meter } from "./Meter";
 import { Spinner } from "./Spinner";
 import { ReactNode } from "react";
 import { VersionGroup } from "../misc/data-version-groups";
-import { EffectivenessSymbol } from "./EffectivenessSymbol";
 import {
   IconEffective,
   IconNotVeryEffective,
@@ -76,83 +75,80 @@ export function DexCoverage({
 
   return (
     <div className={styles.root}>
-      <Flex direction="column" gap="large">
-        <Flex direction="column" gap="small">
-          <Meter
-            value={weak.length}
-            max={total}
-            background="var(--color-bg-base)"
-          />
-          <Flex gap="medium">
-            <span>{getPercent(weak.length)}% </span>
+      <table className={styles.table}>
+        <tr>
+          <td>
             <FancyLink
-              underline="always"
+              outlined
+              iconOnly
               to={`/offense/coverage/weakness/?${params}`}
+              aria-label={t(`general.matchupKeys.superEffective`)}
+              title={t(`general.matchupKeys.superEffective`)}
             >
               <Flex inline gap="small" align="center">
-                <IconSuperEffective width={16} height={16} />
-                <span>{t(`general.matchupKeys.superEffective`)}</span>
+                <IconSuperEffective />
               </Flex>
             </FancyLink>
-            <Flex flex="auto" />
-            <FancyText tag="div" textAlign="right">
-              ({weak.length.toLocaleString(i18n.languages)})
-            </FancyText>
-          </Flex>
-        </Flex>
-
-        <Flex direction="column" gap="small">
-          <Meter
-            value={normal.length}
-            max={total}
-            background="var(--color-bg-base)"
-          />
-          <Flex gap="medium">
-            <Flex gap="medium">
-              {getPercent(normal.length)}%{" "}
-              <FancyLink
-                underline="always"
-                to={`/offense/coverage/normal/?${params}`}
-              >
-                <Flex inline gap="small" align="center">
-                  <IconEffective width={16} height={16} />
-                  <span>{t(`general.matchupKeys.effective`)}</span>
-                </Flex>
-              </FancyLink>
-            </Flex>
-            <Flex flex="auto" />
-            <FancyText tag="div" textAlign="right">
-              ({normal.length.toLocaleString(i18n.languages)})
-            </FancyText>
-          </Flex>
-        </Flex>
-
-        <Flex direction="column" gap="small">
-          <Meter
-            value={resist.length}
-            max={total}
-            background="var(--color-bg-base)"
-          />
-          <Flex gap="medium">
-            <Flex gap="medium">
-              {getPercent(resist.length)}%{" "}
-              <FancyLink
-                underline="always"
-                to={`/offense/coverage/resistance/?${params}`}
-              >
-                <Flex inline gap="small" align="center">
-                  <IconNotVeryEffective width={16} height={16} />
-                  <span>{t(`general.matchupKeys.notVeryEffective`)}</span>
-                </Flex>
-              </FancyLink>
-            </Flex>
-            <Flex flex="auto" />
-            <FancyText tag="div" textAlign="right">
-              ({resist.length.toLocaleString(i18n.languages)})
-            </FancyText>
-          </Flex>
-        </Flex>
-      </Flex>
+          </td>
+          <td>
+            <Meter
+              value={weak.length}
+              max={total}
+              background="var(--color-bg-base)"
+            />
+          </td>
+          <td>{getPercent(weak.length)}%</td>
+          <td>{weak.length.toLocaleString(i18n.languages)}</td>
+        </tr>
+        <tr>
+          <td>
+            <FancyLink
+              outlined
+              iconOnly
+              to={`/offense/coverage/normal/?${params}`}
+              aria-label={t(`general.matchupKeys.effective`)}
+              title={t(`general.matchupKeys.effective`)}
+            >
+              <Flex inline gap="small" align="center">
+                <IconEffective />
+              </Flex>
+            </FancyLink>
+          </td>
+          <td>
+            <Meter
+              value={normal.length}
+              max={total}
+              background="var(--color-bg-base)"
+            />
+          </td>
+          <td>{getPercent(normal.length)}%</td>
+          <td>{normal.length.toLocaleString(i18n.languages)}</td>
+        </tr>
+        <tr>
+          <td>
+            <FancyLink
+              outlined
+              iconOnly
+              to={`/offense/coverage/resistance/?${params}`}
+              aria-label={t(`general.matchupKeys.notVeryEffective`)}
+              title={t(`general.matchupKeys.notVeryEffective`)}
+            >
+              <Flex inline gap="small" align="center">
+                <IconNotVeryEffective />
+              </Flex>
+            </FancyLink>
+          </td>
+          <td>
+            <Meter
+              value={resist.length}
+              max={total}
+              background="var(--color-bg-base)"
+            />
+          </td>
+          <td>{getPercent(resist.length)}%</td>
+          <td>{resist.length.toLocaleString(i18n.languages)}</td>
+        </tr>
+      </table>
     </div>
   );
 }

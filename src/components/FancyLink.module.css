@@ -24,9 +24,16 @@
   align-items: center;
   justify-content: center;
   gap: var(--padding2);
-  background: var(--color-secondary-container-bg);
-  color: var(--color-secondary-container-fg);
+
+  /* Blue text with faint outline */
+  border: 1px solid rgb(from currentColor r g b / 20%);
+  color: var(--color-link);
+
+  /* Pale blue background */
+  /* background: var(--color-secondary-container-bg);
   border: 1px solid transparent;
+  color: var(--color-secondary-container-fg); */
+
   border-radius: var(--border-radius-pill);
   padding: var(--padding1) calc(var(--padding1) + var(--padding2));
   font-weight: var(--label-font-weight);
@@ -37,5 +44,6 @@
 .outlined.iconOnly {
   padding: var(--padding1);
   aspect-ratio: 1;
-  min-width: round(up, 2rem, 1px);
+  min-width: round(up, 2.5rem, 1px);
+  height: auto;
 }

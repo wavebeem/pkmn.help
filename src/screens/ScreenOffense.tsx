@@ -33,7 +33,7 @@ import {
 import styles from "./ScreenOffense.module.css";
 import { useBattleVariant } from "../hooks/useBattleVariant";
 import { PlainBadge } from "../components/PlainBadge";
-import { IconSettings } from "../components/icons";
+import { IconEdit, IconSettings } from "../components/icons";
 import { useVersionGroup } from "../hooks/useVersionGroup";
 import { useVersionGroupName } from "../hooks/useVersionGroupName";
 
@@ -229,7 +229,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
             {t("offense.coverage.heading")}
           </FancyText>
           <Card size="small">
-            <Flex direction="column" gap="xlarge">
+            <Flex direction="column" gap="large">
               <Flex direction="column" gap="small">
                 <Flex direction="row" gap="medium" align="center">
                   <FancyLink
@@ -245,12 +245,18 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
                   </FancyText>
                 </Flex>
 
-                <div>
-                  <FancyLink to="/offense/coverage/">
-                    {t("offense.coverage.edit")}
+                <Flex align="center" gap="medium">
+                  <FancyLink
+                    outlined
+                    iconOnly
+                    to="/offense/coverage/"
+                    aria-label={t("offense.coverage.edit")}
+                    title={t("offense.coverage.edit")}
+                  >
+                    <IconEdit size={24} />
                   </FancyLink>{" "}
                   ({listLengthFormatted})
-                </div>
+                </Flex>
               </Flex>
               <DexCoverage
                 battleVariant={battleVariant}
