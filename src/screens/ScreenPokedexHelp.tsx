@@ -1,9 +1,7 @@
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { FancyLink } from "../components/FancyLink";
 import { FancyText } from "../components/FancyText";
 import { Flex } from "../components/Flex";
-import { IconBack } from "../components/icons";
 import { PageTitle } from "../components/PageTitle";
 import { Section } from "../components/Section";
 import styles from "./ScreenPokedexHelp.module.css";

@@ -17,7 +17,7 @@ export function EffectivenessSymbol({
 }): ReactNode {
   switch (value) {
     default:
-      assertNever(value);
+      return assertNever(value);
     case "extremelyEffective":
       return <IconExtremelyEffective />;
     case "superEffective":

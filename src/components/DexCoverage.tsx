@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { BattleVariant, partitionMatchups } from "../misc/data-matchups";
 import {
@@ -6,19 +7,16 @@ import {
   SpecialMove,
   Type,
 } from "../misc/data-types";
+import { VersionGroup } from "../misc/data-version-groups";
 import styles from "./DexCoverage.module.css";
 import { FancyLink } from "./FancyLink";
-import { FancyText } from "./FancyText";
-import { Flex } from "./Flex";
-import { Meter } from "./Meter";
-import { Spinner } from "./Spinner";
-import { ReactNode } from "react";
-import { VersionGroup } from "../misc/data-version-groups";
 import {
   IconEffective,
   IconNotVeryEffective,
   IconSuperEffective,
 } from "./icons";
+import { Meter } from "./Meter";
+import { Spinner } from "./Spinner";
 
 interface DexCoverageProps {
   battleVariant: BattleVariant;

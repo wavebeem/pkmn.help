@@ -2,7 +2,6 @@ import { clsx } from "clsx";
 import { Fragment, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useMediaQuery } from "usehooks-ts";
-import { characters } from "../misc/characters";
 import {
   BattleVariant,
   defensiveMatchups,
@@ -18,6 +17,7 @@ import { Badge } from "./Badge";
 import { Card } from "./Card";
 import { CollapsibleSection } from "./CollapsibleSection";
 import { CollapsibleSectionContainer } from "./CollapsibleSectionContainer";
+import { EffectivenessSymbol } from "./EffectivenessSymbol";
 import { EmptyState } from "./EmptyState";
 import { FancyText } from "./FancyText";
 import { Flex } from "./Flex";
@@ -25,7 +25,6 @@ import { IconAdd } from "./icons";
 import styles from "./Matchups.module.css";
 import { Meter } from "./Meter";
 import { PlainBadge } from "./PlainBadge";
-import { EffectivenessSymbol } from "./EffectivenessSymbol";
 
 interface MatchupsProps {
   kind: "offense-single" | "offense-combination" | "defense";
@@ -263,19 +262,4 @@ export function Matchups({
       </Flex>
     </div>
   );
-}
-
-function formatEffectiveness(
-  eff: number | undefined,
-  locales: readonly string[],
-): string {
-  if (eff == undefined) {
-    return characters.ndash;
-  }
-  if (Number.isNaN(eff)) {
-    return "???";
-  }
-  // Avoid showing too many decimal places
-  const number = Number(eff.toFixed(3));
-  return number.toLocaleString(locales) + characters.times;
 }

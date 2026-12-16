@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { ReactNode, useEffect, useState, useCallback } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSessionStorage } from "usehooks-ts";
@@ -10,14 +10,19 @@ import { ClearChoices } from "../components/ClearChoices";
 import { CopyButton } from "../components/CopyButton";
 import { FancyText } from "../components/FancyText";
 import { Flex } from "../components/Flex";
-import { MatchupsTeam, MatchupsTeamProps } from "../components/MatchupsTeam";
+import { IconButton } from "../components/IconButton";
+import { IconAdd, IconEdit, IconRemove } from "../components/icons";
+import { MatchupsTeam } from "../components/MatchupsTeam";
 import { MultiTypeSelector } from "../components/MultiTypeSelector";
 import { PageTitle } from "../components/PageTitle";
+import { PlainBadge } from "../components/PlainBadge";
 import { Select } from "../components/Select";
 import { SelectDivider } from "../components/SelectDivider";
+import { useBattleVariant } from "../hooks/useBattleVariant";
 import { useGeneration } from "../hooks/useGeneration";
 import { useSearch } from "../hooks/useSearch";
 import { useTypeCount } from "../hooks/useTypeCount";
+import { useVersionGroup } from "../hooks/useVersionGroup";
 import {
   AbilityName,
   Type,
@@ -32,11 +37,6 @@ import {
 } from "../misc/data-types";
 import { updateArrayAt } from "../misc/updateArrayAt";
 import styles from "./ScreenDefenseTeam.module.css";
-import { IconAdd, IconEdit, IconRemove } from "../components/icons";
-import { IconButton } from "../components/IconButton";
-import { PlainBadge } from "../components/PlainBadge";
-import { useBattleVariant } from "../hooks/useBattleVariant";
-import { useVersionGroup } from "../hooks/useVersionGroup";
 
 function setAbilityAt({
   list,
