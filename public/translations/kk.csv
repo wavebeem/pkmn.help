@@ -9,11 +9,9 @@ navigation.about,About,
 navigation.menu,Menu,
 navigation.close,Close,
 offense.chooseTypes,Choose the type for each attack move,Типтер Таңдау
-offense.dealsXTo,Deals up to {{ x }} damage to,{{ x }} келтіреді
 offense.mode.combination,Dual-type attack,
 offense.mode.single,Single-type attack,
 offense.matchups.summary.heading,Matchup summary,
-offense.matchups.summary.damage,Damage,
 offense.matchups.summary.combinations.heading,Combinations,
 offense.matchups.summary.combinations.empty,No types,
 offense.matchups.types.heading,Matchup types,
@@ -24,14 +22,8 @@ offense.specialMoves.names.thousand_arrows,Thousand Arrows,
 offense.specialMoves.names.flying_press,Flying Press,
 offense.coverage.heading,Pokédex coverage,
 offense.coverage.edit,Edit list,
-offense.coverage.weakness,Weak,
-offense.coverage.normal,Neutral,
-offense.coverage.resistance,Resist,
 offense.teraPokemon,Tera Pokémon,
 offense.coverageList.empty,No Pokémon found or no types selected,
-offense.coverageList.weakness.heading,Weakness coverage list,
-offense.coverageList.normal.heading,Neutral effectiveness coverage list,
-offense.coverageList.resistance.heading,Resistance coverage list,
 coverage.heading,Pokédex coverage,Әлсіздік Қамтуы
 coverage.paragraph1,"Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch.",Өзіндік Покедекстің CSV файлдарын импорттау/экспорттау арқылы әртүрлі Покемондарға әлсіздік қамтуын көре аласыз. Тек қана OU деңгейіндегі Покемон бар немесе өзіңіз ойлап тапқан Покемоны бар CSV файлды жасаңыз.
 coverage.paragraph2,"CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column).","CSV деректері баған ретімен емес, баған тақырыбының аты бойынша жүктеледі, сондықтан қаласаңыз, бағандарды қосуға немесе ретін өзгертуге болады (мысалы, «деңгей» бағанын немесе «ескертпелер» бағанын қоса аласыз)."
@@ -52,9 +44,7 @@ coverage.status.imported,Imported {{ n }} Pokémon forms from “{{ file }}”,{
 coverage.status.exported,Exported default Pokémon forms,Бастапқы Покемон түрлері экспортталды.
 coverage.status.reset,Loaded default Pokémon forms,Бастапқы Покемон түрлері жүктелді.
 coverage.status.errored,Error loading CSV. Don't change header names.,CSV жүктеу қатесі. Тақырып аттарын өзгертпеңіз.
-coverage.back,Back to offense,Шабуылға қайту
 defense.chooseTypes,Choose defending Pokémon types,Типтер Таңдау
-defense.takesXFrom,Takes {{ x }} from,{{ x }} Алады
 defense.chooseAbility,Choose ability,
 defense.chooseTeraType,Choose tera type,
 defense.abilityNames.none,None,
@@ -139,7 +129,6 @@ pokedexHelp.searchExamples.doubleType.query,water flying,сулы ұшқыш
 pokedexHelp.searchExamples.doubleType.description,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).,Типі сулы/ұшқыш (мысалға Гиярадос) немесе ұшқыш/сулы (мысалға Краморант) болатын Покемонды іздеу.
 pokedexHelp.searchExamples.singleType.query,grass none,шөпті ештеңе
 pokedexHelp.searchExamples.singleType.description,"Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant).","Тек шөпті типі бар және екінші типі жоқ Покемонды іздеу (мысалға Танжелла, Чикорита, Лилигант)."
-pokedexHelp.back,Back to Pokédex,Покедекске қайту
 about.easterEgg.button,Show random Pokémon,
 more.contact.heading,Contact me,Менімен Байланысыңыз
 more.contact.intro,"Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator).","Сәлем, мен <homepage>Sage</homepage> (ол/олар(they/them)), және мен Покемон Тип Калькуляторын жасадым(PKMN.help)."
@@ -205,3 +194,10 @@ banners.updateReady.whatsNew,What’s new,
 banners.updateReady.update,Update,Жаңарту
 general.copyLink,Copy link,
 general.clearChoices,Clear choices,
+general.matchupKeys.heading,Symbol definitions,
+general.matchupKeys.extremelyEffective,Extremely effective,
+general.matchupKeys.superEffective,Super effective,
+general.matchupKeys.effective,Effective,
+general.matchupKeys.notVeryEffective,Not very effective,
+general.matchupKeys.mostlyIneffective,Mostly ineffective,
+general.matchupKeys.hasNoEffect,Has no effect,

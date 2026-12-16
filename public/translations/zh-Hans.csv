@@ -9,11 +9,9 @@ navigation.about,About,
 navigation.menu,Menu,
 navigation.close,Close,
 offense.chooseTypes,Choose the type for each attack move,选择属性
-offense.dealsXTo,Deals up to {{ x }} damage to,产生 {{ x }} 伤害
 offense.mode.combination,Dual-type attack,
 offense.mode.single,Single-type attack,
 offense.matchups.summary.heading,Matchup summary,
-offense.matchups.summary.damage,Damage,
 offense.matchups.summary.combinations.heading,Combinations,
 offense.matchups.summary.combinations.empty,No types,
 offense.matchups.types.heading,Matchup types,
@@ -24,14 +22,8 @@ offense.specialMoves.names.thousand_arrows,Thousand Arrows,千箭齐发
 offense.specialMoves.names.flying_press,Flying Press,飛身重壓
 offense.coverage.heading,Pokédex coverage,宝可梦图鉴覆盖率
 offense.coverage.edit,Edit list,编辑列表
-offense.coverage.weakness,Weak,被克制
-offense.coverage.normal,Neutral,没有属性相克
-offense.coverage.resistance,Resist,抵抗
 offense.teraPokemon,Tera Pokémon,太晶宝可梦
 offense.coverageList.empty,No Pokémon found or no types selected,没有找到宝可梦或没有选择属性
-offense.coverageList.weakness.heading,Weakness coverage list,效果绝佳列表
-offense.coverageList.normal.heading,Neutral effectiveness coverage list,效果一般列表
-offense.coverageList.resistance.heading,Resistance coverage list,效果不好列表
 coverage.heading,Pokédex coverage,宝可梦图鉴覆盖范围
 coverage.paragraph1,"Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch.",导入或导出定制的图鉴CSV文件以参考不同宝可梦的弱点覆盖范围。你可制作只有OU阶级宝可梦的特制CSV文件，或是甚至从零制作你自己的宝可梦。
 coverage.paragraph2,"CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column).",CSV的资料是以列标题名称加载，而非列顺序，因此你可随意增加或重排列（例：加个“阶级”列，或者“注明”列）
@@ -52,9 +44,7 @@ coverage.status.imported,Imported {{ n }} Pokémon forms from “{{ file }}”,�
 coverage.status.exported,Exported default Pokémon forms,已导出默认宝可梦
 coverage.status.reset,Loaded default Pokémon forms,已加载默认宝可梦
 coverage.status.errored,Error loading CSV. Don't change header names.,加载CSV错误。请勿更改列标题名称。
-coverage.back,Back to offense,返回攻击方
 defense.chooseTypes,Choose defending Pokémon types,选择属性
-defense.takesXFrom,Takes {{ x }} from,受到 {{ x }} 伤害
 defense.chooseAbility,Choose ability,特性
 defense.chooseTeraType,Choose tera type,选择太晶属性
 defense.abilityNames.none,None,无
@@ -139,7 +129,6 @@ pokedexHelp.searchExamples.doubleType.query,water flying,水 飞行
 pokedexHelp.searchExamples.doubleType.description,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).,搜索属性为水和飞行（例：暴鲤龙）或飞行和水（例：古月鸟）的宝可梦。
 pokedexHelp.searchExamples.singleType.query,grass none,草 无
 pokedexHelp.searchExamples.singleType.description,"Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant).",搜索只有草属性，没有第二属性的宝可梦（例：蔓藤怪、菊草叶、裙儿小姐）。
-pokedexHelp.back,Back to Pokédex,返回图鉴
 about.easterEgg.button,Show random Pokémon,
 more.contact.heading,Contact me,联系我
 more.contact.intro,"Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator).",你好，我是 <homepage>Sage</homepage>（they/them)，是宝可梦属性计算器（PKMN.help）的作者。
@@ -205,3 +194,10 @@ banners.updateReady.whatsNew,What’s new,近期新闻
 banners.updateReady.update,Update,更新
 general.copyLink,Copy link,复制链接
 general.clearChoices,Clear choices,
+general.matchupKeys.heading,Symbol definitions,
+general.matchupKeys.extremelyEffective,Extremely effective,
+general.matchupKeys.superEffective,Super effective,
+general.matchupKeys.effective,Effective,
+general.matchupKeys.notVeryEffective,Not very effective,
+general.matchupKeys.mostlyIneffective,Mostly ineffective,
+general.matchupKeys.hasNoEffect,Has no effect,

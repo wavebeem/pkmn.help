@@ -9,11 +9,9 @@ navigation.about,About,정보
 navigation.menu,Menu,메뉴
 navigation.close,Close,닫기
 offense.chooseTypes,Choose the type for each attack move,타입 선택
-offense.dealsXTo,Deals up to {{ x }} damage to,{{x}} 데미지
 offense.mode.combination,Dual-type attack,이중
 offense.mode.single,Single-type attack,단일
 offense.matchups.summary.heading,Matchup summary,상성 개요
-offense.matchups.summary.damage,Damage,데미지
 offense.matchups.summary.combinations.heading,Combinations,조합 수
 offense.matchups.summary.combinations.empty,No types,타입 없음
 offense.matchups.types.heading,Matchup types,타입 상성
@@ -24,14 +22,8 @@ offense.specialMoves.names.thousand_arrows,Thousand Arrows,사우전드애로
 offense.specialMoves.names.flying_press,Flying Press,플라잉프레스
 offense.coverage.heading,Pokédex coverage,포켓몬 도감과 비교하기
 offense.coverage.edit,Edit list,포켓몬 목록 편집
-offense.coverage.weakness,Weak,약점인 포켓몬
-offense.coverage.normal,Neutral,1배인 포켓몬
-offense.coverage.resistance,Resist,내성인 포켓몬
 offense.teraPokemon,Tera Pokémon,테라스탈 포켓몬
 offense.coverageList.empty,No Pokémon found or no types selected,포켓몬을 찾을 수 없거나 타입이 선택되지 않았습니다.
-offense.coverageList.weakness.heading,Weakness coverage list,약점인 포켓몬 목록
-offense.coverageList.normal.heading,Neutral effectiveness coverage list,1배인 포켓몬 목록
-offense.coverageList.resistance.heading,Resistance coverage list,내성인 포켓몬 목록
 coverage.heading,Pokédex coverage,비교할 포켓몬 목록
 coverage.paragraph1,"Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch.",커스텀 Pokédex CSV 파일을 가져오거나 내보내서 다른 포켓몬에게의 공격 상성을 확인할 수 있습니다. OU 티어 포켓몬만으로 CSV 파일을 만들거나 처음부터 나만의 포켓몬을 만들 수도 있습니다.
 coverage.paragraph2,"CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column).","CSV 데이터는 열 순서가 아닌 열 헤더 명칭으로 로드되므로 필요한 경우 열을 추가하거나 재정렬할 수 있습니다(예: ""티어"" 열 또는 ""메모"" 열 추가)."
@@ -52,9 +44,7 @@ coverage.status.imported,Imported {{ n }} Pokémon forms from “{{ file }}”,"
 coverage.status.exported,Exported default Pokémon forms,내보낸 포켓몬의 기본 모습
 coverage.status.reset,Loaded default Pokémon forms,로드된 포켓몬의 기본 모습
 coverage.status.errored,Error loading CSV. Don't change header names.,CSV를 로드하는 중에 오류가 발생했습니다. 헤더 이름을 변경하지 마세요.
-coverage.back,Back to offense,공격으로 돌아가기
 defense.chooseTypes,Choose defending Pokémon types,타입 선택
-defense.takesXFrom,Takes {{ x }} from,{{ x }} 피해
 defense.chooseAbility,Choose ability,특성 선택
 defense.chooseTeraType,Choose tera type,테라스탈 타입 선택
 defense.abilityNames.none,None,없음
@@ -139,7 +129,6 @@ pokedexHelp.searchExamples.doubleType.query,water flying,물 비행
 pokedexHelp.searchExamples.doubleType.description,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).,물/비행(예: 갸라도스) 또는 비행/물(예: 윽우지) 포켓몬을 검색합니다.
 pokedexHelp.searchExamples.singleType.query,grass none,풀 없음
 pokedexHelp.searchExamples.singleType.description,"Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant).","단일 풀 타입 포켓몬을 검색합니다.(예: 덩쿠리, 치코리타, 드레디어)."
-pokedexHelp.back,Back to Pokédex,포켓몬 도감으로 돌아가기
 about.easterEgg.button,Show random Pokémon,랜덤 포켓몬 보기
 more.contact.heading,Contact me,문의
 more.contact.intro,"Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator).","안녕하세요, 저는 <homepage>Sage</homepage> (they/them으로 지칭해 주세요) 이고 Pokémon Type Calculator (PKMN.help)를 만들었습니다."
@@ -205,3 +194,10 @@ banners.updateReady.whatsNew,What’s new,새로운 기능
 banners.updateReady.update,Update,업데이트
 general.copyLink,Copy link,링크 복사
 general.clearChoices,Clear choices,선택 초기화
+general.matchupKeys.heading,Symbol definitions,
+general.matchupKeys.extremelyEffective,Extremely effective,
+general.matchupKeys.superEffective,Super effective,
+general.matchupKeys.effective,Effective,
+general.matchupKeys.notVeryEffective,Not very effective,
+general.matchupKeys.mostlyIneffective,Mostly ineffective,
+general.matchupKeys.hasNoEffect,Has no effect,

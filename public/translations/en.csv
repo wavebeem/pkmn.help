@@ -9,11 +9,9 @@ navigation.about,About,About
 navigation.menu,Menu,Menu
 navigation.close,Close,Close
 offense.chooseTypes,Choose the type for each attack move,Choose the type for each attack move
-offense.dealsXTo,Deals up to {{ x }} damage to,Deals up to {{ x }} damage to
 offense.mode.combination,Dual-type attack,Dual-type attack
 offense.mode.single,Single-type attack,Single-type attack
 offense.matchups.summary.heading,Matchup summary,Matchup summary
-offense.matchups.summary.damage,Damage,Damage
 offense.matchups.summary.combinations.heading,Combinations,Combinations
 offense.matchups.summary.combinations.empty,No types,No types
 offense.matchups.types.heading,Matchup types,Matchup types
@@ -24,14 +22,8 @@ offense.specialMoves.names.thousand_arrows,Thousand Arrows,Thousand Arrows
 offense.specialMoves.names.flying_press,Flying Press,Flying Press
 offense.coverage.heading,Pokédex coverage,Pokédex coverage
 offense.coverage.edit,Edit list,Edit list
-offense.coverage.weakness,Weak,Weak
-offense.coverage.normal,Neutral,Neutral
-offense.coverage.resistance,Resist,Resist
 offense.teraPokemon,Tera Pokémon,Tera Pokémon
 offense.coverageList.empty,No Pokémon found or no types selected,No Pokémon found or no types selected
-offense.coverageList.weakness.heading,Weakness coverage list,Weakness coverage list
-offense.coverageList.normal.heading,Neutral effectiveness coverage list,Neutral effectiveness coverage list
-offense.coverageList.resistance.heading,Resistance coverage list,Resistance coverage list
 coverage.heading,Pokédex coverage,Pokédex coverage
 coverage.paragraph1,"Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch.","Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch."
 coverage.paragraph2,"CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column).","CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column)."
@@ -52,9 +44,7 @@ coverage.status.imported,Imported {{ n }} Pokémon forms from “{{ file }}”,I
 coverage.status.exported,Exported default Pokémon forms,Exported default Pokémon forms
 coverage.status.reset,Loaded default Pokémon forms,Loaded default Pokémon forms
 coverage.status.errored,Error loading CSV. Don't change header names.,Error loading CSV. Don't change header names.
-coverage.back,Back to offense,Back to offense
 defense.chooseTypes,Choose defending Pokémon types,Choose defending Pokémon types
-defense.takesXFrom,Takes {{ x }} from,Takes {{ x }} from
 defense.chooseAbility,Choose ability,Choose ability
 defense.chooseTeraType,Choose tera type,Choose tera type
 defense.abilityNames.none,None,None
@@ -139,7 +129,6 @@ pokedexHelp.searchExamples.doubleType.query,water flying,water flying
 pokedexHelp.searchExamples.doubleType.description,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).
 pokedexHelp.searchExamples.singleType.query,grass none,grass none
 pokedexHelp.searchExamples.singleType.description,"Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant).","Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant)."
-pokedexHelp.back,Back to Pokédex,Back to Pokédex
 about.easterEgg.button,Show random Pokémon,Show random Pokémon
 more.contact.heading,Contact me,Contact me
 more.contact.intro,"Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator).","Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator)."
@@ -205,3 +194,10 @@ banners.updateReady.whatsNew,What’s new,What’s new
 banners.updateReady.update,Update,Update
 general.copyLink,Copy link,Copy link
 general.clearChoices,Clear choices,Clear choices
+general.matchupKeys.heading,Symbol definitions,Symbol definitions
+general.matchupKeys.extremelyEffective,Extremely effective,Extremely effective
+general.matchupKeys.superEffective,Super effective,Super effective
+general.matchupKeys.effective,Effective,Effective
+general.matchupKeys.notVeryEffective,Not very effective,Not very effective
+general.matchupKeys.mostlyIneffective,Mostly ineffective,Mostly ineffective
+general.matchupKeys.hasNoEffect,Has no effect,Has no effect
