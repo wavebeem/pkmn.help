@@ -210,7 +210,6 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
             {t("more.settings.battleVariant.values.inverse_battle")}
           </PlainBadge>
         </Flex>
-
         <Matchups
           battleVariant={battleVariant}
           kind={
@@ -223,6 +222,8 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
           specialMoves={specialMoves}
           offenseAbilities={abilities}
         />
+
+        <Flex flex="auto" />
 
         <Flex direction="column" gap="small">
           <FancyText tag="h2" fontSize="large" fontWeight="medium">

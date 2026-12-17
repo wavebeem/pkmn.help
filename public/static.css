@@ -9,12 +9,12 @@
 }
 
 html {
-  --color-light: #fef8f4;
-  --color-dark: #151311;
+  --color-light: #f9f9f9;
+  --color-dark: #0e0e0e;
   --color-accent-light: #c00014;
   --color-accent-dark: #ffb4ab;
-  --color-accent-text-light: #ffffff;
-  --color-accent-text-dark: #690006;
+  --color-accent-text-light: #f9f9f9;
+  --color-accent-text-dark: #0e0e0e;
   --color-link-light: #005cb9;
   --color-link-dark: #aac7ff;
   --theme-background: light-dark(var(--color-light), var(--color-dark));

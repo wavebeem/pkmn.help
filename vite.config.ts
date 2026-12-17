@@ -72,7 +72,7 @@ export default defineConfig((env) => {
             ...[180, 192, 512].map((size) => pwaIcon("maskable", size)),
           ],
           theme_color: "#93000c",
-          background_color: "#151311",
+          background_color: "#0e0e0e",
           display: "standalone",
         },
         // These files are downloaded in the background automatically on first
