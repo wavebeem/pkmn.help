@@ -1,5 +1,27 @@
 .root {
   font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding3);
+}
+
+.slice {
+  width: var(--padding1);
+  height: var(--padding3);
+  aspect-ratio: 1;
+  border-radius: var(--border-radius-pill);
+
+  &[data-type="primary"] {
+    background: var(--color-stacked-primary);
+  }
+
+  &[data-type="secondary"] {
+    background: var(--color-stacked-secondary);
+  }
+
+  &[data-type="tertiary"] {
+    background: var(--color-stacked-tertiary);
+  }
 }
 
 .table {
@@ -20,7 +42,7 @@
       text-align: right;
       background: var(--color-bg-ghost);
       border-radius: var(--border-radius0);
-      padding: var(--padding0) var(--padding2);
+      padding: 0 var(--padding2);
     }
   }
 }

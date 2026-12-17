@@ -48,7 +48,7 @@
   text-align: right;
   background: var(--color-bg-ghost);
   border-radius: var(--border-radius0);
-  padding: 0px 8px;
+  padding: 0 var(--padding2);
 }
 
 .connector {

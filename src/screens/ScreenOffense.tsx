@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { ReactNode, useEffect, useCallback } from "react";
+import { ReactNode, useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSessionStorage } from "usehooks-ts";
@@ -17,9 +17,14 @@ import { Flex } from "../components/Flex";
 import { Matchups } from "../components/Matchups";
 import { MultiTypeSelector } from "../components/MultiTypeSelector";
 import { PageTitle } from "../components/PageTitle";
+import { PlainBadge } from "../components/PlainBadge";
+import { IconEdit, IconSettings } from "../components/icons";
 import { useAppContext } from "../hooks/useAppContext";
+import { useBattleVariant } from "../hooks/useBattleVariant";
 import { useGeneration } from "../hooks/useGeneration";
 import { useSearch } from "../hooks/useSearch";
+import { useVersionGroup } from "../hooks/useVersionGroup";
+import { useVersionGroupName } from "../hooks/useVersionGroupName";
 import { compare } from "../misc/compare";
 import {
   AbilityName,
@@ -31,11 +36,6 @@ import {
   typesFromString,
 } from "../misc/data-types";
 import styles from "./ScreenOffense.module.css";
-import { useBattleVariant } from "../hooks/useBattleVariant";
-import { PlainBadge } from "../components/PlainBadge";
-import { IconEdit, IconSettings } from "../components/icons";
-import { useVersionGroup } from "../hooks/useVersionGroup";
-import { useVersionGroupName } from "../hooks/useVersionGroupName";
 
 export type ScreenOffenseProps = {
   mode: "combination" | "single";
@@ -232,40 +232,18 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
             <Flex direction="column" gap="large">
               <Flex direction="column" gap="small">
                 <Flex direction="row" align="center" gap="medium">
-                  <FancyLink
-                    size="small"
-                    outlined
-                    iconOnly
-                    to="/settings/"
-                    aria-label={[
-                      t("navigation.settings"),
-                      versionGroupName,
-                    ].join(", ")}
-                    title={t("navigation.settings")}
-                  >
-                    <IconSettings size={16} />
+                  <FancyLink to="/settings/">
+                    <Flex gap="small" align="center">
+                      <IconSettings size={16} />
+                      <FancyText
+                        tag="span"
+                        // fontSize="large"
+                        fontWeight="medium"
+                      >
+                        {versionGroupName}
+                      </FancyText>
+                    </Flex>
                   </FancyLink>
-                  <FancyText tag="div" fontWeight="medium">
-                    {versionGroupName}
-                  </FancyText>
-                </Flex>
-                <Flex direction="row" align="center" gap="medium">
-                  <FancyLink
-                    size="small"
-                    outlined
-                    iconOnly
-                    to="/offense/coverage/"
-                    title={t("offense.coverage.edit")}
-                    aria-label={[
-                      t("offense.coverage.edit"),
-                      listLengthFormatted,
-                    ].join(", ")}
-                  >
-                    <IconEdit size={16} />
-                  </FancyLink>
-                  <FancyText tag="div" fontWeight="medium">
-                    {t("offense.coverage.edit")} ({listLengthFormatted})
-                  </FancyText>
                 </Flex>
               </Flex>
               <DexCoverage
@@ -277,6 +255,22 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
                 offenseAbilities={abilities}
                 specialMoves={specialMoves}
               />
+              <Flex
+                direction="row"
+                align="center"
+                gap="medium"
+                justify="flex-end"
+              >
+                <FancyLink to="/offense/coverage/">
+                  <Flex gap="small" align="center">
+                    <IconEdit size={16} />
+                    <FancyText tag="span" fontSize="small">
+                      {t("offense.coverage.edit")} ({listLengthFormatted})
+                    </FancyText>
+                  </Flex>
+                </FancyLink>
+                <FancyText tag="div" fontWeight="medium"></FancyText>
+              </Flex>
             </Flex>
           </Card>
         </Flex>

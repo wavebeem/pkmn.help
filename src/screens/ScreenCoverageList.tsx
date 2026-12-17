@@ -111,9 +111,6 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
                   return (
                     <div key={i} className={styles.dexItem}>
                       <Flex direction="column">
-                        <FancyText tag="div" color="secondary" fontSize="large">
-                          {formatMonsterNumber(Number(number))}
-                        </FancyText>
                         <FancyText
                           tag="div"
                           fontWeight="medium"
@@ -122,6 +119,9 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
                           <FancyLink underline="never" to={dexLink}>
                             {name}
                           </FancyLink>
+                        </FancyText>
+                        <FancyText tag="div" color="secondary" fontSize="small">
+                          {formatMonsterNumber(Number(number))}
                         </FancyText>
                       </Flex>
                       <Flex

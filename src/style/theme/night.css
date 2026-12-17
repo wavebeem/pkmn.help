@@ -33,6 +33,10 @@
   --color-selected-container-bg: var(--md-surface-container-highest);
   --color-selected-container-fg: var(--md-on-surface);
 
+  --color-stacked-primary: var(--md-primary);
+  --color-stacked-secondary: var(--md-secondary);
+  --color-stacked-tertiary: var(--md-tertiary);
+
   --color-tertiary: var(--color-primary);
   --color-tertiary-fg: var(--color-bg-base);
   --color-tertiary-container-bg: var(--md-surface-container-high);
