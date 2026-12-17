@@ -44,6 +44,7 @@
 
 .iconClear {
   right: var(--padding2);
+  border-radius: var(--border-radius-pill);
 }
 
 .label {

@@ -2,7 +2,7 @@
   font-variant-numeric: tabular-nums;
   display: flex;
   flex-direction: column;
-  gap: var(--padding3);
+  gap: var(--padding2);
 }
 
 .slice {

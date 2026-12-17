@@ -42,7 +42,11 @@ export function Search({
         />
         <IconClear
           size={iconSize}
-          className={clsx(styles.iconClear, value === "" && styles.hidden)}
+          className={clsx(
+            styles.iconClear,
+            value === "" && styles.hidden,
+            "active-darken",
+          )}
           // Doesn't need to be accessible since this functionality isn't
           // required to use the search field, and native clear buttons aren't
           // accessible either.

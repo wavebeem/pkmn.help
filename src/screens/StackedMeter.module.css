@@ -11,7 +11,7 @@ bar-chart meter rather than a loading state. */
   transition: var(--motion-duration-short3) var(--motion-easing-standard);
   transition-property: opacity;
   isolation: isolate;
-  gap: var(--padding1);
+  /* gap: var(--padding1); */
 }
 
 .root:hover {
@@ -25,6 +25,16 @@ bar-chart meter rather than a loading state. */
   background-color: var(--meter-color);
   border-radius: var(--padding3);
   transition: width var(--motion-duration-short4) var(--motion-easing-standard);
+  margin-right: var(--padding1);
+
+  &:not([hidden]):not(:has(~ &:not([hidden]))) {
+    margin-right: 0;
+  }
+
+  &[hidden] {
+    display: block;
+    margin: 0;
+  }
 
   &:nth-child(1 of &) {
     background-color: var(--color-stacked-primary);

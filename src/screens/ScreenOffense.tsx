@@ -229,24 +229,18 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
           <FancyText tag="h2" fontSize="large" fontWeight="medium">
             {t("offense.coverage.heading")}
           </FancyText>
+          <Flex direction="row" align="center" gap="medium">
+            <FancyLink to="/settings/">
+              <Flex gap="small" align="center">
+                <IconSettings size={16} />
+                <FancyText tag="span" fontSize="medium" fontWeight="medium">
+                  {versionGroupName}
+                </FancyText>
+              </Flex>
+            </FancyLink>
+          </Flex>
           <Card size="small">
             <Flex direction="column" gap="large">
-              <Flex direction="column" gap="small">
-                <Flex direction="row" align="center" gap="medium">
-                  <FancyLink to="/settings/">
-                    <Flex gap="small" align="center">
-                      <IconSettings size={16} />
-                      <FancyText
-                        tag="span"
-                        // fontSize="large"
-                        fontWeight="medium"
-                      >
-                        {versionGroupName}
-                      </FancyText>
-                    </Flex>
-                  </FancyLink>
-                </Flex>
-              </Flex>
               <DexCoverage
                 battleVariant={battleVariant}
                 versionGroup={versionGroup}
@@ -256,24 +250,19 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
                 offenseAbilities={abilities}
                 specialMoves={specialMoves}
               />
-              <Flex
-                direction="row"
-                align="center"
-                gap="medium"
-                justify="flex-end"
-              >
-                <FancyLink to="/offense/coverage/">
-                  <Flex gap="small" align="center">
-                    <IconEdit size={16} />
-                    <FancyText tag="span" fontSize="small">
-                      {t("offense.coverage.edit")} ({listLengthFormatted})
-                    </FancyText>
-                  </Flex>
-                </FancyLink>
-                <FancyText tag="div" fontWeight="medium"></FancyText>
-              </Flex>
             </Flex>
           </Card>
+          <Flex direction="row" align="center" gap="medium" justify="flex-end">
+            <FancyLink to="/offense/coverage/">
+              <Flex gap="small" align="center">
+                <IconEdit size={16} />
+                <FancyText tag="span" fontSize="small">
+                  {t("offense.coverage.edit")} ({listLengthFormatted})
+                </FancyText>
+              </Flex>
+            </FancyLink>
+            <FancyText tag="div" fontWeight="medium"></FancyText>
+          </Flex>
         </Flex>
       </Flex>
     </main>

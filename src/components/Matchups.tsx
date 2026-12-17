@@ -221,7 +221,7 @@ export function Matchups({
           return (
             <Flex direction="column" gap="medium" key={i}>
               <FancyText tag="h2" fontWeight="medium" fontSize="large">
-                <Flex gap="medium" align="center">
+                <Flex gap="small" align="center">
                   <EffectivenessSymbol value={effCat} />
                   {t(`general.matchupKeys.${effCat}`)}
                 </Flex>

@@ -16,14 +16,17 @@ export function StackedMeter({
       <div
         className={styles.fill}
         style={customProperties({ "--data-value": superEffective })}
+        hidden={superEffective === 0}
       ></div>
       <div
         className={styles.fill}
         style={customProperties({ "--data-value": effective })}
+        hidden={effective === 0}
       ></div>
       <div
         className={styles.fill}
         style={customProperties({ "--data-value": notVeryEffective })}
+        hidden={notVeryEffective === 0}
       ></div>
     </div>
   );
