@@ -32,7 +32,7 @@
     "test:lint:js": "eslint src \"public/**/*.js\" vite vite.config.ts -f unix",
     "test:lint:css": "stylelint -f unix \"src/**/*.css\" \"public/**/*.css\"",
     "test:typecheck": "tsc -p .",
-    "test": "concurrently --group \"npm:test:*\"",
+    "test": "concurrently -c auto -g \"npm:test:*\"",
     "visualize-bundle": "npx vite-bundle-visualizer",
     "fix:format": "prettier \"src/**/*.{ts,tsx,js,css}\" \"vite/**/*.ts\" \"vite.config.ts\" --write"
   },
