@@ -3,6 +3,7 @@ export type StackedMeterProps = {
   effective: number;
   notVeryEffective: number;
 };
+import { ReactNode } from "react";
 import { customProperties } from "../misc/customProperties";
 import styles from "./StackedMeter.module.css";
 
@@ -10,7 +11,7 @@ export function StackedMeter({
   superEffective,
   effective,
   notVeryEffective,
-}: StackedMeterProps) {
+}: StackedMeterProps): ReactNode {
   return (
     <div className={styles.root}>
       <div
