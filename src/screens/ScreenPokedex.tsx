@@ -116,6 +116,11 @@ export function ScreenPokedex(): ReactNode {
           ) {
             n += a[stat];
             m += b[stat];
+          } else if (stat === "total") {
+            n += a.total;
+            m += b.total;
+          } else {
+            throw new Error(`failed to sort by ${JSON.stringify(sortOrder)}`);
           }
         }
         return -compare(n, m);

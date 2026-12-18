@@ -6,6 +6,8 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - Updated meters to be easier to compare (more sharp edges)
 
+- Fixed a bug where sorting the Pokédex by base stat total didn't work
+
 ## 2026-12-17
 
 - Type matchups are now always bucketed into one of six choices
