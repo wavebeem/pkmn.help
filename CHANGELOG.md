@@ -9,12 +9,12 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - To better match the games, these buckets use the Pokémon Champions names and
   symbols
 
-  - Extremely effective
-  - Super effective
-  - Effective
-  - Not very effective
-  - Mostly ineffective
-  - Has no effect
+  - ★ Extremely effective
+  - ⭗ Super effective
+  - ⭘ Effective
+  - △ Not very effective
+  - ▼ Mostly ineffective
+  - × Has no effect
 
 - Fixed an issue where team defense matchups were not put in the correct buckets
 
