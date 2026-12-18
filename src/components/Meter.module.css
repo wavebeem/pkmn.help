@@ -23,7 +23,14 @@ bar-chart meter rather than a loading state. */
   width: var(--meter-fill-width);
   background-color: var(--meter-color);
   border-radius: var(--padding3);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
   transition: width var(--motion-duration-short4) var(--motion-easing-standard);
+  transition-property: width, border-radius;
+
+  &[data-percent="100"] {
+    border-radius: var(--padding3);
+  }
 }
 
 .track {
@@ -33,7 +40,14 @@ bar-chart meter rather than a loading state. */
   right: 0;
   background-color: var(--meter-color-bg);
   border-radius: var(--padding3);
-  transition: left var(--motion-duration-short4) var(--motion-easing-standard);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  transition: var(--motion-duration-short4) var(--motion-easing-standard);
+  transition-property: left, border-radius;
+
+  &[data-percent="100"] {
+    border-radius: var(--padding3);
+  }
 }
 
 .stop {

@@ -2,7 +2,11 @@
 
 A list of user-facing changes to PKMN.help in newest-first order.
 
-## 2026-12-15
+## 2026-12-18
+
+- Updated meters to be easier to compare (more sharp edges)
+
+## 2026-12-17
 
 - Type matchups are now always bucketed into one of six choices
 

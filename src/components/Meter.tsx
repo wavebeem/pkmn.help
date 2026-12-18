@@ -29,9 +29,9 @@ export function Meter({
   });
   return (
     <div className={styles.root} style={vars}>
-      <div className={styles.fill}></div>
-      <div className={styles.track}></div>
-      <div className={styles.stop}></div>
+      <div className={styles.fill} data-percent={fillPercent}></div>
+      <div className={styles.track} data-percent={100 - fillPercent}></div>
+      <div className={styles.stop} hidden={fillPercent >= 95}></div>
     </div>
   );
 }

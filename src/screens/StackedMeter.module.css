@@ -21,9 +21,21 @@ bar-chart meter rather than a loading state. */
   left: 0;
   width: calc(var(--data-value) * 100%);
   background-color: var(--meter-color);
-  border-radius: var(--padding3);
-  transition: width var(--motion-duration-short4) var(--motion-easing-standard);
+  border-radius: 0;
+  transition-property: width, border-radius, margin;
+  transition-duration: var(--motion-duration-short4);
+  transition-timing-function: var(--motion-easing-standard);
   margin-right: var(--padding0);
+
+  &:nth-child(1 of &:not([hidden])) {
+    border-top-left-radius: var(--padding3);
+    border-bottom-left-radius: var(--padding3);
+  }
+
+  &:nth-last-child(1 of &:not([hidden])) {
+    border-top-right-radius: var(--padding3);
+    border-bottom-right-radius: var(--padding3);
+  }
 
   &:nth-child(1 of &) {
     background-color: var(--color-stacked-primary);
