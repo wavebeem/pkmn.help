@@ -27,16 +27,6 @@ bar-chart meter rather than a loading state. */
   transition-timing-function: var(--motion-easing-standard);
   margin-right: var(--padding0);
 
-  &:nth-child(1 of &:not([hidden])) {
-    border-top-left-radius: var(--padding3);
-    border-bottom-left-radius: var(--padding3);
-  }
-
-  &:nth-last-child(1 of &:not([hidden])) {
-    border-top-right-radius: var(--padding3);
-    border-bottom-right-radius: var(--padding3);
-  }
-
   &:nth-child(1 of &) {
     background-color: var(--color-stacked-primary);
   }
@@ -47,6 +37,16 @@ bar-chart meter rather than a loading state. */
 
   &:nth-child(3 of &) {
     background-color: var(--color-stacked-tertiary);
+  }
+
+  &:nth-child(1 of &:not([hidden])) {
+    border-top-left-radius: var(--padding3);
+    border-bottom-left-radius: var(--padding3);
+  }
+
+  &:nth-last-child(1 of &:not([hidden])) {
+    border-top-right-radius: var(--padding3);
+    border-bottom-right-radius: var(--padding3);
   }
 
   &:not([hidden]):not(:has(~ &:not([hidden]))) {
