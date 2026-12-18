@@ -17,7 +17,7 @@ export function Meter({
   background = "var(--color-bg-ghost)",
 }: MeterProps): ReactNode {
   const fillPercent = max > 0 ? clamp((value / max) * 100, 0, 100) : 0;
-  let trackGap = "var(--padding1)";
+  let trackGap = "var(--padding0)";
   if (fillPercent === 0 || fillPercent === 100) {
     trackGap = "0px";
   }
