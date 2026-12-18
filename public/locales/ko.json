@@ -12,7 +12,6 @@
   },
   "offense": {
     "chooseTypes": "타입 선택",
-    "dealsXTo": "{{x}} 데미지",
     "mode": {
       "combination": "이중",
       "single": "단일"
@@ -20,7 +19,6 @@
     "matchups": {
       "summary": {
         "heading": "상성 개요",
-        "damage": "데미지",
         "combinations": {
           "heading": "조합 수",
           "empty": "타입 없음"
@@ -43,23 +41,11 @@
     },
     "coverage": {
       "heading": "포켓몬 도감과 비교하기",
-      "edit": "포켓몬 목록 편집",
-      "weakness": "약점인 포켓몬",
-      "normal": "1배인 포켓몬",
-      "resistance": "내성인 포켓몬"
+      "edit": "포켓몬 목록 편집"
     },
     "teraPokemon": "테라스탈 포켓몬",
     "coverageList": {
-      "empty": "포켓몬을 찾을 수 없거나 타입이 선택되지 않았습니다.",
-      "weakness": {
-        "heading": "약점인 포켓몬 목록"
-      },
-      "normal": {
-        "heading": "1배인 포켓몬 목록"
-      },
-      "resistance": {
-        "heading": "내성인 포켓몬 목록"
-      }
+      "empty": "포켓몬을 찾을 수 없거나 타입이 선택되지 않았습니다."
     }
   },
   "coverage": {
@@ -92,12 +78,10 @@
       "exported": "내보낸 포켓몬의 기본 모습",
       "reset": "로드된 포켓몬의 기본 모습",
       "errored": "CSV를 로드하는 중에 오류가 발생했습니다. 헤더 이름을 변경하지 마세요."
-    },
-    "back": "공격으로 돌아가기"
+    }
   },
   "defense": {
     "chooseTypes": "타입 선택",
-    "takesXFrom": "{{ x }} 피해",
     "chooseAbility": "특성 선택",
     "chooseTeraType": "테라스탈 타입 선택",
     "abilityNames": {
@@ -218,8 +202,7 @@
         "query": "풀 없음",
         "description": "단일 풀 타입 포켓몬을 검색합니다.(예: 덩쿠리, 치코리타, 드레디어)."
       }
-    },
-    "back": "포켓몬 도감으로 돌아가기"
+    }
   },
   "about": {
     "easterEgg": {

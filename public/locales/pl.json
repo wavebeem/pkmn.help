@@ -7,7 +7,6 @@
   },
   "offense": {
     "chooseTypes": "Wybierz typy",
-    "dealsXTo": "Zadaje {{ x }} do",
     "abilities": {
       "choose": "Wybierz abilitki"
     },
@@ -21,23 +20,11 @@
     },
     "coverage": {
       "heading": "Pokrycie Pokédexa",
-      "edit": "Edytuj listę",
-      "weakness": "Słaby",
-      "normal": "Neutralny",
-      "resistance": "Odporny"
+      "edit": "Edytuj listę"
     },
     "teraPokemon": "Tera Pokémon",
     "coverageList": {
-      "empty": "Nie znaleziono Pokémona lub nie wybrano żadnego typu",
-      "weakness": {
-        "heading": "Lista pokrycia słabości"
-      },
-      "normal": {
-        "heading": "Lista Pokrycia Normalnej Skuteczności"
-      },
-      "resistance": {
-        "heading": "Lista Pokrycia Odporności"
-      }
+      "empty": "Nie znaleziono Pokémona lub nie wybrano żadnego typu"
     }
   },
   "coverage": {
@@ -70,12 +57,10 @@
       "exported": "Wyeksportowano domyślne formy Pokémonów",
       "reset": "Załadowano domyślne formy Pokémonów",
       "errored": "Błąd ładowania pliku CSV. Nie zmieniaj nazw nagłówków."
-    },
-    "back": "Wróć do ofensywy"
+    }
   },
   "defense": {
     "chooseTypes": "Wybierz typy",
-    "takesXFrom": "Dostaje {{ x }} od",
     "chooseAbility": "Wybierz abilitkę",
     "chooseTeraType": "Wybierz typ terastalizacji",
     "abilityNames": {
@@ -192,8 +177,7 @@
         "query": "trawiasty brak",
         "description": "Szukaj Pokémonów, które są tylko typu trawiastego, bez drugiego typu (np. Tangela, Chikorita, Lilligant)."
       }
-    },
-    "back": "Wróc do Pokédexu"
+    }
   },
   "more": {
     "contact": {

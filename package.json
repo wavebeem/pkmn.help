@@ -18,7 +18,8 @@
     "generate-static": "tsx ./bin/generate-static.ts",
     "generate-netlify": "tsx ./bin/generate-netlify.ts",
     "upgrade": "npm-check -u",
-    "start": "vite",
+    "dev": "vite",
+    "start": "npm run -s dev",
     "dev:lan": "vite --host",
     "prebuild": "tsx ./bin/prebuild.ts",
     "build": "vite build --mode production",
@@ -31,7 +32,7 @@
     "test:lint:js": "eslint src \"public/**/*.js\" vite vite.config.ts -f unix",
     "test:lint:css": "stylelint -f unix \"src/**/*.css\" \"public/**/*.css\"",
     "test:typecheck": "tsc -p .",
-    "test": "concurrently --group \"npm:test:*\"",
+    "test": "concurrently -c auto -g \"npm:test:*\"",
     "visualize-bundle": "npx vite-bundle-visualizer",
     "fix:format": "prettier \"src/**/*.{ts,tsx,js,css}\" \"vite/**/*.ts\" \"vite.config.ts\" --write"
   },
@@ -48,7 +49,6 @@
   "homepage": "https://github.com/wavebeem/pkmn.help#readme",
   "devDependencies": {
     "@eslint/js": "^9.29.0",
-    "@material/material-color-utilities": "^0.4.0",
     "@types/escape-html": "^1.0.4",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^22.15.31",
@@ -79,6 +79,7 @@
     "vitest": "^3.2.3"
   },
   "dependencies": {
+    "@materialx/material-color-utilities": "^0.4.8",
     "clsx": "^2.1.1",
     "colord": "^2.9.2",
     "fastest-levenshtein": "^1.0.12",

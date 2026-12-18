@@ -235,10 +235,7 @@ export function ScreenAbout(): ReactNode {
 
               <FancyText tag="p">
                 PKMN.help &copy; 2013&ndash;{year} {}
-                <FancyLink to="https://www.wavebeem.com">
-                  Sage Fennel Mock
-                </FancyLink>
-                .
+                <FancyLink to="https://www.wavebeem.com">wavebeem</FancyLink>.
               </FancyText>
             </Flex>
           </Section>

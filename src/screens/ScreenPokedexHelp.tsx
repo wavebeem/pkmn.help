@@ -1,9 +1,7 @@
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { FancyLink } from "../components/FancyLink";
 import { FancyText } from "../components/FancyText";
 import { Flex } from "../components/Flex";
-import { IconBack } from "../components/icons";
 import { PageTitle } from "../components/PageTitle";
 import { Section } from "../components/Section";
 import styles from "./ScreenPokedexHelp.module.css";
@@ -86,13 +84,6 @@ export function ScreenPokedexHelp(): ReactNode {
             {t("pokedexHelp.searchExamples.singleType.description")}
           </FancyText>
         </Section>
-
-        <Flex gap="small" align="center">
-          <IconBack />
-          <FancyText tag="span" fontSize="large" fontWeight="medium">
-            <FancyLink to="/pokedex/">{t("pokedexHelp.back")}</FancyLink>
-          </FancyText>
-        </Flex>
       </Flex>
     </main>
   );

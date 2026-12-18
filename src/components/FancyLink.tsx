@@ -4,10 +4,12 @@ import { Link, LinkProps } from "react-router-dom";
 import styles from "./FancyLink.module.css";
 
 export interface FancyLinkProps extends LinkProps {
+  size?: "small" | "medium";
   underline?: "always" | "never";
   outlined?: true;
   iconOnly?: boolean;
   external?: boolean;
+  block?: boolean;
 }
 
 // Anything that resolves to a different origin than the current page (other
@@ -24,6 +26,7 @@ function isExternalTo(to: LinkProps["to"]): boolean {
 }
 
 export function FancyLink({
+  size = "medium",
   className,
   underline,
   outlined,
@@ -47,6 +50,7 @@ export function FancyLink({
         outlined && styles.outlined,
         className,
       )}
+      data-size={size}
       download={download}
       reloadDocument={reloadDocument || isExternal || Boolean(download)}
       {...props}

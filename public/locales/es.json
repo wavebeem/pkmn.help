@@ -12,7 +12,6 @@
   },
   "offense": {
     "chooseTypes": "Elige los tipos",
-    "dealsXTo": "Inflige {{ x }} a",
     "mode": {
       "combination": "Doble",
       "single": "Individual"
@@ -20,7 +19,6 @@
     "matchups": {
       "summary": {
         "heading": "Resumen de enfrentamientos",
-        "damage": "Daño",
         "combinations": {
           "heading": "Combinaciones",
           "empty": "Ningún tipo"
@@ -43,23 +41,11 @@
     },
     "coverage": {
       "heading": "Cobertura Pokédex",
-      "edit": "Modificar lista",
-      "weakness": "Debilidad",
-      "normal": "Normal",
-      "resistance": "Resistencia"
+      "edit": "Modificar lista"
     },
     "teraPokemon": "Tera Pokémon",
     "coverageList": {
-      "empty": "No se han encontrado Pokémon o no se han seleccionado tipos",
-      "weakness": {
-        "heading": "Lista de debilidad"
-      },
-      "normal": {
-        "heading": "Lista de efectividad normal"
-      },
-      "resistance": {
-        "heading": "Lista de resistencia"
-      }
+      "empty": "No se han encontrado Pokémon o no se han seleccionado tipos"
     }
   },
   "coverage": {
@@ -92,12 +78,10 @@
       "exported": "Se exportaron los formularios predeterminados de Pokémon",
       "reset": "Se cargaron los formularios predeterminados de Pokémon",
       "errored": "Error cargando el CSV. No cambies los nombres de los encabezados."
-    },
-    "back": "Volver a Ataque"
+    }
   },
   "defense": {
     "chooseTypes": "Elige los tipos",
-    "takesXFrom": "Sufre {{ x }} por",
     "chooseAbility": "Elige habilidad",
     "chooseTeraType": "Elige teratipo",
     "abilityNames": {
@@ -218,8 +202,7 @@
         "query": "planta ninguno",
         "description": "Busca Pokémon que son únicamente tipo planta, sin tipo secundario (ej. Tangela, Chikorita)."
       }
-    },
-    "back": "Volver a la Pokédex"
+    }
   },
   "about": {
     "easterEgg": {

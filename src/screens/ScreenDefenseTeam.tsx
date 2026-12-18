@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import { ReactNode, useEffect, useState, useCallback } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSessionStorage } from "usehooks-ts";
@@ -10,14 +10,19 @@ import { ClearChoices } from "../components/ClearChoices";
 import { CopyButton } from "../components/CopyButton";
 import { FancyText } from "../components/FancyText";
 import { Flex } from "../components/Flex";
-import { MatchupsTeam, MatchupsTeamProps } from "../components/MatchupsTeam";
+import { IconButton } from "../components/IconButton";
+import { IconAdd, IconEdit, IconRemove } from "../components/icons";
+import { MatchupsTeam } from "../components/MatchupsTeam";
 import { MultiTypeSelector } from "../components/MultiTypeSelector";
 import { PageTitle } from "../components/PageTitle";
+import { PlainBadge } from "../components/PlainBadge";
 import { Select } from "../components/Select";
 import { SelectDivider } from "../components/SelectDivider";
+import { useBattleVariant } from "../hooks/useBattleVariant";
 import { useGeneration } from "../hooks/useGeneration";
 import { useSearch } from "../hooks/useSearch";
 import { useTypeCount } from "../hooks/useTypeCount";
+import { useVersionGroup } from "../hooks/useVersionGroup";
 import {
   AbilityName,
   Type,
@@ -32,11 +37,6 @@ import {
 } from "../misc/data-types";
 import { updateArrayAt } from "../misc/updateArrayAt";
 import styles from "./ScreenDefenseTeam.module.css";
-import { IconAdd, IconEdit, IconRemove } from "../components/icons";
-import { IconButton } from "../components/IconButton";
-import { PlainBadge } from "../components/PlainBadge";
-import { useBattleVariant } from "../hooks/useBattleVariant";
-import { useVersionGroup } from "../hooks/useVersionGroup";
 
 function setAbilityAt({
   list,
@@ -84,10 +84,6 @@ export function ScreenDefenseTeam(): ReactNode {
   const search = useSearch();
   const navigate = useNavigate();
   const location = useLocation();
-  const [format, setFormat] = useSessionStorage<MatchupsTeamProps["format"]>(
-    "defenseTeam.format",
-    "simple",
-  );
   const [teamTypes, setTeamTypes] = useSessionStorage<Type[][]>(
     "defenseTeam.types",
     [],
@@ -112,9 +108,6 @@ export function ScreenDefenseTeam(): ReactNode {
   useEffect(() => {
     if (!location.search) {
       return;
-    }
-    if (search.has("format")) {
-      setFormat((search.get("format") || "simple") as any);
     }
     if (search.has("types")) {
       setTeamTypes(
@@ -204,7 +197,6 @@ export function ScreenDefenseTeam(): ReactNode {
     if (teamAbilities.length > 0) {
       permalink.searchParams.append("abilities", teamAbilities.join(" "));
     }
-    permalink.searchParams.set("format", format);
   }
 
   // Sort names alphabetically and remove "none" since we put that first
@@ -395,22 +387,6 @@ export function ScreenDefenseTeam(): ReactNode {
       </Flex>
 
       <Flex direction="column" gap="xlarge">
-        <Flex>
-          <div>
-            <Select
-              onChange={(event) => {
-                setFormat(event.target.value as any);
-              }}
-              value={format}
-              label={t("defense.team.displayType")}
-            >
-              <option value="simple">{t("defense.team.simple")}</option>
-              <option value="complex">{t("defense.team.complex")}</option>
-              <option value="weak">{t("defense.team.weak")}</option>
-              <option value="resist">{t("defense.team.resist")}</option>
-            </Select>
-          </div>
-        </Flex>
         <Flex direction="column" gap="medium">
           <Flex hidden={battleVariant !== "inverse_battle"}>
             <PlainBadge>
@@ -427,7 +403,6 @@ export function ScreenDefenseTeam(): ReactNode {
             typesList={teamTypes}
             teraTypes={teamTeraTypes}
             abilityList={teamAbilities}
-            format={format}
           />
         </Flex>
       </Flex>

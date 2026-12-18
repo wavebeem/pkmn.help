@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { BattleVariant, partitionMatchups } from "../misc/data-matchups";
 import {
@@ -6,14 +7,17 @@ import {
   SpecialMove,
   Type,
 } from "../misc/data-types";
+import { VersionGroup } from "../misc/data-version-groups";
+import { StackedMeter } from "../screens/StackedMeter";
 import styles from "./DexCoverage.module.css";
 import { FancyLink } from "./FancyLink";
-import { FancyText } from "./FancyText";
 import { Flex } from "./Flex";
-import { Meter } from "./Meter";
+import {
+  IconEffective,
+  IconNotVeryEffective,
+  IconSuperEffective,
+} from "./icons";
 import { Spinner } from "./Spinner";
-import { ReactNode } from "react";
-import { VersionGroup } from "../misc/data-version-groups";
 
 interface DexCoverageProps {
   battleVariant: BattleVariant;
@@ -70,67 +74,58 @@ export function DexCoverage({
 
   return (
     <div className={styles.root}>
-      <Flex direction="column" gap="large">
-        <Flex direction="column" gap="small">
-          <Meter
-            value={weak.length}
-            max={total}
-            background="var(--color-bg-base)"
-          />
-          <Flex gap="medium">
-            <div>
-              {getPercent(weak.length)}%{" "}
+      <StackedMeter
+        superEffective={weak.length / total}
+        effective={normal.length / total}
+        notVeryEffective={resist.length / total}
+      />
+      <table className={styles.table}>
+        <tr>
+          <td>
+            <div className={styles.slice} data-type="primary" />
+          </td>
+          <td>
+            <Flex gap="small" align="center">
+              <IconSuperEffective size={16} />
               <FancyLink to={`/offense/coverage/weakness/?${params}`}>
-                {t("offense.coverage.weakness")}
+                {t(`general.matchupKeys.superEffective`)}
               </FancyLink>
-            </div>
-            <Flex flex="auto" />
-            <FancyText tag="div" textAlign="right">
-              ({weak.length.toLocaleString(i18n.languages)})
-            </FancyText>
-          </Flex>
-        </Flex>
-
-        <Flex direction="column" gap="small">
-          <Meter
-            value={normal.length}
-            max={total}
-            background="var(--color-bg-base)"
-          />
-          <Flex gap="medium">
-            <div>
-              {getPercent(normal.length)}%{" "}
+            </Flex>
+          </td>
+          <td>{getPercent(weak.length)}%</td>
+          <td>{weak.length.toLocaleString(i18n.languages)}</td>
+        </tr>
+        <tr>
+          <td>
+            <div className={styles.slice} data-type="secondary" />
+          </td>
+          <td>
+            <Flex gap="small" align="center">
+              <IconEffective size={16} />
               <FancyLink to={`/offense/coverage/normal/?${params}`}>
-                {t("offense.coverage.normal")}
+                {t(`general.matchupKeys.effective`)}
               </FancyLink>
-            </div>
-            <Flex flex="auto" />
-            <FancyText tag="div" textAlign="right">
-              ({normal.length.toLocaleString(i18n.languages)})
-            </FancyText>
-          </Flex>
-        </Flex>
-
-        <Flex direction="column" gap="small">
-          <Meter
-            value={resist.length}
-            max={total}
-            background="var(--color-bg-base)"
-          />
-          <Flex gap="medium">
-            <div>
-              {getPercent(resist.length)}%{" "}
+            </Flex>
+          </td>
+          <td>{getPercent(normal.length)}%</td>
+          <td>{normal.length.toLocaleString(i18n.languages)}</td>
+        </tr>
+        <tr>
+          <td>
+            <div className={styles.slice} data-type="tertiary" />
+          </td>
+          <td>
+            <Flex gap="small" align="center">
+              <IconNotVeryEffective size={16} />
               <FancyLink to={`/offense/coverage/resistance/?${params}`}>
-                {t("offense.coverage.resistance")}
+                {t(`general.matchupKeys.notVeryEffective`)}
               </FancyLink>
-            </div>
-            <Flex flex="auto" />
-            <FancyText tag="div" textAlign="right">
-              ({resist.length.toLocaleString(i18n.languages)})
-            </FancyText>
-          </Flex>
-        </Flex>
-      </Flex>
+            </Flex>
+          </td>
+          <td>{getPercent(resist.length)}%</td>
+          <td>{resist.length.toLocaleString(i18n.languages)}</td>
+        </tr>
+      </table>
     </div>
   );
 }

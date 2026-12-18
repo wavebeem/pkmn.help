@@ -2,15 +2,9 @@ import Papa from "papaparse";
 import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../components/Button";
-import { FancyLink } from "../components/FancyLink";
 import { FancyText } from "../components/FancyText";
 import { Flex } from "../components/Flex";
-import {
-  IconBack,
-  IconExport,
-  IconImport,
-  IconReset,
-} from "../components/icons";
+import { IconExport, IconImport, IconReset } from "../components/icons";
 import { PageTitle } from "../components/PageTitle";
 import { Spinner } from "../components/Spinner";
 import { useAppContext } from "../hooks/useAppContext";
@@ -181,13 +175,6 @@ export function ScreenWeaknessCoverage(): ReactNode {
               </FancyText>
             )}
           </Flex>
-        </Flex>
-
-        <Flex gap="small" align="center">
-          <IconBack />
-          <FancyText tag="span" fontSize="large" fontWeight="medium">
-            <FancyLink to="/offense/">{t("coverage.back")}</FancyLink>
-          </FancyText>
         </Flex>
       </Flex>
     </main>

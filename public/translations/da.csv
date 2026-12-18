@@ -9,11 +9,9 @@ navigation.about,About,
 navigation.menu,Menu,
 navigation.close,Close,
 offense.chooseTypes,Choose the type for each attack move,Vælg typer/type
-offense.dealsXTo,Deals up to {{ x }} damage to,Skader {{ x }} til
 offense.mode.combination,Dual-type attack,
 offense.mode.single,Single-type attack,
 offense.matchups.summary.heading,Matchup summary,
-offense.matchups.summary.damage,Damage,
 offense.matchups.summary.combinations.heading,Combinations,
 offense.matchups.summary.combinations.empty,No types,
 offense.matchups.types.heading,Matchup types,
@@ -24,14 +22,8 @@ offense.specialMoves.names.thousand_arrows,Thousand Arrows,
 offense.specialMoves.names.flying_press,Flying Press,
 offense.coverage.heading,Pokédex coverage,Pokédex dækning
 offense.coverage.edit,Edit list,Rediger listen
-offense.coverage.weakness,Weak,Svag
-offense.coverage.normal,Neutral,
-offense.coverage.resistance,Resist,Resistent
 offense.teraPokemon,Tera Pokémon,
 offense.coverageList.empty,No Pokémon found or no types selected,Ingen Pokèmon blev fundet eller ingen typer valgt
-offense.coverageList.weakness.heading,Weakness coverage list,Liste der dækker over svagheder
-offense.coverageList.normal.heading,Neutral effectiveness coverage list,
-offense.coverageList.resistance.heading,Resistance coverage list,Liste der dækker over resistens
 coverage.heading,Pokédex coverage,Pokèdex dækning
 coverage.paragraph1,"Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch.",Importer/Eksporter Hjemmelavede pokédex CSV filer for at se dækningen på forskellige pokemons. Lav en hjemmelavet CSV file kun med OU Tier pokémons eller lav dine egne Pokemons.
 coverage.paragraph2,"CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column).","CSV data er loaded fra kolonne sidehoved navn, ikke kolonne rækkefølge, så du kan tilføje eller ændre på kolonner hvis du vil (Fx tilføje en note eller liste kolonne)."
@@ -52,9 +44,7 @@ coverage.status.imported,Imported {{ n }} Pokémon forms from “{{ file }}”,"
 coverage.status.exported,Exported default Pokémon forms,Eksporterede standard Pokémon former
 coverage.status.reset,Loaded default Pokémon forms,Loadede standard Pokémon
 coverage.status.errored,Error loading CSV. Don't change header names.,Fejl ved loading af CSV. Ændre ikke sidehoved navne
-coverage.back,Back to offense,Tilbage til Angreb
 defense.chooseTypes,Choose defending Pokémon types,Vælg typer/type
-defense.takesXFrom,Takes {{ x }} from,Tager {{ x }} Fra
 defense.chooseAbility,Choose ability,
 defense.chooseTeraType,Choose tera type,
 defense.abilityNames.none,None,
@@ -139,7 +129,6 @@ pokedexHelp.searchExamples.doubleType.query,water flying,Vand Flyvende
 pokedexHelp.searchExamples.doubleType.description,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).,Søg efter Pokémon som enten har vand/flyvende (fx Gyarados) eller flyvende/vand (fx Cramorant)
 pokedexHelp.searchExamples.singleType.query,grass none,Gras ingen
 pokedexHelp.searchExamples.singleType.description,"Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant).","Søg efter Pokémon der kun er gras typer, ingen anden type (Fx Tangela, Chikorita, Lilligant)"
-pokedexHelp.back,Back to Pokédex,Gå tilbage til Pokédexet
 about.easterEgg.button,Show random Pokémon,
 more.contact.heading,Contact me,Kontakt mig
 more.contact.intro,"Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator).","Hej, jeg <homepage>Sage</homepage> (they/them) og jeg lavede Pokémon type lommeregner/calculator (PKMN.help)"
@@ -205,3 +194,10 @@ banners.updateReady.whatsNew,What’s new,
 banners.updateReady.update,Update,Opdater
 general.copyLink,Copy link,
 general.clearChoices,Clear choices,
+general.matchupKeys.heading,Symbol definitions,
+general.matchupKeys.extremelyEffective,Extremely effective,
+general.matchupKeys.superEffective,Super effective,
+general.matchupKeys.effective,Effective,
+general.matchupKeys.notVeryEffective,Not very effective,
+general.matchupKeys.mostlyIneffective,Mostly ineffective,
+general.matchupKeys.hasNoEffect,Has no effect,

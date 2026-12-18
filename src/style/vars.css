@@ -76,8 +76,8 @@ something. You can set `color-scheme: dark` in a `@media` block. */
   /* How much to dim bright content in night mode */
   --content-dim: 1;
 
-  color: light-dark(#1d1b19, #e7e1dd);
-  background-color: light-dark(#fef8f4, #151311);
+  color: light-dark(#0e0e0e, #f9f9f9);
+  background-color: light-dark(#f9f9f9, #0e0e0e);
   color-scheme: light dark;
 
   font-family: var(--font-sans);

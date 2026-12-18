@@ -7,7 +7,6 @@
   },
   "offense": {
     "chooseTypes": "Velg typer",
-    "dealsXTo": "Gjør {{ x }} til",
     "abilities": {
       "choose": "Velg egenskaper"
     },
@@ -20,23 +19,11 @@
     },
     "coverage": {
       "heading": "Pokédex",
-      "edit": "Rediger liste",
-      "weakness": "Svak",
-      "normal": "Normal",
-      "resistance": "Motstå"
+      "edit": "Rediger liste"
     },
     "teraPokemon": "Tera Pokémon",
     "coverageList": {
-      "empty": "Ingen Pokémon funnet eller ingen typer valgt",
-      "weakness": {
-        "heading": "Svakhet analyse liste"
-      },
-      "normal": {
-        "heading": "Normal effektivitets analyse liste"
-      },
-      "resistance": {
-        "heading": "Motstendelser analyse liste"
-      }
+      "empty": "Ingen Pokémon funnet eller ingen typer valgt"
     }
   },
   "coverage": {
@@ -69,11 +56,9 @@
       "exported": "Eksporterte standard Pokémon former",
       "reset": "Lastet inn standard Pokémon former",
       "errored": "Error med å laste CSV. Ikke bytt overskrift navn."
-    },
-    "back": "Tilbake til angrep"
+    }
   },
   "defense": {
-    "takesXFrom": "Tar {{ x }} fra",
     "chooseAbility": "Velg evne",
     "chooseTeraType": "Velg tera type",
     "abilityNames": {
@@ -186,8 +171,7 @@
         "query": "grass ingen",
         "description": "Søk for Pokémon som bare er grass type, ingen andre type (f.eks. Tangela, Chikorita, Lilligant)."
       }
-    },
-    "back": "Tilbake til Pokédexen"
+    }
   },
   "more": {
     "contact": {

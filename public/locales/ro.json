@@ -7,7 +7,6 @@
   },
   "offense": {
     "chooseTypes": "Alege tipuri",
-    "dealsXTo": "Oferte {{ x }} spre",
     "abilities": {
       "choose": "Alege abilități"
     },
@@ -21,23 +20,11 @@
     },
     "coverage": {
       "heading": "Acoperire Pokédex",
-      "edit": "Editează lista",
-      "weakness": "Slab",
-      "normal": "Neutru",
-      "resistance": "Rezistent"
+      "edit": "Editează lista"
     },
     "teraPokemon": "Pokémoni Tera",
     "coverageList": {
-      "empty": "Niciun Pokémon găsit sau niciun tip selectat",
-      "weakness": {
-        "heading": "Listă de acoperire a slăbiciunilor"
-      },
-      "normal": {
-        "heading": "Listă de acoperire a eficacității neutre"
-      },
-      "resistance": {
-        "heading": "Listă de acoperire a rezistențelor"
-      }
+      "empty": "Niciun Pokémon găsit sau niciun tip selectat"
     }
   },
   "coverage": {
@@ -70,12 +57,10 @@
       "exported": "Forme de Pokémoni implicite exportate",
       "reset": "Încarcă forme de Pokémon implicit",
       "errored": "Eroare la încărcarea CSV. Nu schimbați numele antetului."
-    },
-    "back": "Înapoi la atac"
+    }
   },
   "defense": {
     "chooseTypes": "Alege tipuri",
-    "takesXFrom": "Ia {{ x }} de la",
     "chooseAbility": "Alege abilitatea",
     "chooseTeraType": "Alege abilitatea tera",
     "abilityNames": {
@@ -188,8 +173,7 @@
         "query": "iarbă / nimic",
         "description": "Căutați Pokémon care sunt doar tip iarbă, fără al doilea tip (de exemplu, Tangela, Chikorita, Lilligant)."
       }
-    },
-    "back": "Înapoi la Pokédex"
+    }
   },
   "more": {
     "contact": {

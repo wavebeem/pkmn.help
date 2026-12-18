@@ -1,7 +1,6 @@
 .root {
   display: grid;
   padding: var(--padding3);
-  /* padding-top: calc(-1 * var(--padding3)); */
   gap: var(--padding3) var(--padding5);
 }
 

@@ -7,7 +7,6 @@
   },
   "offense": {
     "chooseTypes": "选择属性",
-    "dealsXTo": "产生 {{ x }} 伤害",
     "abilities": {
       "choose": "选择特性"
     },
@@ -21,23 +20,11 @@
     },
     "coverage": {
       "heading": "宝可梦图鉴覆盖率",
-      "edit": "编辑列表",
-      "weakness": "被克制",
-      "normal": "没有属性相克",
-      "resistance": "抵抗"
+      "edit": "编辑列表"
     },
     "teraPokemon": "太晶宝可梦",
     "coverageList": {
-      "empty": "没有找到宝可梦或没有选择属性",
-      "weakness": {
-        "heading": "效果绝佳列表"
-      },
-      "normal": {
-        "heading": "效果一般列表"
-      },
-      "resistance": {
-        "heading": "效果不好列表"
-      }
+      "empty": "没有找到宝可梦或没有选择属性"
     }
   },
   "coverage": {
@@ -70,11 +57,9 @@
       "exported": "已导出默认宝可梦",
       "reset": "已加载默认宝可梦",
       "errored": "加载CSV错误。请勿更改列标题名称。"
-    },
-    "back": "返回攻击方"
+    }
   },
   "defense": {
-    "takesXFrom": "受到 {{ x }} 伤害",
     "chooseAbility": "特性",
     "chooseTeraType": "选择太晶属性",
     "abilityNames": {
@@ -189,8 +174,7 @@
         "query": "草 无",
         "description": "搜索只有草属性，没有第二属性的宝可梦（例：蔓藤怪、菊草叶、裙儿小姐）。"
       }
-    },
-    "back": "返回图鉴"
+    }
   },
   "more": {
     "contact": {

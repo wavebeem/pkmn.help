@@ -1,12 +1,9 @@
-/* Same --md-* tokens as dark mode, just mapped to different roles. */
 [data-theme="night"] {
   --color-bg-input: var(--md-surface-container-high);
-  --color-bg-input-lowest: var(--md-surface-container-lowest);
   --color-bg-base: var(--md-surface-container-lowest);
   --color-bg-ghost: var(--md-surface-container-lowest);
 
   --color-card-bg: var(--md-background);
-  --color-card-highlight: var(--md-surface-container);
 
   --color-primary: var(--md-on-surface);
   --color-secondary: var(--md-on-surface-variant);
@@ -22,11 +19,9 @@
   --color-header-fg: var(--md-on-surface);
 
   --color-tabs-base: var(--md-background);
-  --color-tabs-highlight: var(--md-surface-container);
   --color-tabs-text: var(--md-on-surface);
 
   --color-sidebar-base: var(--md-background);
-  --color-sidebar-highlight: var(--md-surface-container-low);
   --color-sidebar-text: var(--md-on-surface);
 
   --color-nav-selected-bg: var(--md-surface-container-high);
@@ -37,6 +32,10 @@
 
   --color-selected-container-bg: var(--md-surface-container-highest);
   --color-selected-container-fg: var(--md-on-surface);
+
+  --color-stacked-primary: var(--md-primary);
+  --color-stacked-secondary: var(--md-secondary);
+  --color-stacked-tertiary: var(--md-tertiary);
 
   --color-tertiary: var(--color-primary);
   --color-tertiary-fg: var(--color-bg-base);

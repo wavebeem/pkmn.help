@@ -12,7 +12,6 @@
   },
   "offense": {
     "chooseTypes": "Choose the type for each attack move",
-    "dealsXTo": "Deals up to {{ x }} damage to",
     "mode": {
       "combination": "Dual-type attack",
       "single": "Single-type attack"
@@ -20,7 +19,6 @@
     "matchups": {
       "summary": {
         "heading": "Matchup summary",
-        "damage": "Damage",
         "combinations": {
           "heading": "Combinations",
           "empty": "No types"
@@ -43,23 +41,11 @@
     },
     "coverage": {
       "heading": "Pokédex coverage",
-      "edit": "Edit list",
-      "weakness": "Weak",
-      "normal": "Neutral",
-      "resistance": "Resist"
+      "edit": "Edit list"
     },
     "teraPokemon": "Tera Pokémon",
     "coverageList": {
-      "empty": "No Pokémon found or no types selected",
-      "weakness": {
-        "heading": "Weakness coverage list"
-      },
-      "normal": {
-        "heading": "Neutral effectiveness coverage list"
-      },
-      "resistance": {
-        "heading": "Resistance coverage list"
-      }
+      "empty": "No Pokémon found or no types selected"
     }
   },
   "coverage": {
@@ -92,12 +78,10 @@
       "exported": "Exported default Pokémon forms",
       "reset": "Loaded default Pokémon forms",
       "errored": "Error loading CSV. Don't change header names."
-    },
-    "back": "Back to offense"
+    }
   },
   "defense": {
     "chooseTypes": "Choose defending Pokémon types",
-    "takesXFrom": "Takes {{ x }} from",
     "chooseAbility": "Choose ability",
     "chooseTeraType": "Choose tera type",
     "abilityNames": {
@@ -219,8 +203,7 @@
         "query": "grass none",
         "description": "Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant)."
       }
-    },
-    "back": "Back to Pokédex"
+    }
   },
   "about": {
     "easterEgg": {
@@ -337,6 +320,15 @@
   },
   "general": {
     "copyLink": "Copy link",
-    "clearChoices": "Clear choices"
+    "clearChoices": "Clear choices",
+    "matchupKeys": {
+      "heading": "Symbol definitions",
+      "extremelyEffective": "Extremely effective",
+      "superEffective": "Super effective",
+      "effective": "Effective",
+      "notVeryEffective": "Not very effective",
+      "mostlyIneffective": "Mostly ineffective",
+      "hasNoEffect": "Has no effect"
+    }
   }
 }

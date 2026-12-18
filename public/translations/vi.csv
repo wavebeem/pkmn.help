@@ -9,11 +9,9 @@ navigation.about,About,Thông Tin
 navigation.menu,Menu,Menu
 navigation.close,Close,Đóng
 offense.chooseTypes,Choose the type for each attack move,Chọn hệ tấn công
-offense.dealsXTo,Deals up to {{ x }} damage to,Gây {{ x }} sát thương đến
 offense.mode.combination,Dual-type attack,Song hệ
 offense.mode.single,Single-type attack,Đơn hệ
 offense.matchups.summary.heading,Matchup summary,Tóm tắt số liệu sát thương
-offense.matchups.summary.damage,Damage,Sát thương
 offense.matchups.summary.combinations.heading,Combinations,Tổ hợp đơn/song hệ
 offense.matchups.summary.combinations.empty,No types,Không có đơn/song hệ nào
 offense.matchups.types.heading,Matchup types,Sát thương đến các đơn/song hệ
@@ -24,14 +22,8 @@ offense.specialMoves.names.thousand_arrows,Thousand Arrows,Ngàn Mũi Tên (Thou
 offense.specialMoves.names.flying_press,Flying Press,Ép Bay (Flying Press)
 offense.coverage.heading,Pokédex coverage,Danh sách khả năng bao phủ của tất cả Pokémon trong Pokédex
 offense.coverage.edit,Edit list,Sửa danh sách
-offense.coverage.weakness,Weak,Các Pokémon yếu
-offense.coverage.normal,Neutral,Các Pokémon không yếu hay kháng cự
-offense.coverage.resistance,Resist,Các Pokémon kháng cự
 offense.teraPokemon,Tera Pokémon,Pokémon Tera hóa
 offense.coverageList.empty,No Pokémon found or no types selected,Không có Pokémon nào hoặc không có hệ được chọn
-offense.coverageList.weakness.heading,Weakness coverage list,Danh sách các Pokémon yếu
-offense.coverageList.normal.heading,Neutral effectiveness coverage list,Danh sách các Pokémon không yếu hay kháng cự
-offense.coverageList.resistance.heading,Resistance coverage list,Danh sách các Pokémon kháng cự
 coverage.heading,Pokédex coverage,Danh sách khả năng bao phủ hệ của tất cả Pokémon trong Pokédex
 coverage.paragraph1,"Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch.",Nhập/xuất tệp CSV Pokédex tùy chỉnh để xem khả năng bao phủ hệ của các Pokémon khác nhau. Tạo tệp CSV tùy chỉnh chỉ với Pokémon cấp OU hoặc thậm chí tạo Pokémon của riêng bạn từ đầu.
 coverage.paragraph2,"CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column).","Dữ liệu CSV được tải theo tên tiêu đề cột chứ không phải theo thứ tự cột, vì vậy bạn có thể thêm hoặc sắp xếp lại các cột nếu muốn (ví dụ: thêm cột “cấp” hoặc cột “ghi chú”)."
@@ -52,9 +44,7 @@ coverage.status.imported,Imported {{ n }} Pokémon forms from “{{ file }}”,"
 coverage.status.exported,Exported default Pokémon forms,Xuất tệp các hình dạng Pokémon mặc định
 coverage.status.reset,Loaded default Pokémon forms,Load các hình dạng Pokémon mặc định
 coverage.status.errored,Error loading CSV. Don't change header names.,Lỗi tải CSV. Bạn đừng thay đổi tiêu đề.
-coverage.back,Back to offense,Quay lại trang Tấn Công
 defense.chooseTypes,Choose defending Pokémon types,"Chọn hệ (tối đa hai, ba nếu điều chỉnh cài đặt)"
-defense.takesXFrom,Takes {{ x }} from,Nhận {{ x }} sát thương từ
 defense.chooseAbility,Choose ability,Chọn Đặc Tính
 defense.chooseTeraType,Choose tera type,Chọn hệ tera
 defense.abilityNames.none,None,Không có
@@ -139,7 +129,6 @@ pokedexHelp.searchExamples.doubleType.query,water flying,nuoc bay
 pokedexHelp.searchExamples.doubleType.description,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).,Tìm kiếm các Pokémon thuộc song hệ Nước/Bay (ví dụ: Gyarados) hay Bay/Nước (ví dụ: Cramorant).
 pokedexHelp.searchExamples.singleType.query,grass none,co trong
 pokedexHelp.searchExamples.singleType.description,"Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant).","Tìm kiếm các Pokémon chỉ thuộc hệ Cỏ và không hệ thứ hai nào khác (ví dụ: Tangela, Chikorita, Lilligant)."
-pokedexHelp.back,Back to Pokédex,Quay lại trang Pokédex
 about.easterEgg.button,Show random Pokémon,Xem 1 Pokémon ngẫu nhiên
 more.contact.heading,Contact me,Liên hệ với tôi
 more.contact.intro,"Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator).","Xin chào, tôi là <homepage>Sage</homepage> vào tôi là người tạo ra trang web Máy Tính Toán Hệ trong Pokémon này (PKMN.help)."
@@ -205,3 +194,10 @@ banners.updateReady.whatsNew,What’s new,Tin tức mới
 banners.updateReady.update,Update,Cập nhật
 general.copyLink,Copy link,Sao chép link
 general.clearChoices,Clear choices,Xóa
+general.matchupKeys.heading,Symbol definitions,
+general.matchupKeys.extremelyEffective,Extremely effective,
+general.matchupKeys.superEffective,Super effective,
+general.matchupKeys.effective,Effective,
+general.matchupKeys.notVeryEffective,Not very effective,
+general.matchupKeys.mostlyIneffective,Mostly ineffective,
+general.matchupKeys.hasNoEffect,Has no effect,

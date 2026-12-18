@@ -9,11 +9,9 @@ navigation.about,About,Über
 navigation.menu,Menu,Menü
 navigation.close,Close,Schließen
 offense.chooseTypes,Choose the type for each attack move,Typen auswählen
-offense.dealsXTo,Deals up to {{ x }} damage to,Richtet {{ x }} Schaden an bei
 offense.mode.combination,Dual-type attack,Kombination
 offense.mode.single,Single-type attack,Einzeln
 offense.matchups.summary.heading,Matchup summary,Zusammenfassung der Paarungen
-offense.matchups.summary.damage,Damage,Schaden
 offense.matchups.summary.combinations.heading,Combinations,Kombinationen
 offense.matchups.summary.combinations.empty,No types,Keine Typen
 offense.matchups.types.heading,Matchup types,Typen der Paarungen
@@ -24,14 +22,8 @@ offense.specialMoves.names.thousand_arrows,Thousand Arrows,Tausend Pfeile
 offense.specialMoves.names.flying_press,Flying Press,Flying Press
 offense.coverage.heading,Pokédex coverage,Pokédex-Abdeckung
 offense.coverage.edit,Edit list,Liste bearbeiten
-offense.coverage.weakness,Weak,Sehr effektiv
-offense.coverage.normal,Neutral,Normal effektiv
-offense.coverage.resistance,Resist,Nicht sehr effektiv
 offense.teraPokemon,Tera Pokémon,Terakristall-Pokémon
 offense.coverageList.empty,No Pokémon found or no types selected,Keine Pokémon gefunden oder keine Typen ausgewählt
-offense.coverageList.weakness.heading,Weakness coverage list,Schwächen-Abdeckungsliste
-offense.coverageList.normal.heading,Neutral effectiveness coverage list,Neutrale Effektivitäts-Abdeckungsliste
-offense.coverageList.resistance.heading,Resistance coverage list,Resistenzen-Abdeckungsliste
 coverage.heading,Pokédex coverage,Pokédex-Abdeckung
 coverage.paragraph1,"Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch.","Importiere/exportiere benutzerdefinierte Pokédex-CSV-Dateien, um die Abdeckung verschiedener Pokémon zu sehen. Erstelle eine benutzerdefinierte CSV-Datei nur mit OU-Tier-Pokémon oder erstelle deine eigenen Pokémon von Grund auf."
 coverage.paragraph2,"CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column).","CSV-Daten werden nach dem Namen der Spaltenüberschrift geladen, nicht nach der Reihenfolge der Spalten. Du kannst also nach Belieben Spalten hinzufügen oder neu anordnen (z. B. eine Spalte ""Tier"" oder eine Spalte ""Notizen"" hinzufügen)."
@@ -52,9 +44,7 @@ coverage.status.imported,Imported {{ n }} Pokémon forms from “{{ file }}”,{
 coverage.status.exported,Exported default Pokémon forms,Standard-Pokémon-Formen exportiert
 coverage.status.reset,Loaded default Pokémon forms,Standard-Pokémon-Formen geladen
 coverage.status.errored,Error loading CSV. Don't change header names.,Fehler beim Laden der CSV. Ändere keine Kopfzeilennamen.
-coverage.back,Back to offense,Zurück zum Angriff
 defense.chooseTypes,Choose defending Pokémon types,Verteidigende Typen auswählen
-defense.takesXFrom,Takes {{ x }} from,Erhält {{ x }} Schaden von
 defense.chooseAbility,Choose ability,Fähigkeit auswählen
 defense.chooseTeraType,Choose tera type,Tera-Typ auswählen
 defense.abilityNames.none,None,Keine Fähigkeit
@@ -139,7 +129,6 @@ pokedexHelp.searchExamples.doubleType.query,water flying,Wasser Flug
 pokedexHelp.searchExamples.doubleType.description,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).,"Suche nach Pokémon, die vom Typ Wasser/Flug (z. B. Garados) oder Flug/Wasser (z. B. Pelipper) sind."
 pokedexHelp.searchExamples.singleType.query,grass none,Pflanze Kein
 pokedexHelp.searchExamples.singleType.description,"Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant).","Suche nach Pokémon, die nur vom Typ Pflanze sind und keinen Zweittyp besitzen (z. B. Tangela, Endivie, Dressella)."
-pokedexHelp.back,Back to Pokédex,Zurück zum Pokédex
 about.easterEgg.button,Show random Pokémon,Zufälliges Pokémon anzeigen
 more.contact.heading,Contact me,Kontakt
 more.contact.intro,"Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator).","Hallo, ich bin <homepage>Sage</homepage> (they/them), die Person hinter PKMN.help (Pokémon-Typenrechner)."
@@ -205,3 +194,10 @@ banners.updateReady.whatsNew,What’s new,Was gibt's Neues?
 banners.updateReady.update,Update,Aktualisieren
 general.copyLink,Copy link,Link kopieren
 general.clearChoices,Clear choices,Auswahl zurücksetzen
+general.matchupKeys.heading,Symbol definitions,
+general.matchupKeys.extremelyEffective,Extremely effective,
+general.matchupKeys.superEffective,Super effective,
+general.matchupKeys.effective,Effective,
+general.matchupKeys.notVeryEffective,Not very effective,
+general.matchupKeys.mostlyIneffective,Mostly ineffective,
+general.matchupKeys.hasNoEffect,Has no effect,

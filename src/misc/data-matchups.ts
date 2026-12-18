@@ -1,4 +1,5 @@
 import { versionGroupToGeneration } from "../hooks/useGeneration";
+import { clamp } from "./clamp";
 import { compare } from "./compare";
 import { Generation } from "./data-generations";
 import {
@@ -10,6 +11,7 @@ import {
   typesForVersionGroup,
 } from "./data-types";
 import { VersionGroup } from "./data-version-groups";
+import { ItemOf } from "./util";
 
 export const battleVariants = ["regular", "inverse_battle"] as const;
 export type BattleVariant = (typeof battleVariants)[number];
@@ -396,16 +398,23 @@ const generationMatchupMaps = {
 };
 
 class Matchup {
-  constructor(
-    // public generation: Generation,
-    public types: Type[],
-    public effectiveness: number,
-    public formName?: string,
-  ) {}
+  public types: Type[];
+  public effectiveness: number;
+  public formName?: string;
+
+  constructor(types: Type[], effectiveness: number, formName?: string) {
+    this.types = types;
+    this.effectiveness = snapEffectiveness(effectiveness);
+    this.formName = formName;
+  }
 }
 
 export class GroupedMatchups {
-  constructor(public matchups: Matchup[]) {}
+  public matchups: Matchup[];
+
+  constructor(matchups: Matchup[]) {
+    this.matchups = matchups;
+  }
 
   toTestFormat(): Record<string, any> {
     return Object.fromEntries(
@@ -414,8 +423,9 @@ export class GroupedMatchups {
   }
 
   typesFor(effectivenes: number): Type[][] {
+    const eff = snapEffectiveness(effectivenes);
     return this.matchups
-      .filter((m) => m.effectiveness === effectivenes)
+      .filter((m) => m.effectiveness === eff)
       .map((m) => m.types);
   }
 
@@ -556,4 +566,42 @@ export function defensiveMatchups({
     return new Matchup([t], eff);
   });
   return new GroupedMatchups(matchups);
+}
+
+export const matchupKeys = [
+  "extremelyEffective",
+  "superEffective",
+  "effective",
+  "notVeryEffective",
+  "mostlyIneffective",
+  "hasNoEffect",
+] as const;
+
+export type MatchupKey = ItemOf<typeof matchupKeys>;
+
+export function effectivenessToMatchupKey(eff: number): MatchupKey {
+  const snapped = snapEffectiveness(eff);
+  if (snapped === 4) return "extremelyEffective";
+  if (snapped === 2) return "superEffective";
+  if (snapped === 1) return "effective";
+  if (snapped === 1 / 2) return "notVeryEffective";
+  if (snapped === 1 / 4) return "mostlyIneffective";
+  if (snapped === 0) return "hasNoEffect";
+  throw new Error("invalid effectiveness");
+}
+
+export function matchupKeyToEffectiveness(key: MatchupKey): number {
+  if (key === "extremelyEffective") return 4;
+  if (key === "superEffective") return 2;
+  if (key === "effective") return 1;
+  if (key === "notVeryEffective") return 1 / 2;
+  if (key === "mostlyIneffective") return 1 / 4;
+  if (key === "hasNoEffect") return 0;
+  throw new Error("invalid effectiveness");
+}
+
+function snapEffectiveness(eff: number): number {
+  if (eff <= 0) return eff;
+  const nearestPower = 2 ** Math.round(Math.log2(eff));
+  return clamp(nearestPower, 1 / 4, 4);
 }

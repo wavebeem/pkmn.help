@@ -1,4 +1,16 @@
 .root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding2);
+
+  --cell-size: 2rem;
+
+  @media (width>=60rem) {
+    --cell-size: 3rem;
+  }
+}
+
+.tableWrapperWrapper {
   border-radius: var(--border-radius1);
 }
 
@@ -34,7 +46,7 @@
 }
 
 .td {
-  min-width: 4rem;
+  min-width: var(--cell-size);
   padding: 0 var(--padding1);
   background: color-mix(
     in srgb,
@@ -54,7 +66,7 @@
 
 .thCorner,
 .thTop {
-  padding: var(--padding0) var(--padding2);
+  padding: var(--padding0);
   font-weight: var(--weight-medium);
   background-color: var(--color-card-bg);
   border-radius: var(--border-radius0);
@@ -72,7 +84,12 @@
 }
 
 .thTop {
-  min-width: 4rem;
+  min-width: var(--cell-size);
+
+  > * {
+    /* Center SVGs */
+    vertical-align: middle;
+  }
 }
 
 .thLeft {
@@ -82,5 +99,17 @@
 @media (width >= 30rem) {
   .root {
     max-width: max-content;
+  }
+}
+
+.symbolMeanings {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--padding1) var(--padding2);
+
+  &,
+  dt,
+  dd {
+    margin: 0;
   }
 }

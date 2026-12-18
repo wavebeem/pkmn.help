@@ -16,24 +16,65 @@ import { execSync } from "child_process";
 import { writeFileSync } from "fs";
 import {
   DynamicScheme,
+  Hct,
+  Platform,
+  SpecVersion,
   TonalPalette,
   Variant,
-  Hct,
   argbFromHex,
   hexFromArgb,
-} from "@material/material-color-utilities";
+} from "@materialx/material-color-utilities";
 
 const contrastLevel = 0;
-const fallbackVariant = Variant.TONAL_SPOT;
-const neutralVariant = Variant.NEUTRAL;
+
+// ## TONAL_SPOT
+// Low-medium colorfulness, tertiary hue related to source. Default Material
+// You theme (Android 12/13).
+//
+// ## VIBRANT
+// Maxes out colorfulness at every position in the primary palette.
+//
+// ## EXPRESSIVE
+// Intentionally detached from the source color.
+//
+// ## NEUTRAL
+// Near grayscale.
+//
+// ## MONOCHROME
+// Grayscale.
+//
+// ## FIDELITY
+// Source color goes straight into primaryContainer (~5 tone shift for
+// contrast); tertiary is a computed complement.
+//
+// ## CONTENT
+// Same behavior as FIDELITY, framed for content-derived (not brand) source
+// colors.
+//
+// ## RAINBOW
+// Playful, source color's hue doesn't appear in the theme.
+//
+// ## FRUIT_SALAD
+// Same as RAINBOW.
+const fallbackVariant = Variant.MONOCHROME;
+const neutralVariant = Variant.MONOCHROME;
+const specVersion = SpecVersion.SPEC_2025;
+const platform = Platform.PHONE;
+
+const typeColors = {
+  fire: "#e62829",
+  water: "#2980ef",
+  grass: "#3fa129",
+  electric: "#fac000",
+};
 
 // Matches src/misc/colors.ts's typeColors. Already the app's palette.
-const primarySeedHex = "#e62829"; // fire
-const secondarySeedHex = "#2980ef"; // water
-const tertiarySeedHex = "#3fa129"; // grass
+const primarySeedHex = typeColors.fire;
+const secondarySeedHex = typeColors.water;
+const tertiarySeedHex = typeColors.grass;
 
-const lightNeutralSeedHex = "#fac000"; // electric
-const darkNeutralSeedHex = "#fac000"; // electric
+const lightNeutralSeedHex = typeColors.water;
+const darkNeutralSeedHex = typeColors.water;
 
 // Per-role tone assignments for a role built from a single TonalPalette at
 // contrastLevel 0. Same values as @material/material-color-utilities's own
@@ -63,10 +104,8 @@ const CUSTOM_ROLE_TONES = {
 };
 type ToneKey = keyof typeof CUSTOM_ROLE_TONES.light;
 
-// Above this tone, sRGB can't hold much chroma for red/blue hues, but green
-// barely tapers off at all -- so an uncapped tone 80+ makes tertiary (grass)
-// look neon next to primary/secondary's pastels at the same tone. Cap chroma
-// there to keep all three accents in the same family.
+// Green can hold way more chroma than red and blue. Implement a max chroma so
+// we don't show neon green next to dull red and blue.
 const HIGH_TONE_THRESHOLD = 70;
 const HIGH_TONE_MAX_CHROMA = 36;
 
@@ -137,6 +176,8 @@ function neutralScheme(seedHex: string, isDark: boolean): DynamicScheme {
   return new DynamicScheme({
     sourceColorHct: Hct.fromInt(argbFromHex(seedHex)),
     variant: neutralVariant,
+    specVersion,
+    platform,
     contrastLevel,
     isDark,
   });
@@ -146,6 +187,8 @@ function fallbackScheme(isDark: boolean): DynamicScheme {
   return new DynamicScheme({
     sourceColorHct: Hct.fromInt(argbFromHex(primarySeedHex)),
     variant: fallbackVariant,
+    specVersion,
+    platform,
     contrastLevel,
     isDark,
   });

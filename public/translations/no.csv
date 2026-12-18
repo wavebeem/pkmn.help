@@ -9,11 +9,9 @@ navigation.about,About,
 navigation.menu,Menu,
 navigation.close,Close,
 offense.chooseTypes,Choose the type for each attack move,Velg typer
-offense.dealsXTo,Deals up to {{ x }} damage to,Gjør {{ x }} til
 offense.mode.combination,Dual-type attack,
 offense.mode.single,Single-type attack,
 offense.matchups.summary.heading,Matchup summary,
-offense.matchups.summary.damage,Damage,
 offense.matchups.summary.combinations.heading,Combinations,
 offense.matchups.summary.combinations.empty,No types,
 offense.matchups.types.heading,Matchup types,
@@ -24,14 +22,8 @@ offense.specialMoves.names.thousand_arrows,Thousand Arrows,Tusen piler
 offense.specialMoves.names.flying_press,Flying Press,
 offense.coverage.heading,Pokédex coverage,Pokédex
 offense.coverage.edit,Edit list,Rediger liste
-offense.coverage.weakness,Weak,Svak
-offense.coverage.normal,Neutral,Normal
-offense.coverage.resistance,Resist,Motstå
 offense.teraPokemon,Tera Pokémon,Tera Pokémon
 offense.coverageList.empty,No Pokémon found or no types selected,Ingen Pokémon funnet eller ingen typer valgt
-offense.coverageList.weakness.heading,Weakness coverage list,Svakhet analyse liste
-offense.coverageList.normal.heading,Neutral effectiveness coverage list,Normal effektivitets analyse liste
-offense.coverageList.resistance.heading,Resistance coverage list,Motstendelser analyse liste
 coverage.heading,Pokédex coverage,Pokédex analyse
 coverage.paragraph1,"Import/export custom Pokédex CSV files to see coverage for different Pokémon. Create a custom CSV file with just the OU tier Pokémon, or even create your own Pokémon from scratch.","Importer/eksporter egene Pokédex CSV filer for å se analyser av forskjellige Pokémon. Skap en tilpasset CSV fil med bare OU nivå Pokémon, eller lag dine egen Pokémon fra bunnen av."
 coverage.paragraph2,"CSV data is loaded by column header name, not column order, so you can add or re-order columns if you want (e.g. add a “tier” column, or a “notes” column).","CSV data er lastet ved kolonneoverskrift navn, ikke kolonne rekkefølge, så du kan legge til eller endre rekkefølgen til kolonner hvis du har lyst til. (f.eks. legge til et ""nivå"" kolonne, eller en ""notater"" kolonne)."
@@ -52,9 +44,7 @@ coverage.status.imported,Imported {{ n }} Pokémon forms from “{{ file }}”,"
 coverage.status.exported,Exported default Pokémon forms,Eksporterte standard Pokémon former
 coverage.status.reset,Loaded default Pokémon forms,Lastet inn standard Pokémon former
 coverage.status.errored,Error loading CSV. Don't change header names.,Error med å laste CSV. Ikke bytt overskrift navn.
-coverage.back,Back to offense,Tilbake til angrep
 defense.chooseTypes,Choose defending Pokémon types,Velg typer
-defense.takesXFrom,Takes {{ x }} from,Tar {{ x }} fra
 defense.chooseAbility,Choose ability,Velg evne
 defense.chooseTeraType,Choose tera type,Velg tera type
 defense.abilityNames.none,None,Ingen
@@ -139,7 +129,6 @@ pokedexHelp.searchExamples.doubleType.query,water flying,vann flygende
 pokedexHelp.searchExamples.doubleType.description,Search for Pokémon that are either Water/Flying (e.g. Gyarados) or Flying/Water (e.g. Cramorant).,Søk for Pokémon som bare er vann/flygende (f.eks. Gyarados) eller flygende/vann (f.eks. Cramorant).
 pokedexHelp.searchExamples.singleType.query,grass none,grass ingen
 pokedexHelp.searchExamples.singleType.description,"Search for Pokémon that are only Grass type, no 2nd type (e.g. Tangela, Chikorita, Lilligant).","Søk for Pokémon som bare er grass type, ingen andre type (f.eks. Tangela, Chikorita, Lilligant)."
-pokedexHelp.back,Back to Pokédex,Tilbake til Pokédexen
 about.easterEgg.button,Show random Pokémon,
 more.contact.heading,Contact me,Ta kontakt med meg
 more.contact.intro,"Hi, I'm <homepage>Sage</homepage> (they/them), the creator of PKMN.help (Pokémon Type Calculator).","Hei, jeg er <homepage>Sage</homepage> (de/dem), og jeg har laget Pokémon Type Kalkulator (PKMN.help)."
@@ -205,3 +194,10 @@ banners.updateReady.whatsNew,What’s new,Hva er nytt
 banners.updateReady.update,Update,Oppdatering
 general.copyLink,Copy link,Kopier lenke
 general.clearChoices,Clear choices,
+general.matchupKeys.heading,Symbol definitions,
+general.matchupKeys.extremelyEffective,Extremely effective,
+general.matchupKeys.superEffective,Super effective,
+general.matchupKeys.effective,Effective,
+general.matchupKeys.notVeryEffective,Not very effective,
+general.matchupKeys.mostlyIneffective,Mostly ineffective,
+general.matchupKeys.hasNoEffect,Has no effect,
