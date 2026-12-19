@@ -75,15 +75,19 @@ export default defineConfig((env) => {
             ...[16, 32, 180, 192, 512].map((size) => pwaIcon("regular", size)),
             ...[180, 192, 512].map((size) => pwaIcon("maskable", size)),
           ],
-          // You MUST set these or Android will make the system navigation
-          // controls TEAL somehow. You also can't override this for light vs
-          // dark mode, so set it to dark colors to avoid flashbanging dark mode
-          // users. I think Safari ignores both of these, but here we are.
 
-          theme_color: undefined,
-          background_color: undefined,
-          // theme_color: "#0e0e0e",
-          // background_color: "#0e0e0e",
+          // Since you can't override the theme and background colors based on
+          // light/dark mode, it's best to hardcode dark values here. The OS may
+          // respect your light/dark mode theme, but that means that if you
+          // change the theme in JS it won't follow. Just hard code to dark mode
+          // to avoid flashbanging anyone, and it just looks fine in light mode
+          // anyway since it just overrides the Android navigation bar. The top
+          // notification bar respects JS-based HTML <meta> tags.
+          theme_color: "#0e0e0e",
+          background_color: "#0e0e0e",
+          // ^ you can override these values to missing with `undefined`, since
+          // vite-plugin-pwa gives us teal and white by default lol. But this
+          // has its own drawbacks.
 
           display: "standalone",
         },
