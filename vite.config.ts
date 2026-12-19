@@ -82,9 +82,10 @@ export default defineConfig((env) => {
           // change the theme in JS it won't follow. Just hard code to dark mode
           // to avoid flashbanging anyone, and it just looks fine in light mode
           // anyway since it just overrides the Android navigation bar. The top
-          // notification bar respects JS-based HTML <meta> tags.
-          theme_color: "#0e0e0e",
-          background_color: "#0e0e0e",
+          // notification bar respects JS-based HTML <meta> tags. Let's make it
+          // follow the darkest theme, Night mode.
+          theme_color: "#000000",
+          background_color: "#000000",
           // ^ you can override these values to missing with `undefined`, since
           // vite-plugin-pwa gives us teal and white by default lol. But this
           // has its own drawbacks.
