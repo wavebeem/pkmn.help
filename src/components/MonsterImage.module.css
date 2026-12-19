@@ -28,10 +28,12 @@
   opacity: var(--content-dim);
   transition: var(--motion-duration-short3) var(--motion-easing-standard);
   transition-property: opacity;
-}
 
-.image:hover {
-  opacity: 1;
+  @media (hover: hover) {
+    &:hover {
+      opacity: 1;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -12,38 +12,40 @@
   align-items: center;
   display: grid;
   grid-template-columns: auto 1fr;
-}
 
-.badge:hover {
-  opacity: 1;
-}
+  &[data-size="small"] {
+    font-size: var(--font-size1);
+    padding: var(--padding1) var(--padding2);
+    min-height: 1rem;
+  }
 
-.badge[data-size="small"] {
-  font-size: var(--font-size1);
-  padding: var(--padding1) var(--padding2);
-  min-height: 1rem;
-}
+  &[data-size="medium"] {
+    font-size: var(--font-size2);
+    padding: 6px var(--padding2);
+    min-height: 1rem;
+  }
 
-.badge[data-size="medium"] {
-  font-size: var(--font-size2);
-  padding: 6px var(--padding2);
-  min-height: 1rem;
-}
+  &[data-type="stellar"] {
+    background: var(--stellar-background-linear);
+    background-origin: border-box;
+  }
 
-.badge[data-type="stellar"] {
-  background: var(--stellar-background-linear);
-  background-origin: border-box;
-}
+  &[data-type="none"] {
+    background: none;
+    border-color: var(--color-border-disabled);
+    color: var(--color-secondary);
+  }
 
-.badge[data-type="none"] {
-  background: none;
-  border-color: var(--color-border-disabled);
-  color: var(--color-secondary);
-}
+  &[data-variant="ghost"] {
+    border-color: transparent;
+    border-radius: var(--border-radius1);
+  }
 
-.badge[data-variant="ghost"] {
-  border-color: transparent;
-  border-radius: var(--border-radius1);
+  @media (hover: hover) {
+    &:hover {
+      opacity: 1;
+    }
+  }
 }
 
 .label {

@@ -2,6 +2,10 @@
 
 A list of user-facing changes to PKMN.help in newest-first order.
 
+## 2026-12-19
+
+- Updated the background colors for installed apps
+
 ## 2026-12-18
 
 - Updated meters to be easier to compare (more sharp edges)
@@ -16,7 +20,7 @@ A list of user-facing changes to PKMN.help in newest-first order.
   symbols
 
   - ★ Extremely effective
-  - ⭗ Super effective
+  - ◎ Super effective
   - ⭘ Effective
   - △ Not very effective
   - ▼ Mostly ineffective
@@ -165,7 +169,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
     - I will read your response emails, but please try using it for a little
       while before sending over your thoughts
-
       - All redesigns take time to get used to; even the ones I do to my own
         sites lol
 
@@ -225,7 +228,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
   to have the right type tables
 
 - Removed some Pokémon forms incorrectly listed in certain Pokédexes
-
   - You can email me about problems you find, but know that I know it's sort of
     a mess right now
 
@@ -262,7 +264,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
     idea of a good time
 
   - I would like to get this issue fixed in my data source, PokeAPI
-
     - https://github.com/PokeAPI/pokeapi/issues/1266
 
 ## 2026-06-09
@@ -321,9 +322,7 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Added Gigantamax forms to the Pokédex
 
 - Added most cosmetic forms to the Pokédex
-
   - Please let me know if you see any that don't look useful
-
     - I've tried to remove forms that don't have images or unique stats/types,
       such as Koraidon and Miraidon's forms
 
@@ -449,7 +448,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
   - I like how it feels better on the bottom, but it's really buggy in Firefox
     on Android, and leaving the bottom of the screen open to content works
     better in Chrome on Android with gesture navigation enabled
-
     - Ask me how I feel about mobile browsers on Android some time :)
 
 - Fixed an issue where old URLs ended up in a weird state
@@ -493,7 +491,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
   - If you have the site installed as an app on your phone/computer, you will
     need to uninstall the app and then install it again to get the new icon
-
     - This is just a limitation of installing web apps, as far as I know
 
 - Updated theme colors
@@ -505,7 +502,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Updated French translation
 
 - Removed the single type input limit on the Single Offense calculator
-
   - I still think this calculator is weird, but in the interest of keeping
     things that people were enjoying, this is back in its original form now
 
@@ -718,7 +714,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - Added support for the upcoming "chin" change for Android Chrome, allowing the
   system "gesture bar" to draw inside of the web page
-
   - Functionally, this removes the little white/black background section under
     the gesture bar, causing the web page to look more like a native app
 
@@ -986,7 +981,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2024-06-06
 
 - Fixed a bug where types could be selected more than once
-
   - e.g. Select Fire as second type, then select fire as the first type. The
     second type will be visually disabled, but the Pokémon will have two Fire
     types, leading to incorrect matchup information.
@@ -1017,7 +1011,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
   - Collapsible headings don't have empty unclickable space
 
   - Most headings are open initially
-
     - I've only closed the really long ones
 
 - Simplified the error page (hopefully you've never seen it before...)
@@ -1193,7 +1186,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Fixed Pokéball icon in the header being squished at certain screen sizes
 
 - Removed "editCSVonline" from list of CSV apps
-
   - It doesn't handle items with commas correctly :(
 
 ## 2024-03-21
@@ -1326,7 +1318,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Updated Portuguese (Brazil) translation
 
 - Added section showing translation completion
-
   - Please help me translate this site!
 
 ## 2024-01-16
@@ -1456,7 +1447,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
   - Now every language except Polish and Russian can fit 4 columns of types on a
     desktop monitor
-
     - Polish and Russian only fit 3, sorry
 
 ## 2023-04-11

@@ -127,8 +127,10 @@ a {
   text-decoration-thickness: 2px;
   border-radius: 0.25rem;
 
-  &:hover {
-    opacity: 0.9;
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.9;
+    }
   }
 
   &:focus-visible {

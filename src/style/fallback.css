@@ -42,8 +42,10 @@
     }
   }
 
-  :is(:any-link, button, summary):hover:not(:active):not(:disabled) {
-    background-image: radial-gradient(rgb(from currentColor r g b / 4%));
+  @media (hover: hover) {
+    :is(:any-link, button, summary):hover:not(:active):not(:disabled) {
+      background-image: radial-gradient(rgb(from currentColor r g b / 4%));
+    }
   }
 
   button {

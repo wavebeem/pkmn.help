@@ -61,18 +61,35 @@ export default defineConfig((env) => {
       VitePWA({
         mode: env.mode !== "development" ? "production" : "development",
         registerType: "prompt",
+        // https://web.dev/learn/pwa/web-app-manifest
         manifest: {
           name: "PKMN.help",
           short_name: "PKMN.help",
+          description: "Pokémon Type Calculator",
           lang: "en",
+          id: "/",
           start_url: "/",
-          orientation: "any",
+          scope: "/",
+          // orientation: "any",
           icons: [
             ...[16, 32, 180, 192, 512].map((size) => pwaIcon("regular", size)),
             ...[180, 192, 512].map((size) => pwaIcon("maskable", size)),
           ],
-          theme_color: "#93000c",
-          background_color: "#0e0e0e",
+
+          // Since you can't override the theme and background colors based on
+          // light/dark mode, it's best to hardcode dark values here. The OS may
+          // respect your light/dark mode theme, but that means that if you
+          // change the theme in JS it won't follow. Just hard code to dark mode
+          // to avoid flashbanging anyone, and it just looks fine in light mode
+          // anyway since it just overrides the Android navigation bar. The top
+          // notification bar respects JS-based HTML <meta> tags. Let's make it
+          // follow the darkest theme, Night mode.
+          theme_color: "#000000",
+          background_color: "#000000",
+          // ^ you can override these values to missing with `undefined`, since
+          // vite-plugin-pwa gives us teal and white by default lol. But this
+          // has its own drawbacks.
+
           display: "standalone",
         },
         // These files are downloaded in the background automatically on first
