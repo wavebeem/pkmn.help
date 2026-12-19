@@ -13,7 +13,7 @@
   text-decoration-line: underline;
 }
 
-@media (hover) {
+@media (hover: hover) {
   .noUnderline:not(.outlined):hover {
     text-decoration-line: underline;
   }

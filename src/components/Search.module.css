@@ -26,8 +26,14 @@
   outline-offset: -1px;
 }
 
-.input:is(:hover, :focus-visible):not(:disabled) {
+.input:focus-visible:not(:disabled) {
   border-color: var(--color-primary);
+}
+
+@media (hover: hover) {
+  .input:hover:not(:disabled) {
+    border-color: var(--color-primary);
+  }
 }
 
 .iconSearch,

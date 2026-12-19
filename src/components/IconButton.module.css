@@ -29,8 +29,14 @@
     border-color: transparent;
   }
 
-  &:is(:hover, :focus-visible):not(:active, :disabled, [aria-disabled="true"]) {
+  &:focus-visible:not(:active, :disabled, [aria-disabled="true"]) {
     background-image: radial-gradient(var(--state-hover));
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:active, :disabled, [aria-disabled="true"]) {
+      background-image: radial-gradient(var(--state-hover));
+    }
   }
 
   &[aria-pressed="true"] {
