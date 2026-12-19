@@ -20,7 +20,7 @@ A list of user-facing changes to PKMN.help in newest-first order.
   symbols
 
   - ★ Extremely effective
-  - ⭗ Super effective
+  - ◎ Super effective
   - ⭘ Effective
   - △ Not very effective
   - ▼ Mostly ineffective
