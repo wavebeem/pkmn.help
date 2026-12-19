@@ -2,6 +2,10 @@
 
 A list of user-facing changes to PKMN.help in newest-first order.
 
+## ????-??-??
+
+- Updated the background colors for installed apps
+
 ## 2026-12-18
 
 - Updated meters to be easier to compare (more sharp edges)
@@ -14,7 +18,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - To better match the games, these buckets use the Pokémon Champions names and
   symbols
-
   - ★ Extremely effective
   - ⭗ Super effective
   - ⭘ Effective
@@ -23,7 +26,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
   - × Has no effect
 
 - Fixed an issue where team defense matchups were not put in the correct buckets
-
   - Notably, Carracosta with Solid Rock was missing from the table in many type
     matchups, due to its effectiveness not being a power of two
 
@@ -35,7 +37,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2026-10-01
 
 - Outage follow-up
-
   - I found more files that were exempt from the previous outage failure mode
 
   - They have now been fixed to serve 404 responses if they're missing
@@ -46,7 +47,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2026-09-28
 
 - **Yesterday's PKMN.help outage**
-
   - I'm very sorry about the site outage. I'm doing my best here as a solo
     developer, and I do make mistakes from time to time. I've improved the
     fallback content page with better instructions on what to do when
@@ -101,7 +101,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2026-09-27
 
 - Changelog page
-
   - Fixed an issue where out of date content would be shown
 
   - Added a fixed position "Back" button to enable leaving more easily
@@ -111,7 +110,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2026-09-26
 
 - Updated Pokémon Champions Pokédex
-
   - Added missing species from version 1.2.0
 
   - Added missing regional forms
@@ -147,9 +145,7 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2026-08-30
 
 - Redesigned visuals based on [Material Design 3](https://m3.material.io/)
-
   - _My goals were as follows_
-
     - Follow design advice from Google designers, who have spent a lot more time
       thinking about design than me
 
@@ -158,14 +154,12 @@ A list of user-facing changes to PKMN.help in newest-first order.
     - Make the UI easier to focus on the important details
 
   - **Please let me know if you have problems with the new design**
-
     - "I don't like it" is not actionable feedback; be specific
 
     - I will not "add an option to bring the old style back"
 
     - I will read your response emails, but please try using it for a little
       while before sending over your thoughts
-
       - All redesigns take time to get used to; even the ones I do to my own
         sites lol
 
@@ -176,20 +170,17 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2026-08-29
 
 - Consolidated base game Pokédexes with DLC Pokédexes
-
   - e.g. Pokémon Legends Z-A now includes Mega Dimension, and Mega Dimension is
     not separately selectable
 
 - Fixed issues with Pokédex entries showing regional variants by mistake, or
   missing variants that should be present
-
   - Please let me know if I made a mistake with a Pokédex
 
 - Removed Pokémon Colosseum and XD: Gale of Darkness since they were broken
 
 - Pokédex numbers are always based on the National Dex, and the Dex is sorted
   based on this
-
   - Yeah, I realize that this makes ordering a bit odd in some games, but I'm
     trying to unify disparate Pokédexes, and I don't really want to mix and
     match National vs Regional Dex numbers
@@ -225,7 +216,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
   to have the right type tables
 
 - Removed some Pokémon forms incorrectly listed in certain Pokédexes
-
   - You can email me about problems you find, but know that I know it's sort of
     a mess right now
 
@@ -253,7 +243,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2026-06-10
 
 - Fixed an issue where certain Pokémon were missing from various Pokédexes
-
   - I now have the opposite problem; too many Pokémon are showing in certain
     Pokédexes now (e.g. Crystal shows Alolan Raichu, Mega Raichu X, and Mega
     Raichu Y)
@@ -262,7 +251,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
     idea of a good time
 
   - I would like to get this issue fixed in my data source, PokeAPI
-
     - https://github.com/PokeAPI/pokeapi/issues/1266
 
 ## 2026-06-09
@@ -321,9 +309,7 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Added Gigantamax forms to the Pokédex
 
 - Added most cosmetic forms to the Pokédex
-
   - Please let me know if you see any that don't look useful
-
     - I've tried to remove forms that don't have images or unique stats/types,
       such as Koraidon and Miraidon's forms
 
@@ -358,7 +344,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - Pokédex search now supports English in addition to your currently selected
   language
-
   - e.g. Searching for "Clefable" in German will now return "Pixi"
 
 - Updated German translation
@@ -387,7 +372,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2025-12-16
 
 - Updated the visual style of the website a lot
-
   - Hopefully you can better focus on the content of the website now
 
 - Pokédex entries now have separate buttons for Dual Offense and Single Offense
@@ -396,11 +380,9 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Increase density of dual offense matchup results
 
 - Changed the order of Offense "Dual" and "Single" calculators
-
   - Sorry! I realized the order wasn't consistent between offense and defense
 
 - The Pokémon easter egg button is now at the bottom of the "About" page
-
   - Sorry for surprising everyone who clicked it on accident before
 
 - Improve text rendering on macOS
@@ -432,24 +414,20 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2025-12-02
 
 - The hamburger menu now has a small gap on the side
-
   - This make the menu feel less jarring
 
   - You can also dismiss the menu by pressing in the gap area
 
 - Improved readability of the Team Defense matchup table
-
   - Much more compact, for easy reading on mobile and desktop
 
   - First column is now sticky, for easy reading on mobile when using the
     "Complex" table format
 
 - Moved mobile tab bar back to the top of the page
-
   - I like how it feels better on the bottom, but it's really buggy in Firefox
     on Android, and leaving the bottom of the screen open to content works
     better in Chrome on Android with gesture navigation enabled
-
     - Ask me how I feel about mobile browsers on Android some time :)
 
 - Fixed an issue where old URLs ended up in a weird state
@@ -476,7 +454,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2025-11-28
 
 - Updated page navigation
-
   - Desktop gets a full navigation sidebar
 
   - Mobile gets a fixed header with a hamburger menu
@@ -484,16 +461,13 @@ A list of user-facing changes to PKMN.help in newest-first order.
   - Reorganized **More** into **Settings** and **About** pages
 
 - Updated URLs
-
   - `/offense/` → `/offense/combination/`
 
   - `/defense/` → `/defense/solo/`
 
 - Updated site icon
-
   - If you have the site installed as an app on your phone/computer, you will
     need to uninstall the app and then install it again to get the new icon
-
     - This is just a limitation of installing web apps, as far as I know
 
 - Updated theme colors
@@ -505,7 +479,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Updated French translation
 
 - Removed the single type input limit on the Single Offense calculator
-
   - I still think this calculator is weird, but in the interest of keeping
     things that people were enjoying, this is back in its original form now
 
@@ -522,7 +495,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Designed a new tab bar interface for the Offense and Defense calculators
 
 - Made it easier to click the type buttons
-
   - Previously any "drag" motion in the middle of clicking would cause the click
     to not be registered
 
@@ -584,7 +556,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2025-09-28
 
 - Pokémon stat meters are now visually broken into 5 chunks of 51 stat points
-
   - Yeah, "chunks of 51" makes my eye twitch too... You can blame Pokémon for
     using a 0 to 255 scale
 
@@ -633,17 +604,14 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2025-06-26
 
 - Removed the shiny gradient on buttons, it was too distracting
-
   - It's just a subtle regular gradient now
 
 - Updated the color scheme to be blue tinted again
-
   - Yes, you were right, person who emailed me about this
 
 - Further refined the Pokédex card styles
 
 - Updated the Defense Team page styles to better match the Pokédex card styles
-
   - There was a lot of wasted space and visual noise on that page before
 
   - I think it's easier to read now
@@ -718,7 +686,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - Added support for the upcoming "chin" change for Android Chrome, allowing the
   system "gesture bar" to draw inside of the web page
-
   - Functionally, this removes the little white/black background section under
     the gesture bar, causing the web page to look more like a native app
 
@@ -732,7 +699,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2025-03-02
 
 - Updated background color when launching the app installed on your phone
-
   - Also, I found a strange bug where updating the app after it's installed on
     my phone fails to work until you close the app and start it again. I'm
     getting a plain white page saying the app needs JS to load. Please email me
@@ -741,7 +707,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - Reducecd the page size to make the search run a little bit better (I was
   overzealous with the recent increase)
-
   - Personally, I rarely browse the Pokédex, I usually just search. I opted to
     give an information-dense view in the Pokédex so that searching doesn't
     require extra clicks to obtain information, but this information-dense view
@@ -751,7 +716,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - Fixed an issue where type names with spaces (e.g. `Giác Đấu` for `Fighting` in
   Vietnamese) couldn't be searched for.
-
   - Now you can search for `GiácĐấu` or even `giacdau` to find fighting types in
     Vietnamese.
 
@@ -764,7 +728,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - The Pokédex uses a consistent layout regardless of screen size
 
 - The Pokédex stats bars have been redesigned
-
   - The colored background helps guide your eyes to the stats you want to see
 
   - The segmented appearance helps you compare the size of one bar to another
@@ -772,7 +735,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Increased Pokédex page size from 20 to 42
 
 - Removed the default "Normal" type selected on the defense screens
-
   - This should make setting up your team less annoying since you won't have to
     click an extra time to unselect "Normal" if setting up a single typed
     Pokémon
@@ -786,7 +748,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - The Pokédex search now dims the results while a search is happening, so you
   know it's working
-
   - I know this section is slow, and increasing the page size made it slower.
     I'm still trying to come up with a way to make it faster. I've received
     requests to make the page size bigger, and the main reason I haven't done
@@ -826,7 +787,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - Changed the "Defense" type selection to use a similar approach as the
   "Offense" type selection
-
   - You will still be limited to two types unless you select "Three types" in
     the "More" settings screen
 
@@ -959,7 +919,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2024-06-15
 
 - New "Offense" features
-
   - Added the special move "Freeze-Dry"
 
   - Added the special move "Thousand Arrows"
@@ -986,7 +945,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2024-06-06
 
 - Fixed a bug where types could be selected more than once
-
   - e.g. Select Fire as second type, then select fire as the first type. The
     second type will be visually disabled, but the Pokémon will have two Fire
     types, leading to incorrect matchup information.
@@ -1009,15 +967,12 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Fixed table sizing on the "Defense Team" screen
 
 - Changed the "Defense Team" team layout and behavior a little bit
-
   - The Edit/Save button is now just an "Edit" toggle button
 
 - Made the "More" page easier to browse
-
   - Collapsible headings don't have empty unclickable space
 
   - Most headings are open initially
-
     - I've only closed the really long ones
 
 - Simplified the error page (hopefully you've never seen it before...)
@@ -1048,7 +1003,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 
 - Removed delay when searching the Pokédex... please let me know if it seems
   laggy to you
-
   - I tested on my phone and my old (2015) MacBook Pro (13") and it seems fine
     for speed
 
@@ -1113,7 +1067,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Fixed Pokédex images to display at the correct size on desktop
 
 - Optimized Pokédex images as WebP format to increase site loading speed
-
   - Images should load as WebP 512x512 on retina displays
 
   - Images should load as WebP 256x256 on non-retina displays
@@ -1130,7 +1083,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2024-04-05
 
 - Upgraded to Pokémon Home images
-
   - They are much larger and higher detail
 
   - Many new shiny forms were added
@@ -1169,7 +1121,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
   field
 
 - Cleaned up messy URLs & added session storage support
-
   - You can copy a link to the current page if you want to share it with someone
     else
 
@@ -1185,7 +1136,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Improved the style of the easter egg when clicking the Pokéball in the header
 
 - Added lots of missing shiny forms
-
   - The images are kind of low quality, but it's better than nothing!
 
 - Fixed lack of line wrapping in Pokédex types in Russian
@@ -1193,7 +1143,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Fixed Pokéball icon in the header being squished at certain screen sizes
 
 - Removed "editCSVonline" from list of CSV apps
-
   - It doesn't handle items with commas correctly :(
 
 ## 2024-03-21
@@ -1201,7 +1150,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Added the ability "Filter" which reduces super effective damage by 25%
 
 - Added localized numeric formatting
-
   - "1,134" for "1134" in English
 
   - "0,25" for "0.25" in Spanish
@@ -1256,7 +1204,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
   selected, so they're easier to see against the dark background
 
 - Removed focus styles when not using keyboard
-
   - The website will look especially better on mobile now since there won't be
     as many distracting borders on buttons and links
 
@@ -1326,7 +1273,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
 - Updated Portuguese (Brazil) translation
 
 - Added section showing translation completion
-
   - Please help me translate this site!
 
 ## 2024-01-16
@@ -1450,13 +1396,11 @@ A list of user-facing changes to PKMN.help in newest-first order.
 ## 2023-04-12
 
 - OK, hopefully this is the last grid layout update for a while
-
   - Getting the grid sizing to look good on Windows + macOS in 14 languages
     while supporting custom font sizes is quite challenging
 
   - Now every language except Polish and Russian can fit 4 columns of types on a
     desktop monitor
-
     - Polish and Russian only fit 3, sorry
 
 ## 2023-04-11
@@ -1471,7 +1415,6 @@ A list of user-facing changes to PKMN.help in newest-first order.
   ([@kittenchilly](https://github.com/kittenchilly))
 
 - Better fill available space with grid layouts
-
   - Some languages have longer words for types and will not fit as many columns
     on screen
 
