@@ -65,27 +65,26 @@ export default defineConfig((env) => {
         manifest: {
           name: "PKMN.help",
           short_name: "PKMN.help",
+          description: "Pokémon Type Calculator",
           lang: "en",
-          // https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id
           id: "/",
-          // https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/start_url
           start_url: "/",
-          // https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/scope
           scope: "/",
-          // https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/orientation
-          //
           // orientation: "any",
           icons: [
             ...[16, 32, 180, 192, 512].map((size) => pwaIcon("regular", size)),
             ...[180, 192, 512].map((size) => pwaIcon("maskable", size)),
           ],
-          // DO NOT SET THESE. They're basically impossible to update later, and
-          // they preclude having the browser set smarter defaults based on
-          // light and dark mode.
-          //
-          // theme_color: "#93000c",
-          //
+          // You MUST set these or Android will make the system navigation
+          // controls TEAL somehow. You also can't override this for light vs
+          // dark mode, so set it to dark colors to avoid flashbanging dark mode
+          // users. I think Safari ignores both of these, but here we are.
+
+          theme_color: undefined,
+          background_color: undefined,
+          // theme_color: "#0e0e0e",
           // background_color: "#0e0e0e",
+
           display: "standalone",
         },
         // These files are downloaded in the background automatically on first
