@@ -7,14 +7,14 @@ export interface MeterProps {
   value: number;
   max: number;
   color?: string;
-  background?: string;
+  trackAlpha?: number;
 }
 
 export function Meter({
   value,
   max,
   color = "var(--color-tertiary)",
-  background = "var(--color-bg-ghost)",
+  trackAlpha = 0.2,
 }: MeterProps): ReactNode {
   const fillPercent = max > 0 ? clamp((value / max) * 100, 0, 100) : 0;
   let trackGap = "var(--padding0)";
@@ -23,15 +23,14 @@ export function Meter({
   }
   const vars = customProperties({
     "--meter-color": color,
-    "--meter-color-bg": background,
     "--meter-fill-width": fillPercent + "%",
+    "--meter-track-alpha": trackAlpha,
     "--meter-track-gap": trackGap,
   });
   return (
     <div className={styles.root} style={vars}>
       <div className={styles.fill} data-percent={fillPercent}></div>
       <div className={styles.track} data-percent={100 - fillPercent}></div>
-      <div className={styles.stop} hidden={fillPercent >= 95}></div>
     </div>
   );
 }

@@ -5,7 +5,7 @@
 
   --cell-size: 2rem;
 
-  @media (width>=60rem) {
+  @media (width >= 60rem) {
     --cell-size: 3rem;
   }
 }

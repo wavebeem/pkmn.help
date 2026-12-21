@@ -8,8 +8,8 @@
 .slice {
   width: var(--padding1);
   height: var(--padding3);
-  aspect-ratio: 1;
-  border-radius: var(--border-radius-pill);
+  border-radius: var(--border-radius0);
+  margin-right: var(--padding1);
 
   &[data-type="primary"] {
     background: var(--color-stacked-primary);
@@ -30,13 +30,15 @@
   grid-template-columns: max-content 1fr 7ch 7ch;
   justify-content: center;
   align-items: center;
-  gap: var(--padding1);
+  gap: var(--padding0) var(--padding0);
 
   > * {
     display: contents;
   }
 
   td {
+    padding: 0;
+
     &:nth-child(3),
     &:nth-child(4) {
       text-align: right;

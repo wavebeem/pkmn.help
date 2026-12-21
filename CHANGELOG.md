@@ -1,6 +1,12 @@
 # Changelog
 
-A list of user-facing changes to PKMN.help in newest-first order.
+A list of user-facing changes to PKMN.help, from newest to oldest.
+
+## 2026-12-21
+
+- Updated French translation
+
+- Updated bar charts and tables for better readability
 
 ## 2026-12-19
 

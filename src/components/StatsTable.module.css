@@ -1,6 +1,6 @@
 .root {
   display: grid;
-  gap: 0.25rem 0.5rem;
+  gap: var(--padding0) var(--padding2);
   grid-template-columns: max-content 4ch 1fr;
   height: min-content;
   font-variant-numeric: tabular-nums;
@@ -10,4 +10,8 @@
   padding: var(--padding2);
   border-radius: var(--border-radius0) var(--border-radius0)
     var(--border-radius2) var(--border-radius2);
+}
+
+.invisible {
+  visibility: hidden;
 }

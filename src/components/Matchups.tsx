@@ -115,7 +115,7 @@ export function Matchups({
                           <Meter
                             value={matchups.typesFor(eff).length}
                             max={matchups.matchups.length}
-                            background="var(--color-bg-base)"
+                            trackAlpha={0.1}
                           />
                         </td>
                         <td className={styles.tableNumber}>

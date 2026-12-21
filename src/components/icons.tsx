@@ -56,10 +56,10 @@ export {
 
 const phi = (1 + Math.sqrt(5)) / 2;
 
-// Rotate an angle around the center of a two different circles, plotting points
+// Rotate an angle around the center of two different circles, plotting points
 // evenly. This makes the points a star! An inner radius factor of 1 gives the
 // "perfect" star, but we want ours to look a little thicker.
-function createStarPoints(): string {
+function createStarPoints(): Point[] {
   // Center of the viewBox="0 0 24 24"
   const cx = 12;
   const cy = 12;
@@ -67,13 +67,19 @@ function createStarPoints(): string {
   const radius = 10;
   const innerRadiusFactor = 1.25;
   const innerRadius = (radius / phi ** 2) * innerRadiusFactor;
-  return Array.from({ length: 5 * 2 }, (_, i) => {
+  return Array.from({ length: 5 * 2 }, (_, i): Point => {
     const r = i % 2 === 0 ? radius : innerRadius;
     const angle = (Math.PI / 5) * i - Math.PI / 2;
     const x = (cx + r * Math.cos(angle)).toFixed(2);
     const y = (cy + r * Math.sin(angle)).toFixed(2);
-    return `${x} ${y}`;
-  }).join(" ");
+    return [+x, +y];
+  });
+}
+
+type Point = [number, number];
+
+function points(...coordinates: Point[]): string {
+  return coordinates.map((c) => c.join(",")).join(" ");
 }
 
 export const IconExtremelyEffective = createLucideIcon(
@@ -82,7 +88,7 @@ export const IconExtremelyEffective = createLucideIcon(
     [
       "polygon",
       {
-        points: createStarPoints(),
+        points: points(...createStarPoints()),
         fill: "currentColor",
         stroke: "none",
         key: "1",
@@ -91,24 +97,43 @@ export const IconExtremelyEffective = createLucideIcon(
   ],
 );
 
+function circle(
+  cx: number,
+  cy: number,
+  r: number,
+): { cx: string; cy: string; r: string } {
+  return {
+    cx: String(cx),
+    cy: String(cy),
+    r: String(r),
+  };
+}
+
 export const IconSuperEffective = createLucideIcon("IconSuperEffective", [
-  ["circle", { cx: "12", cy: "12", r: "9", key: "1" }],
-  ["circle", { cx: "12", cy: "12", r: "4.5", key: "2" }],
+  ["circle", { ...circle(12, 12, 9), key: "1" }],
+  ["circle", { ...circle(12, 12, 4.5), key: "2" }],
 ]);
 
 export const IconEffective = createLucideIcon("IconEffective", [
-  ["circle", { cx: "12", cy: "12", r: "9", key: "1" }],
+  ["circle", { ...circle(12, 12, 9), key: "1" }],
 ]);
 
 export const IconNotVeryEffective = createLucideIcon("IconNotVeryEffective", [
-  ["polygon", { points: "12 4 21 19 3 19", strokeLinejoin: "miter", key: "1" }],
+  [
+    "polygon",
+    {
+      points: points([12, 4], [21, 19], [3, 19]),
+      strokeLinejoin: "miter",
+      key: "1",
+    },
+  ],
 ]);
 
 export const IconMostlyIneffective = createLucideIcon("IconMostlyIneffective", [
   [
     "polygon",
     {
-      points: "3 5 21 5 12 20",
+      points: points([3, 3], [21, 3], [12, 18]),
       fill: "currentColor",
       stroke: "none",
       key: "1",
@@ -116,7 +141,11 @@ export const IconMostlyIneffective = createLucideIcon("IconMostlyIneffective", [
   ],
 ]);
 
+function line(x1: number, y1: number, x2: number, y2: number): string {
+  return `M${x1},${y1} L${x2},${y2}`;
+}
+
 export const IconHasNoEffect = createLucideIcon("IconHasNoEffect", [
-  ["path", { d: "M18 6 6 18", strokeLinecap: "square", key: "1" }],
-  ["path", { d: "m6 6 12 12", strokeLinecap: "square", key: "2" }],
+  ["path", { d: line(18, 6, 6, 18), strokeLinecap: "square", key: "1" }],
+  ["path", { d: line(6, 6, 18, 18), strokeLinecap: "square", key: "2" }],
 ]);

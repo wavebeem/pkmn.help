@@ -1,10 +1,10 @@
+import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { typeColor } from "../misc/colors";
 import { Pokemon, Type } from "../misc/data-types";
+import { FancyText } from "./FancyText";
 import { Meter } from "./Meter";
 import styles from "./StatsTable.module.css";
-import { typeColor, typeColorAlpha } from "../misc/colors";
-import { FancyText } from "./FancyText";
-import { ReactNode } from "react";
 
 const statMax = 255;
 
@@ -16,7 +16,6 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
   const { hp, attack, defense, spAttack, spDefense, speed } = pokemon;
   const total = hp + attack + defense + spAttack + spDefense + speed;
   const { t } = useTranslation();
-  const alpha = 10;
   return (
     <div className={styles.root}>
       <FancyText
@@ -35,12 +34,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
       >
         {hp}
       </FancyText>
-      <Meter
-        max={statMax}
-        value={hp}
-        color={typeColor(Type.fire)}
-        background={typeColorAlpha(Type.fire, alpha)}
-      />
+      <Meter max={statMax} value={hp} color={typeColor(Type.fire)} />
 
       <FancyText
         tag="div"
@@ -58,12 +52,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
       >
         {attack}
       </FancyText>
-      <Meter
-        max={statMax}
-        value={attack}
-        color={typeColor(Type.fighting)}
-        background={typeColorAlpha(Type.fighting, alpha)}
-      />
+      <Meter max={statMax} value={attack} color={typeColor(Type.fighting)} />
 
       <FancyText
         tag="div"
@@ -81,12 +70,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
       >
         {defense}
       </FancyText>
-      <Meter
-        max={statMax}
-        value={defense}
-        color={typeColor(Type.electric)}
-        background={typeColorAlpha(Type.electric, alpha)}
-      />
+      <Meter max={statMax} value={defense} color={typeColor(Type.electric)} />
 
       <FancyText
         tag="div"
@@ -104,12 +88,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
       >
         {spAttack}
       </FancyText>
-      <Meter
-        max={statMax}
-        value={spAttack}
-        color={typeColor(Type.grass)}
-        background={typeColorAlpha(Type.grass, alpha)}
-      />
+      <Meter max={statMax} value={spAttack} color={typeColor(Type.grass)} />
 
       <FancyText
         tag="div"
@@ -127,12 +106,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
       >
         {spDefense}
       </FancyText>
-      <Meter
-        max={statMax}
-        value={spDefense}
-        color={typeColor(Type.water)}
-        background={typeColorAlpha(Type.water, alpha)}
-      />
+      <Meter max={statMax} value={spDefense} color={typeColor(Type.water)} />
 
       <FancyText
         tag="div"
@@ -150,12 +124,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
       >
         {speed}
       </FancyText>
-      <Meter
-        max={statMax}
-        value={speed}
-        color={typeColor(Type.poison)}
-        background={typeColorAlpha(Type.poison, alpha)}
-      />
+      <Meter max={statMax} value={speed} color={typeColor(Type.poison)} />
 
       <FancyText
         tag="div"
@@ -173,12 +142,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
       >
         {total}
       </FancyText>
-      <Meter
-        max={statMax}
-        value={0}
-        color="transparent"
-        background="transparent"
-      />
+      <Meter max={statMax} value={0} trackAlpha={0} />
     </div>
   );
 }
