@@ -320,6 +320,15 @@
   },
   "general": {
     "copyLink": "Copier le lien",
-    "clearChoices": "Réinitialiser"
+    "clearChoices": "Réinitialiser",
+    "matchupKeys": {
+      "heading": "Définitions des symboles",
+      "extremelyEffective": "Extrêmement efficace",
+      "superEffective": "Super efficace",
+      "effective": "Efficace",
+      "notVeryEffective": "Pas très efficace",
+      "mostlyIneffective": "Très inefficace",
+      "hasNoEffect": "N'a aucun effet"
+    }
   }
 }

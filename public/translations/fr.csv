@@ -194,10 +194,10 @@ banners.updateReady.whatsNew,What’s new,Quoi de neuf
 banners.updateReady.update,Update,Mettre à jour
 general.copyLink,Copy link,Copier le lien
 general.clearChoices,Clear choices,Réinitialiser
-general.matchupKeys.heading,Symbol definitions,
-general.matchupKeys.extremelyEffective,Extremely effective,
-general.matchupKeys.superEffective,Super effective,
-general.matchupKeys.effective,Effective,
-general.matchupKeys.notVeryEffective,Not very effective,
-general.matchupKeys.mostlyIneffective,Mostly ineffective,
-general.matchupKeys.hasNoEffect,Has no effect,
+general.matchupKeys.heading,Symbol definitions,Définitions des symboles
+general.matchupKeys.extremelyEffective,Extremely effective,Extrêmement efficace
+general.matchupKeys.superEffective,Super effective,Super efficace
+general.matchupKeys.effective,Effective,Efficace
+general.matchupKeys.notVeryEffective,Not very effective,Pas très efficace
+general.matchupKeys.mostlyIneffective,Mostly ineffective,Très inefficace
+general.matchupKeys.hasNoEffect,Has no effect,N'a aucun effet
