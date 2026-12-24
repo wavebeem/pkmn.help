@@ -12,7 +12,7 @@ export function ClearChoices({ onClick }: ClearChoicesProps): ReactNode {
   return (
     <Button type="button" size="small" variant="outlined" onClick={onClick}>
       <IconReset size={16} />
-      {t("general.clearChoices")}
+      <span>{t("general.clearChoices")}</span>
     </Button>
   );
 }

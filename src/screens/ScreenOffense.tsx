@@ -257,7 +257,8 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
               <Flex gap="small" align="center">
                 <IconEdit size={16} />
                 <FancyText tag="span" fontSize="small">
-                  {t("offense.coverage.edit")} ({listLengthFormatted})
+                  <span>{t("offense.coverage.edit")}</span>{" "}
+                  <span>({listLengthFormatted})</span>
                 </FancyText>
               </Flex>
             </FancyLink>

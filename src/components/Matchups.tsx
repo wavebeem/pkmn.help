@@ -132,8 +132,8 @@ export function Matchups({
               </table>
             </Card>
             <FancyText tag="div" fontSize="small" textAlign="right">
-              {t("offense.matchups.summary.combinations.heading")} (
-              {matchups.matchups.length})
+              <span>{t("offense.matchups.summary.combinations.heading")}</span>{" "}
+              <span>({matchups.matchups.length})</span>
             </FancyText>
           </Flex>
 
@@ -223,7 +223,7 @@ export function Matchups({
               <FancyText tag="h2" fontWeight="medium" fontSize="large">
                 <Flex gap="small" align="center">
                   <EffectivenessSymbol value={effCat} />
-                  {t(`general.matchupKeys.${effCat}`)}
+                  <span>{t(`general.matchupKeys.${effCat}`)}</span>
                 </Flex>
               </FancyText>
               <div

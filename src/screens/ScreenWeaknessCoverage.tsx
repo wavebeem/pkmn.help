@@ -152,18 +152,18 @@ export function ScreenWeaknessCoverage(): ReactNode {
             ) : (
               <div className={styles.buttonGrid}>
                 <Button onClick={saveCSV}>
-                  <IconExport /> {t("coverage.export.button")}
+                  <IconExport /> <span>{t("coverage.export.button")}</span>
                 </Button>
                 <span>{t("coverage.export.description")}</span>
 
                 <Button onClick={loadCSV}>
-                  <IconImport /> {t("coverage.import.button")}
+                  <IconImport /> <span>{t("coverage.import.button")}</span>
                 </Button>
                 <span>{t("coverage.import.description")}</span>
 
                 <Button onClick={loadDefault}>
                   <IconReset />
-                  {t("coverage.reset.button")}
+                  <span>{t("coverage.reset.button")}</span>
                 </Button>
                 <span>{t("coverage.reset.description")}</span>
               </div>

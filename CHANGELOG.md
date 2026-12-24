@@ -2,6 +2,12 @@
 
 A list of user-facing changes to PKMN.help, from newest to oldest.
 
+## 2026-12-24
+
+- Trying to fix automatic browser translation from crashing the site, ugh
+
+- Happy Holidays!
+
 ## 2026-12-21
 
 - Updated French translation

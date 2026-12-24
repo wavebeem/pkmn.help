@@ -375,7 +375,7 @@ export function ScreenDefenseTeam(): ReactNode {
               }}
             >
               <IconAdd size={24} />
-              {t("defense.team.add")}
+              <span>{t("defense.team.add")}</span>
             </Button>
           </Flex>
         </Flex>

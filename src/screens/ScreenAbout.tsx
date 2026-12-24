@@ -121,7 +121,7 @@ export function ScreenAbout(): ReactNode {
               <Flex direction="column" align="flex-start" gap="small">
                 <Button variant="outlined" size="small" onClick={resetApp}>
                   <IconReset size={16} />
-                  {t("more.help.serviceWorker.button")}
+                  <span>{t("more.help.serviceWorker.button")}</span>
                 </Button>
               </Flex>
               <FancyText tag="p">
