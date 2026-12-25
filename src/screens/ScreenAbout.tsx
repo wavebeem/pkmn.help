@@ -63,7 +63,6 @@ export function ScreenAbout(): ReactNode {
             <FancyText tag="p">
               <Trans
                 i18nKey="more.contact.intro"
-                values={{}}
                 components={{
                   homepage: <FancyLink to="https://www.wavebeem.com" />,
                 }}
