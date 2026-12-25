@@ -2,7 +2,7 @@
 
 A list of user-facing changes to PKMN.help, from newest to oldest.
 
-## ????-??-??
+## 2026-12-25
 
 - More updates to fix browser bugs with automatic translation crashes, ugh
 
