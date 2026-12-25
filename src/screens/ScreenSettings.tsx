@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import { Fragment, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { FancyLink } from "../components/FancyLink";
@@ -102,13 +103,13 @@ export function ScreenSettings(): ReactNode {
           <Select
             label={t("more.settings.versionGroup.label")}
             value={versionGroup}
-            helpText={<>{t("more.settings.versionGroup.help")}</>}
+            helpText={<Str id="more.settings.versionGroup.help" />}
             onChange={(event) => {
               setVersionGroup(event.target.value);
             }}
           >
             <option value="">
-              {t("more.settings.versionGroup.values.all")}
+              <Str id="more.settings.versionGroup.values.all" />
             </option>
             {Object.entries(versionsData.generationsToVersionGroups)
               .toReversed()

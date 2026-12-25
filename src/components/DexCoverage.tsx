@@ -18,6 +18,7 @@ import {
   IconSuperEffective,
 } from "./icons";
 import { Spinner } from "./Spinner";
+import { Str } from "./Str";
 
 interface DexCoverageProps {
   battleVariant: BattleVariant;
@@ -38,7 +39,7 @@ export function DexCoverage({
   offenseAbilities,
   specialMoves,
 }: DexCoverageProps): ReactNode {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const {
     resistance: resist,
     normal,
@@ -88,7 +89,7 @@ export function DexCoverage({
             <Flex gap="small" align="center">
               <IconSuperEffective size={16} />
               <FancyLink to={`/offense/coverage/weakness/?${params}`}>
-                {t(`general.matchupKeys.superEffective`)}
+                <Str id={`general.matchupKeys.superEffective`} />
               </FancyLink>
             </Flex>
           </td>
@@ -103,7 +104,7 @@ export function DexCoverage({
             <Flex gap="small" align="center">
               <IconEffective size={16} />
               <FancyLink to={`/offense/coverage/normal/?${params}`}>
-                {t(`general.matchupKeys.effective`)}
+                <Str id={`general.matchupKeys.effective`} />
               </FancyLink>
             </Flex>
           </td>
@@ -118,7 +119,7 @@ export function DexCoverage({
             <Flex gap="small" align="center">
               <IconNotVeryEffective size={16} />
               <FancyLink to={`/offense/coverage/resistance/?${params}`}>
-                {t(`general.matchupKeys.notVeryEffective`)}
+                <Str id={`general.matchupKeys.notVeryEffective`} />
               </FancyLink>
             </Flex>
           </td>

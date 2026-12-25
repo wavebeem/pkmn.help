@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import { clsx } from "clsx";
 import { ReactNode, useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -163,7 +164,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
       <Flex direction="column" gap="xlarge">
         <Flex direction="column" gap="medium">
           <FancyText tag="h2" fontSize="large" fontWeight="medium">
-            {t("offense.chooseTypes")}
+            <Str id="offense.chooseTypes" />
           </FancyText>
           <MultiTypeSelector
             versionGroup={versionGroup}
@@ -174,7 +175,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
         </Flex>
         <Flex direction="column" gap="small">
           <FancyText tag="h2" fontSize="large" fontWeight="medium">
-            {t("offense.specialMoves.choose")}
+            <Str id="offense.specialMoves.choose" />
           </FancyText>
           <CheckboxGroup
             options={specialMovesOptions}
@@ -185,7 +186,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
         {hasAbilities(versionGroup) && (
           <Flex direction="column" gap="small">
             <FancyText tag="h2" fontSize="large" fontWeight="medium">
-              {t("offense.abilities.choose")}
+              <Str id="offense.abilities.choose" />
             </FancyText>
             <CheckboxGroup
               options={abilitiesOptions}
@@ -198,7 +199,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
         <Flex direction="column" gap="small">
           <Flex gap="medium" wrap>
             <CopyButton text={permalink.href}>
-              {t("general.copyLink")}
+              <Str id="general.copyLink" />
             </CopyButton>
             <ClearChoices onClick={resetOffense} />
           </Flex>
@@ -207,7 +208,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
       <Flex direction="column" gap="large">
         <Flex hidden={battleVariant !== "inverse_battle"}>
           <PlainBadge>
-            {t("more.settings.battleVariant.values.inverse_battle")}
+            <Str id="more.settings.battleVariant.values.inverse_battle" />
           </PlainBadge>
         </Flex>
         <Matchups
@@ -227,7 +228,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
 
         <Flex direction="column" gap="small">
           <FancyText tag="h2" fontSize="large" fontWeight="medium">
-            {t("offense.coverage.heading")}
+            <Str id="offense.coverage.heading" />
           </FancyText>
           <Flex direction="row" align="center" gap="medium">
             <FancyLink to="/settings/">
@@ -257,7 +258,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
               <Flex gap="small" align="center">
                 <IconEdit size={16} />
                 <FancyText tag="span" fontSize="small">
-                  <span>{t("offense.coverage.edit")}</span>{" "}
+                  <Str id="offense.coverage.edit" />{" "}
                   <span>({listLengthFormatted})</span>
                 </FancyText>
               </Flex>

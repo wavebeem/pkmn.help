@@ -3,12 +3,12 @@ import { Trans as I18nextTrans, useTranslation } from "react-i18next";
 import styles from "./Str.module.css";
 
 type TransProps = {
-  k: string;
+  id: string;
   values?: Record<string, string | number>;
   components?: Record<string, ReactElement>;
 };
 
-export function Str({ k, values, components }: TransProps): ReactNode {
+export function Str({ id, values, components }: TransProps): ReactNode {
   const { t } = useTranslation();
   // Add a wrapper element so that translation extensions and browser features
   // that replace plain text nodes with <font> tags don't crash the DOM API when
@@ -16,9 +16,9 @@ export function Str({ k, values, components }: TransProps): ReactNode {
   return (
     <span className={styles.root}>
       {components ? (
-        <I18nextTrans i18nKey={k} values={values} components={components} />
+        <I18nextTrans i18nKey={id} values={values} components={components} />
       ) : (
-        t(k, values)
+        t(id, values)
       )}
     </span>
   );

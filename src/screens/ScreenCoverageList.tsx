@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "../components/Badge";
@@ -75,7 +76,7 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
           <Flex wrap gap="medium">
             {abilities.map((ability) => (
               <PlainBadge key={ability}>
-                {t(`defense.abilityNames.${ability}`)}
+                <Str id={`defense.abilityNames.${ability}`} />
               </PlainBadge>
             ))}
           </Flex>
@@ -85,7 +86,7 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
           <Flex wrap gap="medium">
             {moves.map((move) => (
               <PlainBadge key={move}>
-                {t(`offense.specialMoves.names.${move}`)}
+                <Str id={`offense.specialMoves.names.${move}`} />
               </PlainBadge>
             ))}
           </Flex>
@@ -96,7 +97,9 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
           currentPage={page}
           pageSize={12}
           emptyState={
-            <EmptyState>{t("offense.coverageList.empty")}</EmptyState>
+            <EmptyState>
+              <Str id="offense.coverageList.empty" />
+            </EmptyState>
           }
           items={items}
           renderPage={(items) => {

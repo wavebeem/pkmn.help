@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { FancyText } from "../components/FancyText";
@@ -24,12 +25,12 @@ export function ScreenPokedexHelp(): ReactNode {
           <Section
             heading={
               <FancyText tag="h2" fontSize="large" fontWeight="medium">
-                {t("pokedexHelp.searchByName.heading")}
+                <Str id="pokedexHelp.searchByName.heading" />
               </FancyText>
             }
           >
             <FancyText tag="p">
-              {t("pokedexHelp.searchByName.description")}
+              <Str id="pokedexHelp.searchByName.description" />
             </FancyText>
           </Section>
         </Flex>
@@ -37,51 +38,51 @@ export function ScreenPokedexHelp(): ReactNode {
         <Section
           heading={
             <FancyText tag="h2" fontSize="large" fontWeight="medium">
-              {t("pokedexHelp.searchByNumber.heading")}
+              <Str id="pokedexHelp.searchByNumber.heading" />
             </FancyText>
           }
         >
           <FancyText tag="p">
-            {t("pokedexHelp.searchByNumber.description")}
+            <Str id="pokedexHelp.searchByNumber.description" />
           </FancyText>
         </Section>
 
         <Section
           heading={
             <FancyText tag="h2" fontSize="large" fontWeight="medium">
-              {t("pokedexHelp.searchByType.heading")}
+              <Str id="pokedexHelp.searchByType.heading" />
             </FancyText>
           }
         >
           <FancyText tag="p">
-            {t("pokedexHelp.searchByType.description")}
+            <Str id="pokedexHelp.searchByType.description" />
           </FancyText>
 
           <FancyText tag="p">
             <code className={styles.code}>
-              {t("pokedexHelp.searchExamples.type.query")}
+              <Str id="pokedexHelp.searchExamples.type.query" />
             </code>
           </FancyText>
           <FancyText tag="p">
-            {t("pokedexHelp.searchExamples.type.description")}
+            <Str id="pokedexHelp.searchExamples.type.description" />
           </FancyText>
 
           <FancyText tag="p">
             <code className={styles.code}>
-              {t("pokedexHelp.searchExamples.doubleType.query")}
+              <Str id="pokedexHelp.searchExamples.doubleType.query" />
             </code>
           </FancyText>
           <FancyText tag="p">
-            {t("pokedexHelp.searchExamples.doubleType.description")}
+            <Str id="pokedexHelp.searchExamples.doubleType.description" />
           </FancyText>
 
           <FancyText tag="p">
             <code className={styles.code}>
-              {t("pokedexHelp.searchExamples.singleType.query")}
+              <Str id="pokedexHelp.searchExamples.singleType.query" />
             </code>
           </FancyText>
           <FancyText tag="p">
-            {t("pokedexHelp.searchExamples.singleType.description")}
+            <Str id="pokedexHelp.searchExamples.singleType.description" />
           </FancyText>
         </Section>
       </Flex>

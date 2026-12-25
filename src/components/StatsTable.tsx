@@ -1,3 +1,4 @@
+import { Str } from "./Str";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { typeColor } from "../misc/colors";
@@ -24,7 +25,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
         title={t("pokedex.stats.hpLong")}
         aria-label={t("pokedex.stats.hpLong")}
       >
-        {t("pokedex.stats.hp")}
+        <Str id="pokedex.stats.hp" />
       </FancyText>
       <FancyText
         tag="div"
@@ -42,7 +43,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
         title={t("pokedex.stats.attackLong")}
         aria-label={t("pokedex.stats.attackLong")}
       >
-        {t("pokedex.stats.attack")}
+        <Str id="pokedex.stats.attack" />
       </FancyText>
       <FancyText
         tag="div"
@@ -60,7 +61,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
         title={t("pokedex.stats.defenseLong")}
         aria-label={t("pokedex.stats.defenseLong")}
       >
-        {t("pokedex.stats.defense")}
+        <Str id="pokedex.stats.defense" />
       </FancyText>
       <FancyText
         tag="div"
@@ -78,7 +79,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
         title={t("pokedex.stats.specialAttackLong")}
         aria-label={t("pokedex.stats.specialAttackLong")}
       >
-        {t("pokedex.stats.specialAttack")}
+        <Str id="pokedex.stats.specialAttack" />
       </FancyText>
       <FancyText
         tag="div"
@@ -96,7 +97,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
         title={t("pokedex.stats.specialDefenseLong")}
         aria-label={t("pokedex.stats.specialDefenseLong")}
       >
-        {t("pokedex.stats.specialDefense")}
+        <Str id="pokedex.stats.specialDefense" />
       </FancyText>
       <FancyText
         tag="div"
@@ -114,7 +115,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
         title={t("pokedex.stats.speedLong")}
         aria-label={t("pokedex.stats.speedLong")}
       >
-        {t("pokedex.stats.speed")}
+        <Str id="pokedex.stats.speed" />
       </FancyText>
       <FancyText
         tag="div"
@@ -132,7 +133,7 @@ export function StatsTable({ pokemon }: StatsTableProps): ReactNode {
         title={t("pokedex.stats.totalLong")}
         aria-label={t("pokedex.stats.totalLong")}
       >
-        {t("pokedex.stats.total")}
+        <Str id="pokedex.stats.total" />
       </FancyText>
       <FancyText
         tag="div"

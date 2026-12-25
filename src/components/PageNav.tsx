@@ -1,6 +1,6 @@
+import { Str } from "./Str";
 import { clsx } from "clsx";
 import { MouseEvent, ReactNode, useCallback } from "react";
-import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
 import { useAppContext } from "../hooks/useAppContext";
 import { FancyText } from "./FancyText";
@@ -22,7 +22,6 @@ export type PageNavProps = {
 export function PageNav({ position }: PageNavProps): ReactNode {
   const tabClass = clsx(styles.tab, "active-darken-background focus-toggle");
   const { needsAppUpdate, closeMenu } = useAppContext();
-  const { t } = useTranslation();
 
   const onNavLinkClick = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
@@ -41,7 +40,7 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         fontWidth="condensed"
         allCaps
       >
-        {t("navigation.offense")}
+        <Str id="navigation.offense" />
       </FancyText>
       <NavLink
         onClick={onNavLinkClick}
@@ -50,7 +49,9 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         to="/offense/single/"
       >
         <IconOffenseSingle size={24} />
-        <span className={styles.label}>{t("offense.mode.single")}</span>
+        <span className={styles.label}>
+          <Str id="offense.mode.single" />
+        </span>
       </NavLink>
       <NavLink
         onClick={onNavLinkClick}
@@ -59,7 +60,9 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         to="/offense/dual/"
       >
         <IconOffenseDual size={24} />
-        <span className={styles.label}>{t("offense.mode.combination")}</span>
+        <span className={styles.label}>
+          <Str id="offense.mode.combination" />
+        </span>
       </NavLink>
       <FancyText
         tag="span"
@@ -67,7 +70,7 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         fontWidth="condensed"
         allCaps
       >
-        {t("navigation.defense")}
+        <Str id="navigation.defense" />
       </FancyText>
       <NavLink
         onClick={onNavLinkClick}
@@ -76,7 +79,9 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         to="/defense/solo/"
       >
         <IconDefenseSolo size={24} />
-        <span className={styles.label}>{t("defense.mode.solo")}</span>
+        <span className={styles.label}>
+          <Str id="defense.mode.solo" />
+        </span>
       </NavLink>
       <NavLink
         onClick={onNavLinkClick}
@@ -85,7 +90,9 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         to="/defense/team/"
       >
         <IconDefenseTeam size={24} />
-        <span className={styles.label}>{t("defense.mode.team")}</span>
+        <span className={styles.label}>
+          <Str id="defense.mode.team" />
+        </span>
       </NavLink>
       <FancyText
         tag="span"
@@ -93,11 +100,13 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         fontWidth="condensed"
         allCaps
       >
-        {t("navigation.other")}
+        <Str id="navigation.other" />
       </FancyText>
       <NavLink onClick={onNavLinkClick} className={tabClass} end to="/pokedex/">
         <IconPokedex size={24} />
-        <span className={styles.label}>{t("navigation.pokedex")}</span>
+        <span className={styles.label}>
+          <Str id="navigation.pokedex" />
+        </span>
       </NavLink>
       <NavLink
         onClick={onNavLinkClick}
@@ -106,7 +115,9 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         to="/settings/"
       >
         <IconSettings size={24} />
-        <span className={styles.label}>{t("navigation.settings")}</span>
+        <span className={styles.label}>
+          <Str id="navigation.settings" />
+        </span>
       </NavLink>
       <NavLink
         onClick={onNavLinkClick}
@@ -115,7 +126,9 @@ export function PageNav({ position }: PageNavProps): ReactNode {
         to="/about/"
       >
         <IconAbout size={24} />
-        <span className={styles.label}>{t("navigation.about")}</span>
+        <span className={styles.label}>
+          <Str id="navigation.about" />
+        </span>
       </NavLink>
     </nav>
   );

@@ -122,7 +122,7 @@ pokedexHelp.searchByName.description,"You can search for a Pokémon by name. If 
 pokedexHelp.searchByNumber.heading,Search by number,Pesquisar por número
 pokedexHelp.searchByNumber.description,"Search by national dex number. If you want Bulbasaur, type 1, #1, 001, #0001, etc.","Pesquisar por número da dex nacional. Se quiseres Bulbasaur, basta digitar 1 e não #001."
 pokedexHelp.searchByType.heading,Search by type,Pesquisar por tipo
-pokedexHelp.searchByType.description,Here are a few examples of how to seach by type.,Eis alguns exemplos de como pesquisar por tipo.
+pokedexHelp.searchByType.description,Here are a few examples of how to search by type.,Eis alguns exemplos de como pesquisar por tipo.
 pokedexHelp.searchExamples.type.query,fire,fogo
 pokedexHelp.searchExamples.type.description,"Search for Pokémon that have Fire as either of their types in any form (e.g. Charmander, Charizard, Rotom).","Pesquisar por Pokémons que tenham fogo como um dos seus tipos em qualquer forma (por exemplo, Charmander, Charizard, Rotom)."
 pokedexHelp.searchExamples.doubleType.query,water flying,água voador
@@ -190,7 +190,7 @@ types.fairy,Fairy,Fada
 types.stellar,Stellar,Estelar
 types.none,None,Nenhum
 banners.updateReady.description,An update is available,Está disponível uma atualização
-banners.updateReady.whatsNew,What’s new,O que há de novo
+banners.updateReady.whatsNew,What's new,O que há de novo
 banners.updateReady.update,Update,Atualizar
 general.copyLink,Copy link,Copiar ligação
 general.clearChoices,Clear choices,Apagar Escolhas

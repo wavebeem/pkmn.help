@@ -122,7 +122,7 @@ pokedexHelp.searchByName.description,"You can search for a Pokémon by name. If 
 pokedexHelp.searchByNumber.heading,Search by number,按編號搜尋
 pokedexHelp.searchByNumber.description,"Search by national dex number. If you want Bulbasaur, type 1, #1, 001, #0001, etc.",按全國圖鑑編號搜尋。如果您想找妙蛙種子，只需輸入1，而不是＃001。
 pokedexHelp.searchByType.heading,Search by type,按類型搜尋
-pokedexHelp.searchByType.description,Here are a few examples of how to seach by type.,這裡有幾個範例，說明如何按類型搜尋。
+pokedexHelp.searchByType.description,Here are a few examples of how to search by type.,這裡有幾個範例，說明如何按類型搜尋。
 pokedexHelp.searchExamples.type.query,fire,火
 pokedexHelp.searchExamples.type.description,"Search for Pokémon that have Fire as either of their types in any form (e.g. Charmander, Charizard, Rotom).",搜尋具有火屬性的任何寶可夢（例如，小火龍，噴火龍，洛托姆）。
 pokedexHelp.searchExamples.doubleType.query,water flying,水 飛行
@@ -190,7 +190,7 @@ types.fairy,Fairy,妖精
 types.stellar,Stellar,星晶
 types.none,None,無
 banners.updateReady.description,An update is available,有更新可用
-banners.updateReady.whatsNew,What’s new,有什麼新功能
+banners.updateReady.whatsNew,What's new,有什麼新功能
 banners.updateReady.update,Update,更新
 general.copyLink,Copy link,複製連結
 general.clearChoices,Clear choices,清除選項

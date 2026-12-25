@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import { clsx } from "clsx";
 import { ReactNode, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -217,7 +218,7 @@ export function ScreenDefenseTeam(): ReactNode {
         <Flex direction="column" gap="large">
           <Flex direction="column" gap="medium">
             <FancyText tag="h2" fontSize="large" fontWeight="medium">
-              {t("defense.team.heading")}
+              <Str id="defense.team.heading" />
             </FancyText>
             <Flex direction="column" gap="medium">
               {teamTypes.map((types, typeIndex) => {
@@ -235,7 +236,9 @@ export function ScreenDefenseTeam(): ReactNode {
                       </FancyText>
                       <Flex wrap gap="small" className={styles.teamRowBadges}>
                         {types.length === 0 ? (
-                          <PlainBadge>{t("types.none")}</PlainBadge>
+                          <PlainBadge>
+                            <Str id="types.none" />
+                          </PlainBadge>
                         ) : (
                           types.map((t) => <Badge key={t} type={t} />)
                         )}
@@ -284,7 +287,7 @@ export function ScreenDefenseTeam(): ReactNode {
                           fontWeight="normal"
                           fontWidth="condensed"
                         >
-                          {t("defense.chooseTypes")}
+                          <Str id="defense.chooseTypes" />
                         </FancyText>
                         <MultiTypeSelector
                           hideStellar
@@ -375,13 +378,15 @@ export function ScreenDefenseTeam(): ReactNode {
               }}
             >
               <IconAdd size={24} />
-              <span>{t("defense.team.add")}</span>
+              <Str id="defense.team.add" />
             </Button>
           </Flex>
         </Flex>
 
         <Flex gap="medium" wrap>
-          <CopyButton text={permalink.href}>{t("general.copyLink")}</CopyButton>
+          <CopyButton text={permalink.href}>
+            <Str id="general.copyLink" />
+          </CopyButton>
           <ClearChoices onClick={resetTeam} />
         </Flex>
       </Flex>
@@ -390,12 +395,12 @@ export function ScreenDefenseTeam(): ReactNode {
         <Flex direction="column" gap="medium">
           <Flex hidden={battleVariant !== "inverse_battle"}>
             <PlainBadge>
-              {t("more.settings.battleVariant.values.inverse_battle")}
+              <Str id="more.settings.battleVariant.values.inverse_battle" />
             </PlainBadge>
           </Flex>
 
           <FancyText tag="h2" fontSize="large" fontWeight="medium">
-            {t("defense.team.tableHeading")}
+            <Str id="defense.team.tableHeading" />
           </FancyText>
           <MatchupsTeam
             battleVariant={battleVariant}

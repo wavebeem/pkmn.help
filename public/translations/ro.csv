@@ -122,7 +122,7 @@ pokedexHelp.searchByName.description,"You can search for a Pokémon by name. If 
 pokedexHelp.searchByNumber.heading,Search by number,Caută după număr
 pokedexHelp.searchByNumber.description,"Search by national dex number. If you want Bulbasaur, type 1, #1, 001, #0001, etc.","Caută după numărul de Pokedex național. Dacă vrei Bulbasaur, pune doar 1, nu #001."
 pokedexHelp.searchByType.heading,Search by type,Caută după tip
-pokedexHelp.searchByType.description,Here are a few examples of how to seach by type.,Iată câteva exemple despre cum să căutați după tip.
+pokedexHelp.searchByType.description,Here are a few examples of how to search by type.,Iată câteva exemple despre cum să căutați după tip.
 pokedexHelp.searchExamples.type.query,fire,foc
 pokedexHelp.searchExamples.type.description,"Search for Pokémon that have Fire as either of their types in any form (e.g. Charmander, Charizard, Rotom).","Căutați Pokémon care au Foc ca oricare dintre tipurile lor, sub orice formă (de exemplu, Charmander, Charizard, Rotom)."
 pokedexHelp.searchExamples.doubleType.query,water flying,apă / zburător
@@ -190,7 +190,7 @@ types.fairy,Fairy,Zână
 types.stellar,Stellar,Stellar
 types.none,None,Nimic
 banners.updateReady.description,An update is available,Un update este disponibil
-banners.updateReady.whatsNew,What’s new,Noutăți
+banners.updateReady.whatsNew,What's new,Noutăți
 banners.updateReady.update,Update,Se face update
 general.copyLink,Copy link,Copiază Link-ul
 general.clearChoices,Clear choices,

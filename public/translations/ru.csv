@@ -122,7 +122,7 @@ pokedexHelp.searchByName.description,"You can search for a Pokémon by name. If 
 pokedexHelp.searchByNumber.heading,Search by number,Искать по номеру
 pokedexHelp.searchByNumber.description,"Search by national dex number. If you want Bulbasaur, type 1, #1, 001, #0001, etc.","Искать по номеру Национального Декса. Если вы хотите найти Бульбазавра, то просто наберите 1, не #001."
 pokedexHelp.searchByType.heading,Search by type,Искать по типу
-pokedexHelp.searchByType.description,Here are a few examples of how to seach by type.,Вот некоторые примеры по поиску по типу.
+pokedexHelp.searchByType.description,Here are a few examples of how to search by type.,Вот некоторые примеры по поиску по типу.
 pokedexHelp.searchExamples.type.query,fire,огненный
 pokedexHelp.searchExamples.type.description,"Search for Pokémon that have Fire as either of their types in any form (e.g. Charmander, Charizard, Rotom).","Поиск Покемонов с огненным типом как один из их типов в любой форме (например, Чармандер, Чаризард, Ротом)."
 pokedexHelp.searchExamples.doubleType.query,water flying,Водяной Летающий
@@ -190,7 +190,7 @@ types.fairy,Fairy,Сказочный
 types.stellar,Stellar,
 types.none,None,Никакой
 banners.updateReady.description,An update is available,Доступно обновление
-banners.updateReady.whatsNew,What’s new,
+banners.updateReady.whatsNew,What's new,
 banners.updateReady.update,Update,Обновить
 general.copyLink,Copy link,
 general.clearChoices,Clear choices,
