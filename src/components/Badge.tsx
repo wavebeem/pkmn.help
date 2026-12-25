@@ -1,10 +1,10 @@
-import { useTranslation } from "react-i18next";
 import { typeColor, typeColorBG, typeColorBorder } from "../misc/colors";
 import { Type } from "../misc/data-types";
 import styles from "./Badge.module.css";
 import { customProperties } from "../misc/customProperties";
 import { ReactNode } from "react";
 import { TypeIcon } from "./TypeIcon";
+import { Str } from "./Str";
 
 interface BadgeProps {
   type: Type;
@@ -17,7 +17,6 @@ export function Badge({
   size = "medium",
   variant = "regular",
 }: BadgeProps): ReactNode {
-  const { t } = useTranslation();
   return (
     <div
       className={styles.badge}
@@ -31,7 +30,9 @@ export function Badge({
       })}
     >
       <TypeIcon type={type} size={size === "small" ? 16 : 24} />
-      <div className={styles.label}>{t(`types.${type}`)}</div>
+      <div className={styles.label}>
+        <Str id={`types.${type}`} />
+      </div>
     </div>
   );
 }

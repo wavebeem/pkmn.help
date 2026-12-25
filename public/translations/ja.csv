@@ -122,7 +122,7 @@ pokedexHelp.searchByName.description,"You can search for a Pokémon by name. If 
 pokedexHelp.searchByNumber.heading,Search by number,番号で検索
 pokedexHelp.searchByNumber.description,"Search by national dex number. If you want Bulbasaur, type 1, #1, 001, #0001, etc.",#001のかわりに1のような自然な番号で検索する。
 pokedexHelp.searchByType.heading,Search by type,タイプで検索
-pokedexHelp.searchByType.description,Here are a few examples of how to seach by type.,タイプで検索する方法についてのいくつかの例
+pokedexHelp.searchByType.description,Here are a few examples of how to search by type.,タイプで検索する方法についてのいくつかの例
 pokedexHelp.searchExamples.type.query,fire,ほのお
 pokedexHelp.searchExamples.type.description,"Search for Pokémon that have Fire as either of their types in any form (e.g. Charmander, Charizard, Rotom).",どのすがたであっても「ほのお」を含むポケモンを検索する（例：ヒトカゲ、リザードン、ロトム）。
 pokedexHelp.searchExamples.doubleType.query,water flying,みず　ひこう
@@ -190,7 +190,7 @@ types.fairy,Fairy,フェアリー
 types.stellar,Stellar,ステラ
 types.none,None,なし
 banners.updateReady.description,An update is available,アップデートが利用可能です
-banners.updateReady.whatsNew,What’s new,新機能
+banners.updateReady.whatsNew,What's new,新機能
 banners.updateReady.update,Update,更新
 general.copyLink,Copy link,リンクをコピー
 general.clearChoices,Clear choices,

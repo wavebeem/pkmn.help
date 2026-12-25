@@ -122,7 +122,7 @@ pokedexHelp.searchByName.description,"You can search for a Pokémon by name. If 
 pokedexHelp.searchByNumber.heading,Search by number,Tìm kiếm bằng số Pokédex
 pokedexHelp.searchByNumber.description,"Search by national dex number. If you want Bulbasaur, type 1, #1, 001, #0001, etc.","Tìm kiếm bằng số Pokédex. Ví dụ: Nếu bạn muốn tìm Bulbasaur, đánh '1', thay vì '#001'."
 pokedexHelp.searchByType.heading,Search by type,Tìm kiếm bằng hệ
-pokedexHelp.searchByType.description,Here are a few examples of how to seach by type.,Đây là một vài ví dụ cách để tìm Pokémon bằng tên hệ.
+pokedexHelp.searchByType.description,Here are a few examples of how to search by type.,Đây là một vài ví dụ cách để tìm Pokémon bằng tên hệ.
 pokedexHelp.searchExamples.type.query,fire,giacdau
 pokedexHelp.searchExamples.type.description,"Search for Pokémon that have Fire as either of their types in any form (e.g. Charmander, Charizard, Rotom).","Tìm kiếm các Pokémon hệ Giác Đấu trong tất cả forms (hình dạng) (ví dụ: Machamp, Lucario, Blaziken). LƯU Ý: Đánh ""giacdau"" liền kề không cách."
 pokedexHelp.searchExamples.doubleType.query,water flying,nuoc bay
@@ -190,7 +190,7 @@ types.fairy,Fairy,Tiên
 types.stellar,Stellar,Stellar
 types.none,None,Trống
 banners.updateReady.description,An update is available,Có update mới!
-banners.updateReady.whatsNew,What’s new,Tin tức mới
+banners.updateReady.whatsNew,What's new,Tin tức mới
 banners.updateReady.update,Update,Cập nhật
 general.copyLink,Copy link,Sao chép link
 general.clearChoices,Clear choices,Xóa

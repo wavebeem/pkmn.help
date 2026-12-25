@@ -1,5 +1,4 @@
 import { clsx } from "clsx";
-import { useTranslation } from "react-i18next";
 import { typeColor, typeColorBG } from "../misc/colors";
 import { Type, typesForVersionGroup } from "../misc/data-types";
 import styles from "./MultiTypeSelector.module.css";
@@ -9,6 +8,7 @@ import { ReactNode } from "react";
 import { TypeIcon } from "./TypeIcon";
 import { IconCheck } from "./icons";
 import { VersionGroup } from "../misc/data-version-groups";
+import { Str } from "./Str";
 
 type MultiTypeSelectorProps = {
   versionGroup: VersionGroup;
@@ -25,7 +25,6 @@ export function MultiTypeSelector({
   limit,
   hideStellar = false,
 }: MultiTypeSelectorProps): ReactNode {
-  const { t } = useTranslation();
   let types = typesForVersionGroup(versionGroup);
   if (hideStellar) {
     types = types.filter((t) => t !== Type.stellar);
@@ -63,7 +62,9 @@ export function MultiTypeSelector({
                 <TypeIcon type={type} size={24} className={styles.type} />
                 <IconCheck size={24} strokeWidth={4} className={styles.check} />
               </span>
-              <span className={styles.text}>{t(`types.${type}`)}</span>
+              <span className={styles.text}>
+                <Str id={`types.${type}`} />
+              </span>
             </Flex>
           </button>
         );

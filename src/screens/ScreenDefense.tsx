@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import { clsx } from "clsx";
 import { Fragment, ReactNode, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
@@ -123,7 +124,7 @@ export function ScreenDefense(): ReactNode {
       <Flex direction="column" gap="xlarge">
         <Flex direction="column" gap="medium">
           <FancyText tag="h2" fontSize="large" fontWeight="medium">
-            {t("defense.chooseTypes")}
+            <Str id="defense.chooseTypes" />
           </FancyText>
           <MultiTypeSelector
             hideStellar
@@ -182,7 +183,9 @@ export function ScreenDefense(): ReactNode {
         </Flex>
 
         <Flex gap="medium" wrap>
-          <CopyButton text={permalink.href}>{t("general.copyLink")}</CopyButton>
+          <CopyButton text={permalink.href}>
+            <Str id="general.copyLink" />
+          </CopyButton>
           <ClearChoices onClick={resetDefense} />
         </Flex>
       </Flex>
@@ -190,7 +193,7 @@ export function ScreenDefense(): ReactNode {
       <Flex direction="column" gap="large">
         <Flex hidden={battleVariant !== "inverse_battle"}>
           <PlainBadge>
-            {t("more.settings.battleVariant.values.inverse_battle")}
+            <Str id="more.settings.battleVariant.values.inverse_battle" />
           </PlainBadge>
         </Flex>
 

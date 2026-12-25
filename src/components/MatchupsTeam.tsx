@@ -1,3 +1,4 @@
+import { Str } from "./Str";
 import { clsx } from "clsx";
 import { Fragment, ReactNode, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -99,7 +100,9 @@ export function MatchupsTeam({
           <table>
             <thead>
               <tr>
-                <th className={styles.thCorner}>{t("defense.team.type")}</th>
+                <th className={styles.thCorner}>
+                  <Str id="defense.team.type" />
+                </th>
                 {matchupKeys.map((key) => (
                   <th
                     key={key}
@@ -142,7 +145,9 @@ export function MatchupsTeam({
               <dt>
                 <EffectivenessSymbol value={key} />
               </dt>
-              <dd>{t(`general.matchupKeys.${key}`)}</dd>
+              <dd>
+                <Str id={`general.matchupKeys.${key}`} />
+              </dd>
             </Fragment>
           ))}
         </dl>

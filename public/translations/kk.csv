@@ -122,7 +122,7 @@ pokedexHelp.searchByName.description,"You can search for a Pokémon by name. If 
 pokedexHelp.searchByNumber.heading,Search by number,Нөмірмен іздеу
 pokedexHelp.searchByNumber.description,"Search by national dex number. If you want Bulbasaur, type 1, #1, 001, #0001, etc.","Ұлттық декс нөмірімен іздеу. Егер Бульбазаврды тапқыңыз келсе, тек 1 деп теріңіз, #001 деп емес."
 pokedexHelp.searchByType.heading,Search by type,Типі арқылы іздеу
-pokedexHelp.searchByType.description,Here are a few examples of how to seach by type.,Мында тип арқылы іздеудің бірнеше мысалдары бар.
+pokedexHelp.searchByType.description,Here are a few examples of how to search by type.,Мында тип арқылы іздеудің бірнеше мысалдары бар.
 pokedexHelp.searchExamples.type.query,fire,отты
 pokedexHelp.searchExamples.type.description,"Search for Pokémon that have Fire as either of their types in any form (e.g. Charmander, Charizard, Rotom).","Отты типі екі типінің әлдебірі болатын Покемонды іздеу(мысалға Чармандер, Чаризард, Ротом)."
 pokedexHelp.searchExamples.doubleType.query,water flying,сулы ұшқыш
@@ -190,7 +190,7 @@ types.fairy,Fairy,Ғажайып
 types.stellar,Stellar,
 types.none,None,Ешқай
 banners.updateReady.description,An update is available,Жаңарту жүргізуге болады
-banners.updateReady.whatsNew,What’s new,
+banners.updateReady.whatsNew,What's new,
 banners.updateReady.update,Update,Жаңарту
 general.copyLink,Copy link,
 general.clearChoices,Clear choices,

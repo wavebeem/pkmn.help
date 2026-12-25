@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import { matchSorter } from "match-sorter";
 import { ReactNode, useDeferredValue, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -178,31 +179,19 @@ export function ScreenPokedex(): ReactNode {
               <option value="total">{t("pokedex.stats.total")}</option>
               <SelectDivider />
               <option value="attack+speed">
-                {t("pokedex.stats.attack")}
-                {" + "}
-                {t("pokedex.stats.speed")}
+                {`${t("pokedex.stats.attack")} + ${t("pokedex.stats.speed")}`}
               </option>
               <option value="spAttack+speed">
-                {t("pokedex.stats.specialAttack")}
-                {" + "}
-                {t("pokedex.stats.speed")}
+                {`${t("pokedex.stats.specialAttack")} + ${t("pokedex.stats.speed")}`}
               </option>
               <option value="hp+defense+spDefense">
-                {t("pokedex.stats.hp")}
-                {" + "}
-                {t("pokedex.stats.defense")}
-                {" + "}
-                {t("pokedex.stats.specialDefense")}
+                {`${t("pokedex.stats.hp")} + ${t("pokedex.stats.defense")} + ${t("pokedex.stats.specialDefense")}`}
               </option>
               <option value="attack+defense">
-                {t("pokedex.stats.attack")}
-                {" + "}
-                {t("pokedex.stats.defense")}
+                {`${t("pokedex.stats.attack")} + ${t("pokedex.stats.defense")}`}
               </option>
               <option value="spAttack+spDefense">
-                {t("pokedex.stats.specialAttack")}
-                {" + "}
-                {t("pokedex.stats.specialDefense")}
+                {`${t("pokedex.stats.specialAttack")} + ${t("pokedex.stats.specialDefense")}`}
               </option>
             </Select>
           </div>
@@ -215,7 +204,11 @@ export function ScreenPokedex(): ReactNode {
             setPage={setPage}
             // Divide evenly between 1, 2, and 3 column layouts
             pageSize={12}
-            emptyState={<EmptyState>{t("pokedex.search.notFound")}</EmptyState>}
+            emptyState={
+              <EmptyState>
+                <Str id="pokedex.search.notFound" />
+              </EmptyState>
+            }
             items={pkmn}
             renderPage={(page) => (
               <div className={styles.monsterGrid} data-stale={isStale}>
@@ -231,14 +224,16 @@ export function ScreenPokedex(): ReactNode {
           />
         )}
         <Flex align="center">
-          <CopyButton text={permalink.href}>{t("general.copyLink")}</CopyButton>
+          <CopyButton text={permalink.href}>
+            <Str id="general.copyLink" />
+          </CopyButton>
           <Flex flex="auto" />
           <FancyLink
             outlined
             to="/pokedex/help/"
             aria-label={t("pokedex.search.helpLong")}
           >
-            {t("pokedex.search.help")}
+            <Str id="pokedex.search.help" />
           </FancyLink>
         </Flex>
       </Flex>

@@ -1,3 +1,4 @@
+import { Str } from "./Str";
 import { clsx } from "clsx";
 import {
   ReactNode,
@@ -364,7 +365,9 @@ export function Layout(): ReactNode {
                     height={24}
                   />
                 </div>
-                <p className={styles.subtitle}>{t("title")}</p>
+                <p className={styles.subtitle}>
+                  <Str id="title" />
+                </p>
               </hgroup>
             </div>
             <button

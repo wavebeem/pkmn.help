@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import { ReactNode, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Button } from "../components/Button";
@@ -40,14 +41,14 @@ export function ScreenAbout(): ReactNode {
                 <Flex gap="medium" align="center">
                   <Flex direction="column" flex="auto">
                     <FancyText tag="span" fontSize="large" fontWeight="medium">
-                      {t("banners.updateReady.description")}
+                      <Str id="banners.updateReady.description" />
                     </FancyText>
                     <FancyLink to="/changelog/" reloadDocument>
-                      {t("banners.updateReady.whatsNew")}
+                      <Str id="banners.updateReady.whatsNew" />
                     </FancyLink>
                   </Flex>
                   <Button variant="filled" type="button" onClick={updateApp}>
-                    {t("banners.updateReady.update")}
+                    <Str id="banners.updateReady.update" />
                   </Button>
                 </Flex>
               </Card>
@@ -56,14 +57,13 @@ export function ScreenAbout(): ReactNode {
           <Section
             heading={
               <FancyText tag="h2" fontWeight="medium">
-                {t("more.contact.heading")}
+                <Str id="more.contact.heading" />
               </FancyText>
             }
           >
             <FancyText tag="p">
               <Trans
                 i18nKey="more.contact.intro"
-                values={{}}
                 components={{
                   homepage: <FancyLink to="https://www.wavebeem.com" />,
                 }}
@@ -96,7 +96,7 @@ export function ScreenAbout(): ReactNode {
           <Section
             heading={
               <FancyText inline tag="h2" fontSize="xlarge" fontWeight="medium">
-                {t("more.changes.heading")}
+                <Str id="more.changes.heading" />
               </FancyText>
             }
           >
@@ -113,7 +113,7 @@ export function ScreenAbout(): ReactNode {
           <Section
             heading={
               <FancyText inline tag="h2" fontSize="xlarge" fontWeight="medium">
-                {t("more.help.heading")}
+                <Str id="more.help.heading" />
               </FancyText>
             }
           >
@@ -121,11 +121,11 @@ export function ScreenAbout(): ReactNode {
               <Flex direction="column" align="flex-start" gap="small">
                 <Button variant="outlined" size="small" onClick={resetApp}>
                   <IconReset size={16} />
-                  <span>{t("more.help.serviceWorker.button")}</span>
+                  <Str id="more.help.serviceWorker.button" />
                 </Button>
               </Flex>
               <FancyText tag="p">
-                {t("more.help.serviceWorker.description")}
+                <Str id="more.help.serviceWorker.description" />
               </FancyText>
             </Flex>
           </Section>
@@ -133,7 +133,7 @@ export function ScreenAbout(): ReactNode {
           <Section
             heading={
               <FancyText inline tag="h2" fontSize="xlarge" fontWeight="medium">
-                {t("more.privacy.heading")}
+                <Str id="more.privacy.heading" />
               </FancyText>
             }
           >
@@ -150,17 +150,19 @@ export function ScreenAbout(): ReactNode {
           <Section
             heading={
               <FancyText inline tag="h2" fontSize="xlarge" fontWeight="medium">
-                {t("more.givingBack.heading")}
+                <Str id="more.givingBack.heading" />
               </FancyText>
             }
           >
-            <FancyText tag="p">{t("more.givingBack.description")}</FancyText>
+            <FancyText tag="p">
+              <Str id="more.givingBack.description" />
+            </FancyText>
           </Section>
 
           <Section
             heading={
               <FancyText inline tag="h2" fontSize="xlarge" fontWeight="medium">
-                {t("more.thanks.heading")}
+                <Str id="more.thanks.heading" />
               </FancyText>
             }
           >
@@ -177,7 +179,7 @@ export function ScreenAbout(): ReactNode {
           <Section
             heading={
               <FancyText inline tag="h2" fontSize="xlarge" fontWeight="medium">
-                {t("more.openSource.heading")}
+                <Str id="more.openSource.heading" />
               </FancyText>
             }
           >
@@ -196,7 +198,7 @@ export function ScreenAbout(): ReactNode {
           <Section
             heading={
               <FancyText inline tag="h2" fontSize="xlarge" fontWeight="medium">
-                {t("more.legalInfo.heading")}
+                <Str id="more.legalInfo.heading" />
               </FancyText>
             }
           >
@@ -267,7 +269,7 @@ export function ScreenAbout(): ReactNode {
               }}
             >
               <IconRandom size={24} />
-              {t("about.easterEgg.button")}
+              <Str id="about.easterEgg.button" />
             </Button>
           </Flex>
         </Flex>

@@ -32,7 +32,8 @@
   align-items: center;
   gap: var(--padding0) var(--padding0);
 
-  > * {
+  > *,
+  > * > tr {
     display: contents;
   }
 

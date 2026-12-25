@@ -1,3 +1,4 @@
+import { Str } from "../components/Str";
 import Papa from "papaparse";
 import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -141,31 +142,37 @@ export function ScreenWeaknessCoverage(): ReactNode {
           <PageTitle title={t("coverage.heading")} />
 
           <Flex direction="column" gap="large">
-            <FancyText tag="p">{t("coverage.paragraph1")}</FancyText>
+            <FancyText tag="p">
+              <Str id="coverage.paragraph1" />
+            </FancyText>
 
-            <FancyText tag="p">{t("coverage.paragraph2")}</FancyText>
+            <FancyText tag="p">
+              <Str id="coverage.paragraph2" />
+            </FancyText>
 
-            <FancyText tag="p">{t("coverage.paragraph3")}</FancyText>
+            <FancyText tag="p">
+              <Str id="coverage.paragraph3" />
+            </FancyText>
 
             {isLoading ? (
               <Spinner />
             ) : (
               <div className={styles.buttonGrid}>
                 <Button onClick={saveCSV}>
-                  <IconExport /> <span>{t("coverage.export.button")}</span>
+                  <IconExport /> <Str id="coverage.export.button" />
                 </Button>
-                <span>{t("coverage.export.description")}</span>
+                <Str id="coverage.export.description" />
 
                 <Button onClick={loadCSV}>
-                  <IconImport /> <span>{t("coverage.import.button")}</span>
+                  <IconImport /> <Str id="coverage.import.button" />
                 </Button>
-                <span>{t("coverage.import.description")}</span>
+                <Str id="coverage.import.description" />
 
                 <Button onClick={loadDefault}>
                   <IconReset />
-                  <span>{t("coverage.reset.button")}</span>
+                  <Str id="coverage.reset.button" />
                 </Button>
-                <span>{t("coverage.reset.description")}</span>
+                <Str id="coverage.reset.description" />
               </div>
             )}
 

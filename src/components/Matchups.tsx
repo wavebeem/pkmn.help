@@ -1,3 +1,4 @@
+import { Str } from "./Str";
 import { clsx } from "clsx";
 import { Fragment, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -91,7 +92,7 @@ export function Matchups({
         <Flex direction="column" gap="xlarge">
           <Flex direction="column" gap="small">
             <FancyText tag="h2" fontWeight="medium" fontSize="large">
-              {t("offense.matchups.summary.heading")}
+              <Str id="offense.matchups.summary.heading" />
             </FancyText>
 
             <Card size="small">
@@ -132,14 +133,14 @@ export function Matchups({
               </table>
             </Card>
             <FancyText tag="div" fontSize="small" textAlign="right">
-              <span>{t("offense.matchups.summary.combinations.heading")}</span>{" "}
-              <span>({matchups.matchups.length})</span>
+              <Str id="offense.matchups.summary.combinations.heading" />
+              <span>{` (${matchups.matchups.length})`}</span>
             </FancyText>
           </Flex>
 
           <Flex direction="column" gap="small">
             <FancyText tag="h2" fontWeight="medium" fontSize="large">
-              {t("offense.matchups.types.heading")}
+              <Str id="offense.matchups.types.heading" />
             </FancyText>
             <CollapsibleSectionContainer>
               {effs.map((eff, i) => {
@@ -157,7 +158,7 @@ export function Matchups({
                       <Flex>
                         <Flex gap="medium">
                           <EffectivenessSymbol value={effCat} />
-                          <div>{t(`general.matchupKeys.${effCat}`)}</div>
+                          <Str id={`general.matchupKeys.${effCat}`} />{" "}
                         </Flex>
                         <div>&nbsp;&nbsp;</div>
                         <Flex flex="auto" />
@@ -168,7 +169,7 @@ export function Matchups({
                   >
                     {list.length === 0 && (
                       <EmptyState>
-                        {t("offense.matchups.summary.combinations.empty")}
+                        <Str id="offense.matchups.summary.combinations.empty" />
                       </EmptyState>
                     )}
                     <div className={clsx(styles.grid)} data-kind={kind}>
@@ -177,7 +178,7 @@ export function Matchups({
                           return (
                             <>
                               <PlainBadge key="form-tera" width="regular">
-                                {t("offense.teraPokemon")}
+                                <Str id="offense.teraPokemon" />
                               </PlainBadge>
                               <div />
                               <div />
@@ -223,7 +224,7 @@ export function Matchups({
               <FancyText tag="h2" fontWeight="medium" fontSize="large">
                 <Flex gap="small" align="center">
                   <EffectivenessSymbol value={effCat} />
-                  <span>{t(`general.matchupKeys.${effCat}`)}</span>
+                  <Str id={`general.matchupKeys.${effCat}`} />{" "}
                 </Flex>
               </FancyText>
               <div
@@ -235,7 +236,7 @@ export function Matchups({
                   if (x.formName === "stellar") {
                     return (
                       <PlainBadge key="form-tera" width="full">
-                        {t("offense.teraPokemon")}
+                        <Str id="offense.teraPokemon" />
                       </PlainBadge>
                     );
                   }
