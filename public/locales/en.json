@@ -314,7 +314,7 @@
   "banners": {
     "updateReady": {
       "description": "An update is available",
-      "whatsNew": "What’s new",
+      "whatsNew": "What's new",
       "update": "Update"
     }
   },

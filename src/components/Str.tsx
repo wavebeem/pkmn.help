@@ -1,24 +1,14 @@
 import type { ReactElement, ReactNode } from "react";
 import { Trans as I18nextTrans, useTranslation } from "react-i18next";
-import styles from "./Trans.module.css";
-import type enJson from "../../public/locales/en.json";
-import type { Paths } from "type-fest";
-
-export type TranslationKey = Paths<
-  typeof enJson,
-  {
-    leavesOnly: true;
-    // depth: 5;
-  }
->;
+import styles from "./Str.module.css";
 
 type TransProps = {
-  k: TranslationKey;
+  k: string;
   values?: Record<string, string | number>;
   components?: Record<string, ReactElement>;
 };
 
-export function Trans({ k, values, components }: TransProps): ReactNode {
+export function Str({ k, values, components }: TransProps): ReactNode {
   const { t } = useTranslation();
   // Add a wrapper element so that translation extensions and browser features
   // that replace plain text nodes with <font> tags don't crash the DOM API when
