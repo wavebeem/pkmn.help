@@ -1,9 +1,8 @@
-import { Str } from "../components/Str";
 import { clsx } from "clsx";
-import { Fragment, ReactNode, useEffect, useCallback } from "react";
+import { Fragment, ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useSessionStorage } from "usehooks-ts";
+import * as v from "valibot";
 import { ClearChoices } from "../components/ClearChoices";
 import { CopyButton } from "../components/CopyButton";
 import { FancyText } from "../components/FancyText";
@@ -11,74 +10,81 @@ import { Flex } from "../components/Flex";
 import { Matchups } from "../components/Matchups";
 import { MultiTypeSelector } from "../components/MultiTypeSelector";
 import { PageTitle } from "../components/PageTitle";
+import { PlainBadge } from "../components/PlainBadge";
 import { Select } from "../components/Select";
 import { SelectDivider } from "../components/SelectDivider";
+import { Str } from "../components/Str";
 import { useSearch } from "../hooks/useSearch";
-import { useTypeCount } from "../hooks/useTypeCount";
+import { useSettings } from "../hooks/useSettings";
+import { createStorage } from "../hooks/useStorage";
 import {
-  AbilityName,
   Type,
   abilities,
   abilityNameFromString,
+  abilitySchema,
   types as allTypes,
+  getTypeEmoji,
   hasAbilities,
   hasTeraTypes,
+  typeSchema,
   typesFromString,
 } from "../misc/data-types";
 import styles from "./ScreenDefense.module.css";
-import { useBattleVariant } from "../hooks/useBattleVariant";
-import { PlainBadge } from "../components/PlainBadge";
-import { useVersionGroup } from "../hooks/useVersionGroup";
+
+const store = createStorage({
+  key: "defense",
+  storage: "session",
+  schema: v.object({
+    types: v.fallback(v.optional(v.array(typeSchema), []), []),
+    teraType: v.fallback(v.optional(typeSchema, Type.none), Type.none),
+    ability: v.fallback(v.optional(abilitySchema, "none"), "none"),
+  }),
+});
 
 export function ScreenDefense(): ReactNode {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const [typeCount] = useTypeCount();
+  const settings = useSettings();
   const search = useSearch();
-  const [battleVariant] = useBattleVariant();
 
-  const [types, setTypes] = useSessionStorage<Type[]>("defense.types", []);
-  const [teraType, setTeraType] = useSessionStorage<Type>(
-    "defense.teraType",
-    Type.none,
-  );
-  const [ability, setAbility] = useSessionStorage<AbilityName>(
-    "defense.ability",
-    "none",
-  );
+  const { types, teraType, ability } = store.useStorage();
 
   useEffect(() => {
-    setTypes((types) => types.slice(0, Number(typeCount)));
-  }, [typeCount]);
+    store.update({
+      types: store.get().types.slice(0, Number(settings.typeCount)),
+    });
+  }, [settings.typeCount]);
 
   useEffect(() => {
     if (!location.search) {
       return;
     }
     if (search.has("types")) {
-      setTypes(
-        typesFromString(search.get("types") || "normal").slice(
-          0,
-          Number(typeCount),
-        ),
-      );
+      const raw = search.get("types");
+      store.update({
+        types: raw
+          ? typesFromString(raw).slice(0, Number(settings.typeCount))
+          : [],
+      });
     }
     if (search.has("tera_type")) {
-      setTeraType(typesFromString(search.get("tera_type") || "none")[0]);
+      store.update({
+        teraType:
+          typesFromString(search.get("tera_type") || "none")[0] ?? Type.none,
+      });
     }
     if (search.has("ability")) {
-      setAbility(abilityNameFromString(search.get("ability") || undefined));
+      store.update({
+        ability: abilityNameFromString(search.get("ability") || undefined),
+      });
     }
     navigate({ ...location, search: "" }, { replace: true });
   }, [search, location]);
 
   const permalink = new URL(window.location.href);
   {
-    const typesSet = [...new Set(types)];
-    if (typesSet.length >= 0) {
-      permalink.searchParams.set("types", typesSet.join(" "));
-    }
+    permalink.searchParams.set("types", [...new Set(types)].join(" "));
     if (ability) {
       permalink.searchParams.set("ability", ability);
     }
@@ -99,23 +105,19 @@ export function ScreenDefense(): ReactNode {
       return ta.localeCompare(tb);
     });
 
-  const resetDefense = useCallback((): void => {
-    setTypes([]);
-    setTeraType(Type.none);
-    setAbility("none");
+  function resetDefense(): void {
+    store.update({ types: [], teraType: Type.none, ability: "none" });
     navigate({ ...location, search: "" }, { replace: true });
-  }, [setTypes, setTeraType, setAbility, navigate, location]);
-
-  const [versionGroup] = useVersionGroup();
+  }
 
   useEffect(() => {
-    if (!hasAbilities(versionGroup)) {
-      setAbility("none");
+    if (!hasAbilities(settings.versionGroup)) {
+      store.update({ ability: "none" });
     }
-    if (!hasTeraTypes(versionGroup)) {
-      setTeraType("none");
+    if (!hasTeraTypes(settings.versionGroup)) {
+      store.update({ teraType: Type.none });
     }
-  }, [versionGroup]);
+  }, [settings.versionGroup]);
 
   return (
     <main className={clsx(styles.root, "content-wide center")}>
@@ -128,21 +130,25 @@ export function ScreenDefense(): ReactNode {
           </FancyText>
           <MultiTypeSelector
             hideStellar
-            versionGroup={versionGroup}
+            versionGroup={settings.versionGroup}
             value={types}
-            onChange={setTypes}
-            limit={Number(typeCount)}
+            onChange={(types) => {
+              store.update({ types });
+            }}
+            limit={Number(settings.typeCount)}
           />
         </Flex>
 
         <Flex direction="column" gap="large">
           <div className={styles.selectGroup}>
-            {hasAbilities(versionGroup) && (
+            {hasAbilities(settings.versionGroup) && (
               <Select
                 label={t("defense.chooseAbility")}
                 value={ability}
                 onChange={(event) => {
-                  setAbility(abilityNameFromString(event.target.value));
+                  store.update({
+                    ability: abilityNameFromString(event.target.value),
+                  });
                 }}
               >
                 <option value="">{t("defense.abilityNames.none")}</option>
@@ -157,12 +163,15 @@ export function ScreenDefense(): ReactNode {
               </Select>
             )}
 
-            {hasTeraTypes(versionGroup) && (
+            {hasTeraTypes(settings.versionGroup) && (
               <Select
                 label={t("defense.chooseTeraType")}
                 value={teraType}
                 onChange={(event) => {
-                  setTeraType(typesFromString(event.target.value)[0]);
+                  store.update({
+                    teraType:
+                      typesFromString(event.target.value)[0] ?? Type.none,
+                  });
                 }}
               >
                 <option value="">{t("types.none")}</option>
@@ -170,10 +179,13 @@ export function ScreenDefense(): ReactNode {
                 {allTypes.flatMap((name) => {
                   return (
                     <Fragment key={name}>
+                      {/* Add dividers before these types, to ease reading */}
                       {name === "fire" || name === "stellar" ? (
                         <SelectDivider />
                       ) : null}
-                      <option value={name}>{t(`types.${name}`)}</option>
+                      <option
+                        value={name}
+                      >{`${t(`types.${name}`)} ${getTypeEmoji(name)}`}</option>
                     </Fragment>
                   );
                 })}
@@ -191,7 +203,7 @@ export function ScreenDefense(): ReactNode {
       </Flex>
 
       <Flex direction="column" gap="large">
-        <Flex hidden={battleVariant !== "inverse_battle"}>
+        <Flex hidden={settings.battleVariant !== "inverse_battle"}>
           <PlainBadge>
             <Str id="more.settings.battleVariant.values.inverse_battle" />
           </PlainBadge>
@@ -199,8 +211,8 @@ export function ScreenDefense(): ReactNode {
 
         <Matchups
           kind="defense"
-          battleVariant={battleVariant}
-          versionGroup={versionGroup}
+          battleVariant={settings.battleVariant}
+          versionGroup={settings.versionGroup}
           types={types}
           ability={ability}
           teraType={teraType}

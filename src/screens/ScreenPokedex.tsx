@@ -1,9 +1,8 @@
-import { Str } from "../components/Str";
 import { matchSorter } from "match-sorter";
 import { ReactNode, useDeferredValue, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useSessionStorage } from "usehooks-ts";
+import * as v from "valibot";
 import { CopyButton } from "../components/CopyButton";
 import { EmptyState } from "../components/EmptyState";
 import { FancyLink } from "../components/FancyLink";
@@ -15,40 +14,63 @@ import { Search } from "../components/Search";
 import { Select } from "../components/Select";
 import { SelectDivider } from "../components/SelectDivider";
 import { Spinner } from "../components/Spinner";
+import { Str } from "../components/Str";
 import { useAppContext } from "../hooks/useAppContext";
 import { useSearch } from "../hooks/useSearch";
+import { useSettings } from "../hooks/useSettings";
+import { createStorage } from "../hooks/useStorage";
 import { compare } from "../misc/compare";
 import { Type, typesFromUserInput } from "../misc/data-types";
 import { pickTranslation } from "../misc/pickTranslation";
 import styles from "./ScreenPokedex.module.css";
-import { useVersionGroup } from "../hooks/useVersionGroup";
+
+const store = createStorage({
+  key: "pokedex",
+  storage: "session",
+  schema: v.object({
+    query: v.fallback(v.optional(v.string(), ""), ""),
+    sortOrder: v.fallback(v.optional(v.string(), ""), ""),
+    page: v.fallback(
+      v.optional(v.pipe(v.number(), v.integer(), v.minValue(0)), 0),
+      0,
+    ),
+    // Store the last seen versionGroup so that we can detect when it changes
+    versionGroup: v.fallback(v.optional(v.string(), ""), ""),
+  }),
+});
+
+function setPage(page: number): void {
+  store.update({ page });
+}
 
 export function ScreenPokedex(): ReactNode {
+  const settings = useSettings();
   const { allPokemon, isLoading } = useAppContext();
   const { t, i18n } = useTranslation();
   const { language } = i18n;
   const search = useSearch();
   const location = useLocation();
-  const [query, setQuery] = useSessionStorage("pokedex.query", "");
-  const [sortOrder, setSortOrder] = useSessionStorage("pokedex.sortOrder", "");
+  const { query, sortOrder, page } = store.useStorage();
   const deferredQuery = useDeferredValue(query);
   const isStale = query !== deferredQuery;
-  const [page, setPage] = useSessionStorage<number>("pokedex.page", 0);
   const navigate = useNavigate();
-  const [versionGroup] = useVersionGroup();
-
+  // Only reset the page if the game changed since we were last here
   useEffect(() => {
-    setPage(0);
-  }, [versionGroup]);
+    const previous = store.get().versionGroup;
+    if (previous && previous !== settings.versionGroup) {
+      setPage(0);
+    }
+    store.update({ versionGroup: settings.versionGroup });
+  }, [settings.versionGroup]);
 
   useEffect(() => {
     if (!location.search) {
       return;
     }
     if (search.has("q")) {
-      setQuery(search.get("q") || "");
+      store.update({ query: search.get("q") || "" });
     }
-    if (search.has("page")) {
+    if (search.has("q") || search.has("page")) {
       setPage(Number(search.get("page") || 1) - 1);
     }
     navigate({ ...location, search: "" }, { replace: true });
@@ -113,13 +135,11 @@ export function ScreenPokedex(): ReactNode {
             stat === "spAttack" ||
             stat === "defense" ||
             stat === "spDefense" ||
-            stat === "speed"
+            stat === "speed" ||
+            stat === "total"
           ) {
             n += a[stat];
             m += b[stat];
-          } else if (stat === "total") {
-            n += a.total;
-            m += b.total;
           } else {
             throw new Error(`failed to sort by ${JSON.stringify(sortOrder)}`);
           }
@@ -141,10 +161,9 @@ export function ScreenPokedex(): ReactNode {
     }
   }
 
-  const updateSearch = (newQuery: string): void => {
-    setQuery(newQuery);
-    setPage(0);
-  };
+  function updateSearch(newQuery: string): void {
+    store.update({ query: newQuery, page: 0 });
+  }
 
   return (
     <main className="center content-wide">
@@ -161,7 +180,7 @@ export function ScreenPokedex(): ReactNode {
               label={t("pokedex.sorting.sortBy")}
               value={sortOrder}
               onChange={(event) => {
-                setSortOrder(event.target.value);
+                store.update({ sortOrder: event.target.value, page: 0 });
               }}
             >
               <option value="">{t("pokedex.sorting.auto")}</option>

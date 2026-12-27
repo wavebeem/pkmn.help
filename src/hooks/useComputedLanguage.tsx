@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { useLanguage } from "./useLanguage";
+import { useSettings } from "./useSettings";
 
 export function useComputedLanguage(): string {
   const { i18n } = useTranslation();
-  const [language] = useLanguage();
-  return language || i18n.language;
+  const settings = useSettings();
+  return settings.language || i18n.language;
 }

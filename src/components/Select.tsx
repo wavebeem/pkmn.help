@@ -2,8 +2,10 @@ import { SelectHTMLAttributes, ReactNode } from "react";
 import styles from "./Select.module.css";
 import { IconSelectCaret } from "./icons";
 
-interface SelectProps
-  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "className"> {
+interface SelectProps extends Omit<
+  SelectHTMLAttributes<HTMLSelectElement>,
+  "className"
+> {
   label: string;
   helpText?: ReactNode;
 }

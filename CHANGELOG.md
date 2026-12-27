@@ -2,6 +2,19 @@
 
 A list of user-facing changes to PKMN.help, from newest to oldest.
 
+## 2026-12-26
+
+- Fixed a bug where the Pokédex would reset back to page 1, scrolled to the top,
+  any time you left the screen
+
+- Added missing separators in Tera type selector in Team defense screen
+
+- Added emojis to the Tera type selector to make it easier to scan visually
+
+  - I'm going to upgrade to a
+    [native custom select](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select)
+    eventually, but it's a lot of work 😅
+
 ## 2026-12-25
 
 - More updates to fix browser bugs with automatic translation crashes, ugh

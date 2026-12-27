@@ -1,4 +1,4 @@
-import { versionGroupToGeneration } from "../hooks/useGeneration";
+import { versionGroupToGeneration } from "./versionGroupToGeneration";
 import { clamp } from "./clamp";
 import { compare } from "./compare";
 import { Generation } from "./data-generations";

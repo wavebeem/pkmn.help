@@ -10,9 +10,7 @@ import { PageTitle } from "../components/PageTitle";
 import { Paginator } from "../components/Paginator";
 import { PlainBadge } from "../components/PlainBadge";
 import { useAppContext } from "../hooks/useAppContext";
-import { useBattleVariant } from "../hooks/useBattleVariant";
 import { useSearch } from "../hooks/useSearch";
-import { useVersionGroup } from "../hooks/useVersionGroup";
 import { MatchupKey, partitionMatchups } from "../misc/data-matchups";
 import {
   AbilityName,
@@ -22,6 +20,7 @@ import {
 } from "../misc/data-types";
 import { formatMonsterNumber } from "../misc/formatMonsterNumber";
 import styles from "./ScreenCoverageList.module.css";
+import { useSettings } from "../hooks/useSettings";
 
 interface CoverageListProps {
   mode: "weakness" | "resistance" | "normal";
@@ -29,8 +28,7 @@ interface CoverageListProps {
 
 export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
   const { coverageTypes } = useAppContext();
-  const [versionGroup] = useVersionGroup();
-  const [battleVariant] = useBattleVariant();
+  const settings = useSettings();
   const { t } = useTranslation();
   const search = useSearch();
   const [page, setPage] = useState(0);
@@ -40,10 +38,10 @@ export function ScreenCoverageList({ mode }: CoverageListProps): ReactNode {
   ) as any;
   const moves: SpecialMove[] = splitTokens(search.get("moves") || "") as any;
   const partitionedMatchups = partitionMatchups({
-    battleVariant,
+    battleVariant: settings.battleVariant,
     coverageTypes,
     types,
-    versionGroup,
+    versionGroup: settings.versionGroup,
     offenseAbilities: abilities,
     specialMoves: moves,
   });
