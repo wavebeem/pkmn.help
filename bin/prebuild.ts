@@ -5,9 +5,11 @@
 // Run: npm run prebuild
 //
 import { rm } from "node:fs/promises";
-import { run } from "./lib/run.js";
+import { $ } from "execa";
+
+const run = $({ stdout: "inherit" });
 
 await rm("dist", { recursive: true, force: true });
-await run("npm test");
-await run("npm run generate-static");
-await run("npm run generate-netlify");
+await run`npm test`;
+await run`npm run generate-static`;
+await run`npm run generate-netlify`;

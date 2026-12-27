@@ -40,9 +40,25 @@ body {
   font-family: "Roboto", system-ui, sans-serif;
   line-height: 1.5;
   margin: 0 auto;
-  padding: 1rem 1.5rem 3rem;
-  font-size: 1.25rem; /* --font-size2 */
+  padding: 1rem var(--page-padding) 3rem;
+  font-size: var(--font-size-body);
   max-width: 80ch;
+
+  --page-padding: 1rem;
+  --font-size-body: 1rem;
+  --font-size-h1: 1.75rem;
+  --font-size-h2: 1.5rem;
+  --font-size-h3: 1.25rem;
+  --list-indent: 1.05rem;
+
+  @media (width >= 60rem) {
+    --page-padding: 1.5rem;
+    --font-size-body: 1.25rem;
+    --font-size-h1: 2.5rem;
+    --font-size-h2: 1.5rem;
+    --font-size-h3: 1.25rem;
+    --list-indent: 1.25rem;
+  }
 }
 
 * {
@@ -60,14 +76,10 @@ strong {
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: var(--font-size-h1);
   font-weight: 500;
   line-height: 1.25;
   margin-block: 6rem 1rem;
-
-  @media (width >= 60rem) {
-    font-size: 2.5rem;
-  }
 
   &::before {
     font-size: smaller;
@@ -79,16 +91,12 @@ h1 {
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-h2);
   font-weight: 500;
   line-height: 1.25;
   margin-top: 3rem;
   padding-top: 1rem;
   overflow-wrap: anywhere;
-
-  @media (width >= 60rem) {
-    font-size: 1.75rem;
-  }
 
   &::before {
     font-size: smaller;
@@ -100,7 +108,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.25rem;
+  font-size: var(--font-size-h3);
   font-weight: 500;
   line-height: 1.25;
   margin-top: 1.5rem;
@@ -123,8 +131,8 @@ pre {
 
 a {
   color: var(--theme-link);
-  text-underline-offset: calc(1em / 6);
-  text-decoration-thickness: 2px;
+  text-underline-offset: calc(1em / 8);
+  text-decoration-thickness: 0.5px;
   border-radius: 0.25rem;
 
   @media (hover: hover) {
@@ -142,7 +150,7 @@ a {
 ul,
 ol {
   margin: 1rem 0;
-  padding-left: 1.25rem;
+  padding-left: var(--list-indent);
 }
 
 ul {
@@ -159,8 +167,8 @@ li {
 
 li > ul,
 li > ol {
-  padding-left: 3rem;
-  margin-left: -1rem;
+  padding-left: calc(2 * var(--list-indent));
+  margin-left: calc(-1 * var(--list-indent));
   border-left: 2px solid var(--theme-divider);
 }
 
@@ -169,13 +177,8 @@ nav {
   top: 0;
   left: 0;
   width: 100dvw;
-  margin-block: 0 2rem;
   padding: 1rem;
-  padding-bottom: 4rem;
-  background: linear-gradient(
-    rgb(from var(--theme-background) r g b / 80%) 0 calc(100% - 3rem),
-    transparent
-  );
+  background: linear-gradient(var(--theme-background), transparent);
   display: flex;
   pointer-events: none;
 
@@ -189,7 +192,7 @@ nav {
     border-radius: 2rem;
     background-color: var(--theme-accent);
     color: var(--theme-accent-text);
-    box-shadow: 0 0 0 1px var(--theme-background);
+    box-shadow: 0 0 16px 16px var(--theme-background);
     aspect-ratio: 1;
     display: flex;
     place-content: center;

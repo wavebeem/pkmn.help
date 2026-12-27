@@ -1,10 +1,10 @@
-import { typeColor, typeColorBG, typeColorBorder } from "../misc/colors";
+import { ReactNode } from "react";
+import { typeColor, typeColorBG } from "../misc/colors";
+import { customProperties } from "../misc/customProperties";
 import { Type } from "../misc/data-types";
 import styles from "./Badge.module.css";
-import { customProperties } from "../misc/customProperties";
-import { ReactNode } from "react";
-import { TypeIcon } from "./TypeIcon";
 import { Str } from "./Str";
+import { TypeIcon } from "./TypeIcon";
 
 interface BadgeProps {
   type: Type;
@@ -26,7 +26,6 @@ export function Badge({
       style={customProperties({
         "--type-color": typeColor(type),
         "--type-color-bg": typeColorBG(type),
-        "--type-color-border": typeColorBorder(type),
       })}
     >
       <TypeIcon type={type} size={size === "small" ? 16 : 24} />

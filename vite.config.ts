@@ -3,6 +3,7 @@ import { defineConfig, UserConfigExport } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { assertDevOnlyIsLazy } from "./vite/assertDevOnlyIsLazy";
 import { filePaths, filePathToRegExp } from "./vite/filePaths";
+import { buildStatic } from "./vite/buildStatic";
 import { servePrettyUrls } from "./vite/servePrettyUrls";
 import { translations } from "./vite/translations";
 
@@ -58,6 +59,7 @@ export default defineConfig((env) => {
       translations(),
       servePrettyUrls(),
       assertDevOnlyIsLazy(),
+      buildStatic(),
       VitePWA({
         mode: env.mode !== "development" ? "production" : "development",
         registerType: "prompt",

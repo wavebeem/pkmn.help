@@ -81,6 +81,7 @@
     "@materialx/material-color-utilities": "^0.4.8",
     "clsx": "^2.1.1",
     "colord": "^2.14.1",
+    "execa": "^10.2.1",
     "fastest-levenshtein": "^1.0.16",
     "i18next": "^25.2.1",
     "i18next-http-backend": "^3.0.2",

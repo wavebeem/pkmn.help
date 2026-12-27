@@ -50,15 +50,6 @@ export function typeColorBG(key: keyof typeof typeColors): string {
   });
 }
 
-export function typeColorBorder(key: keyof typeof typeColors): string {
-  return darken({
-    bg: typeColors[key],
-    fg: "#fff",
-    contrast: 4.5,
-    min: 15,
-  });
-}
-
 function darken({
   bg,
   fg,
