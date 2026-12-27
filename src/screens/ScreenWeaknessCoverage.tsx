@@ -9,7 +9,6 @@ import { IconExport, IconImport, IconReset } from "../components/icons";
 import { PageTitle } from "../components/PageTitle";
 import { Spinner } from "../components/Spinner";
 import { useAppContext } from "../hooks/useAppContext";
-import { useTypeCount } from "../hooks/useTypeCount";
 import {
   Type,
   objectToCoverageType,
@@ -19,13 +18,14 @@ import {
 import { pickFile } from "../misc/pickFile";
 import { saveFile } from "../misc/saveFile";
 import styles from "./ScreenWeaknessCoverage.module.css";
+import { useSettings } from "../hooks/useSettings";
 
 export function ScreenWeaknessCoverage(): ReactNode {
+  const settings = useSettings();
   const { setCoverageTypes, fallbackCoverageTypes, isLoading } =
     useAppContext();
   const { t } = useTranslation();
   const [statusText, setStatusText] = useState("");
-  const [typeCount] = useTypeCount();
 
   function saveCSV() {
     const fields = [
@@ -34,7 +34,7 @@ export function ScreenWeaknessCoverage(): ReactNode {
       t("coverage.csvHeaders.type1"),
       t("coverage.csvHeaders.type2"),
     ];
-    if (Number(typeCount) === 3) {
+    if (Number(settings.typeCount) === 3) {
       fields.push(t("coverage.csvHeaders.type3"));
     }
     const csv = Papa.unparse(
@@ -47,7 +47,7 @@ export function ScreenWeaknessCoverage(): ReactNode {
             t(`types.${pkmn.types[0]}`),
             pkmn.types[1] ? t(`types.${pkmn.types[1]}`) : "",
           ];
-          if (Number(typeCount) === 3) {
+          if (Number(settings.typeCount) === 3) {
             data.push(pkmn.types[2] ? t(`types.${pkmn.types[2]}`) : "");
           }
           return data;

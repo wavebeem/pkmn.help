@@ -21,10 +21,8 @@ import { PageTitle } from "../components/PageTitle";
 import { PlainBadge } from "../components/PlainBadge";
 import { IconEdit, IconSettings } from "../components/icons";
 import { useAppContext } from "../hooks/useAppContext";
-import { useBattleVariant } from "../hooks/useBattleVariant";
 import { useGeneration } from "../hooks/useGeneration";
 import { useSearch } from "../hooks/useSearch";
-import { useVersionGroup } from "../hooks/useVersionGroup";
 import { useVersionGroupName } from "../hooks/useVersionGroupName";
 import { compare } from "../misc/compare";
 import {
@@ -37,6 +35,7 @@ import {
   typesFromString,
 } from "../misc/data-types";
 import styles from "./ScreenOffense.module.css";
+import { useSettings } from "../hooks/useSettings";
 
 export type ScreenOffenseProps = {
   mode: "combination" | "single";
@@ -46,7 +45,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
   const typeLimit = Infinity;
   // const typeLimit = mode === "single" ? 1 : Infinity;
 
-  const [battleVariant] = useBattleVariant();
+  const settings = useSettings();
 
   const { coverageTypes, fallbackCoverageTypes, isLoading } = useAppContext();
   const generation = useGeneration();
@@ -58,7 +57,6 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
     "offense.types",
     [],
   );
-  const [versionGroup] = useVersionGroup();
   const versionGroupName = useVersionGroupName();
 
   useEffect(() => {
@@ -138,7 +136,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
 
   useEffect(() => {
     setAbilities([]);
-  }, [versionGroup]);
+  }, [settings.versionGroup]);
 
   const permalink = new URL(window.location.href);
   if (offenseTypes.length > 0) {
@@ -167,7 +165,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
             <Str id="offense.chooseTypes" />
           </FancyText>
           <MultiTypeSelector
-            versionGroup={versionGroup}
+            versionGroup={settings.versionGroup}
             value={offenseTypes}
             onChange={setOffenseTypes}
             limit={typeLimit}
@@ -183,7 +181,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
             onChange={setSpecialMoves}
           />
         </Flex>
-        {hasAbilities(versionGroup) && (
+        {hasAbilities(settings.versionGroup) && (
           <Flex direction="column" gap="small">
             <FancyText tag="h2" fontSize="large" fontWeight="medium">
               <Str id="offense.abilities.choose" />
@@ -206,17 +204,17 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
         </Flex>
       </Flex>
       <Flex direction="column" gap="large">
-        <Flex hidden={battleVariant !== "inverse_battle"}>
+        <Flex hidden={settings.battleVariant !== "inverse_battle"}>
           <PlainBadge>
             <Str id="more.settings.battleVariant.values.inverse_battle" />
           </PlainBadge>
         </Flex>
         <Matchups
-          battleVariant={battleVariant}
+          battleVariant={settings.battleVariant}
           kind={
             mode === "combination" ? "offense-combination" : "offense-single"
           }
-          versionGroup={versionGroup}
+          versionGroup={settings.versionGroup}
           types={offenseTypes}
           ability="none"
           teraType={Type.none}
@@ -243,8 +241,8 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
           <Card size="small">
             <Flex direction="column" gap="large">
               <DexCoverage
-                battleVariant={battleVariant}
-                versionGroup={versionGroup}
+                battleVariant={settings.battleVariant}
+                versionGroup={settings.versionGroup}
                 coverageTypes={coverageTypes ?? fallbackCoverageTypes}
                 types={offenseTypes}
                 isLoading={isLoading}

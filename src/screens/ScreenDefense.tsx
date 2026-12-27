@@ -14,7 +14,6 @@ import { PageTitle } from "../components/PageTitle";
 import { Select } from "../components/Select";
 import { SelectDivider } from "../components/SelectDivider";
 import { useSearch } from "../hooks/useSearch";
-import { useTypeCount } from "../hooks/useTypeCount";
 import {
   AbilityName,
   Type,
@@ -26,17 +25,15 @@ import {
   typesFromString,
 } from "../misc/data-types";
 import styles from "./ScreenDefense.module.css";
-import { useBattleVariant } from "../hooks/useBattleVariant";
 import { PlainBadge } from "../components/PlainBadge";
-import { useVersionGroup } from "../hooks/useVersionGroup";
+import { useSettings } from "../hooks/useSettings";
 
 export function ScreenDefense(): ReactNode {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const [typeCount] = useTypeCount();
+  const settings = useSettings();
   const search = useSearch();
-  const [battleVariant] = useBattleVariant();
 
   const [types, setTypes] = useSessionStorage<Type[]>("defense.types", []);
   const [teraType, setTeraType] = useSessionStorage<Type>(
@@ -49,8 +46,8 @@ export function ScreenDefense(): ReactNode {
   );
 
   useEffect(() => {
-    setTypes((types) => types.slice(0, Number(typeCount)));
-  }, [typeCount]);
+    setTypes((types) => types.slice(0, Number(settings.typeCount)));
+  }, [settings.typeCount]);
 
   useEffect(() => {
     if (!location.search) {
@@ -60,7 +57,7 @@ export function ScreenDefense(): ReactNode {
       setTypes(
         typesFromString(search.get("types") || "normal").slice(
           0,
-          Number(typeCount),
+          Number(settings.typeCount),
         ),
       );
     }
@@ -106,16 +103,14 @@ export function ScreenDefense(): ReactNode {
     navigate({ ...location, search: "" }, { replace: true });
   }, [setTypes, setTeraType, setAbility, navigate, location]);
 
-  const [versionGroup] = useVersionGroup();
-
   useEffect(() => {
-    if (!hasAbilities(versionGroup)) {
+    if (!hasAbilities(settings.versionGroup)) {
       setAbility("none");
     }
-    if (!hasTeraTypes(versionGroup)) {
+    if (!hasTeraTypes(settings.versionGroup)) {
       setTeraType("none");
     }
-  }, [versionGroup]);
+  }, [settings.versionGroup]);
 
   return (
     <main className={clsx(styles.root, "content-wide center")}>
@@ -128,16 +123,16 @@ export function ScreenDefense(): ReactNode {
           </FancyText>
           <MultiTypeSelector
             hideStellar
-            versionGroup={versionGroup}
+            versionGroup={settings.versionGroup}
             value={types}
             onChange={setTypes}
-            limit={Number(typeCount)}
+            limit={Number(settings.typeCount)}
           />
         </Flex>
 
         <Flex direction="column" gap="large">
           <div className={styles.selectGroup}>
-            {hasAbilities(versionGroup) && (
+            {hasAbilities(settings.versionGroup) && (
               <Select
                 label={t("defense.chooseAbility")}
                 value={ability}
@@ -157,7 +152,7 @@ export function ScreenDefense(): ReactNode {
               </Select>
             )}
 
-            {hasTeraTypes(versionGroup) && (
+            {hasTeraTypes(settings.versionGroup) && (
               <Select
                 label={t("defense.chooseTeraType")}
                 value={teraType}
@@ -191,7 +186,7 @@ export function ScreenDefense(): ReactNode {
       </Flex>
 
       <Flex direction="column" gap="large">
-        <Flex hidden={battleVariant !== "inverse_battle"}>
+        <Flex hidden={settings.battleVariant !== "inverse_battle"}>
           <PlainBadge>
             <Str id="more.settings.battleVariant.values.inverse_battle" />
           </PlainBadge>
@@ -199,8 +194,8 @@ export function ScreenDefense(): ReactNode {
 
         <Matchups
           kind="defense"
-          battleVariant={battleVariant}
-          versionGroup={versionGroup}
+          battleVariant={settings.battleVariant}
+          versionGroup={settings.versionGroup}
           types={types}
           ability={ability}
           teraType={teraType}

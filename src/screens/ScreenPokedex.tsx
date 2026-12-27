@@ -21,9 +21,10 @@ import { compare } from "../misc/compare";
 import { Type, typesFromUserInput } from "../misc/data-types";
 import { pickTranslation } from "../misc/pickTranslation";
 import styles from "./ScreenPokedex.module.css";
-import { useVersionGroup } from "../hooks/useVersionGroup";
+import { useSettings } from "../hooks/useSettings";
 
 export function ScreenPokedex(): ReactNode {
+  const settings = useSettings();
   const { allPokemon, isLoading } = useAppContext();
   const { t, i18n } = useTranslation();
   const { language } = i18n;
@@ -33,13 +34,12 @@ export function ScreenPokedex(): ReactNode {
   const [sortOrder, setSortOrder] = useSessionStorage("pokedex.sortOrder", "");
   const deferredQuery = useDeferredValue(query);
   const isStale = query !== deferredQuery;
-  const [page, setPage] = useSessionStorage<number>("pokedex.page", 0);
+  const [page, setPage] = useSessionStorage("pokedex.page", 0);
   const navigate = useNavigate();
-  const [versionGroup] = useVersionGroup();
 
   useEffect(() => {
     setPage(0);
-  }, [versionGroup]);
+  }, [settings.versionGroup]);
 
   useEffect(() => {
     if (!location.search) {

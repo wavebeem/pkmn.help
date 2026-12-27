@@ -1,4 +1,4 @@
-const versionGroups = [
+export const versionGroups = [
   "red-blue",
   "yellow",
   "red-green-japan",

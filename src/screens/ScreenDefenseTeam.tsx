@@ -19,11 +19,8 @@ import { PageTitle } from "../components/PageTitle";
 import { PlainBadge } from "../components/PlainBadge";
 import { Select } from "../components/Select";
 import { SelectDivider } from "../components/SelectDivider";
-import { useBattleVariant } from "../hooks/useBattleVariant";
 import { useGeneration } from "../hooks/useGeneration";
 import { useSearch } from "../hooks/useSearch";
-import { useTypeCount } from "../hooks/useTypeCount";
-import { useVersionGroup } from "../hooks/useVersionGroup";
 import {
   AbilityName,
   Type,
@@ -38,6 +35,7 @@ import {
 } from "../misc/data-types";
 import { updateArrayAt } from "../misc/updateArrayAt";
 import styles from "./ScreenDefenseTeam.module.css";
+import { useSettings } from "../hooks/useSettings";
 
 function setAbilityAt({
   list,
@@ -78,8 +76,7 @@ function setTeraTypeAt({
 }
 
 export function ScreenDefenseTeam(): ReactNode {
-  const [versionGroup] = useVersionGroup();
-  const [battleVariant] = useBattleVariant();
+  const settings = useSettings();
   const generation = useGeneration();
   const { t } = useTranslation();
   const search = useSearch();
@@ -97,14 +94,15 @@ export function ScreenDefenseTeam(): ReactNode {
     "defenseTeam.abilities",
     [],
   );
-  const [typeCount] = useTypeCount();
   const [teamIndex, setTeamIndex] = useState(-1);
 
   useEffect(() => {
     setTeamTypes((teamTypes) => {
-      return teamTypes.map((types) => types.slice(0, Number(typeCount)));
+      return teamTypes.map((types) =>
+        types.slice(0, Number(settings.typeCount)),
+      );
     });
-  }, [typeCount]);
+  }, [settings.typeCount]);
 
   useEffect(() => {
     if (!location.search) {
@@ -113,14 +111,14 @@ export function ScreenDefenseTeam(): ReactNode {
     if (search.has("types")) {
       setTeamTypes(
         search.getAll("types").map((type) => {
-          return typesFromString(type).slice(0, Number(typeCount));
+          return typesFromString(type).slice(0, Number(settings.typeCount));
         }),
       );
     }
     if (search.has("add_types")) {
       const newTypes = typesFromString(search.get("add_types") || "").slice(
         0,
-        Number(typeCount),
+        Number(settings.typeCount),
       );
       setTeamTypes((teamTypes) => [...teamTypes, newTypes]);
     }
@@ -151,13 +149,13 @@ export function ScreenDefenseTeam(): ReactNode {
   }, [generation]);
 
   useEffect(() => {
-    if (!hasAbilities(versionGroup)) {
+    if (!hasAbilities(settings.versionGroup)) {
       setTeamAbilities((xs) => xs.map(() => "none"));
     }
-    if (!hasTeraTypes(versionGroup)) {
+    if (!hasTeraTypes(settings.versionGroup)) {
       setTeamTeraTypes((xs) => xs.map(() => "none"));
     }
-  }, [versionGroup]);
+  }, [settings.versionGroup]);
 
   function updateTeamTypesAt(listIndex: number): (newTypes: Type[]) => void {
     return (newTypes) => {
@@ -291,14 +289,14 @@ export function ScreenDefenseTeam(): ReactNode {
                         </FancyText>
                         <MultiTypeSelector
                           hideStellar
-                          versionGroup={versionGroup}
+                          versionGroup={settings.versionGroup}
                           value={types}
                           onChange={updateTeamTypesAt(typeIndex)}
-                          limit={Number(typeCount)}
+                          limit={Number(settings.typeCount)}
                         />
                       </Flex>
 
-                      {hasAbilities(versionGroup) && (
+                      {hasAbilities(settings.versionGroup) && (
                         <Select
                           label={t("defense.chooseAbility")}
                           value={teamAbilities[typeIndex]}
@@ -332,7 +330,7 @@ export function ScreenDefenseTeam(): ReactNode {
                           })}
                         </Select>
                       )}
-                      {hasTeraTypes(versionGroup) && (
+                      {hasTeraTypes(settings.versionGroup) && (
                         <Select
                           label={t("defense.chooseTeraType")}
                           value={teamTeraTypes[typeIndex]}
@@ -393,7 +391,7 @@ export function ScreenDefenseTeam(): ReactNode {
 
       <Flex direction="column" gap="xlarge">
         <Flex direction="column" gap="medium">
-          <Flex hidden={battleVariant !== "inverse_battle"}>
+          <Flex hidden={settings.battleVariant !== "inverse_battle"}>
             <PlainBadge>
               <Str id="more.settings.battleVariant.values.inverse_battle" />
             </PlainBadge>
@@ -403,8 +401,8 @@ export function ScreenDefenseTeam(): ReactNode {
             <Str id="defense.team.tableHeading" />
           </FancyText>
           <MatchupsTeam
-            battleVariant={battleVariant}
-            versionGroup={versionGroup}
+            battleVariant={settings.battleVariant}
+            versionGroup={settings.versionGroup}
             typesList={teamTypes}
             teraTypes={teamTeraTypes}
             abilityList={teamAbilities}

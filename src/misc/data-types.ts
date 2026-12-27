@@ -4,7 +4,7 @@ import { Generation } from "./data-generations";
 import { ValueOf } from "./util";
 import versionsData from "../../data/versions.json";
 import { VersionGroup } from "./data-version-groups";
-import { versionGroupToGeneration } from "../hooks/useGeneration";
+import { versionGroupToGeneration } from "./versionGroupToGeneration";
 import { assertNever } from "./assertNever";
 
 export interface Pokemon {

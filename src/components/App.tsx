@@ -23,11 +23,9 @@ import { useRegisterSW } from "virtual:pwa-register/react";
 import { AppContext, AppContextProvider } from "../hooks/useAppContext";
 import { useComputedStyleProperty } from "../hooks/useComputedStyleProperty";
 import { useFetchJSON } from "../hooks/useFetchJSON";
-import { useLanguage } from "../hooks/useLanguage";
 import { useMetaThemeColor } from "../hooks/useMetaThemeColor";
 import { useRouteChangeFixes } from "../hooks/useRouteChangeFixes";
 import { useScrollToFragment } from "../hooks/useScrollToFragment";
-import { useTheme } from "../hooks/useTheme";
 import { useUpdateSW } from "../hooks/useUpdateSW";
 import {
   CoverageType,
@@ -63,7 +61,7 @@ import {
 import { PageNav } from "./PageNav";
 import { DebugSettings } from "../misc/DebugSettings";
 import versionsData from "../../data/versions.json";
-import { useVersionGroup } from "../hooks/useVersionGroup";
+import { useSettings } from "../hooks/useSettings";
 
 const router = createBrowserRouter([
   {
@@ -197,23 +195,22 @@ export function Layout(): ReactNode {
   >([]);
   const [AllPokemon, setAllPokemon] = useState<Pokemon[]>([]);
 
-  const [language] = useLanguage();
-  const [versionGroup] = useVersionGroup();
+  const settings = useSettings();
 
   useEffect(() => {
     async function load() {
-      await i18n.changeLanguage(language || detectLanguage());
+      await i18n.changeLanguage(settings.language || detectLanguage());
       document.documentElement.lang = i18n.language;
     }
     load();
-  }, [language, i18n]);
+  }, [settings.language, i18n]);
 
   // Theme stuff
-  const [theme] = useTheme();
   const isDarkMode = useMediaQuery("(prefers-color-scheme: dark)");
-  const isDark = theme === "dark" || (theme === "auto" && isDarkMode);
-  let dataTheme = theme;
-  if (theme === "auto") {
+  const isDark =
+    settings.theme === "dark" || (settings.theme === "auto" && isDarkMode);
+  let dataTheme = settings.theme;
+  if (settings.theme === "auto") {
     dataTheme = isDark ? "dark" : "light";
   }
 
@@ -238,7 +235,7 @@ export function Layout(): ReactNode {
       return;
     }
     let allPokemon = allPokemonResponse.data;
-    if (versionGroup) {
+    if (settings.versionGroup) {
       const slugToMon = new Map<string, Pokemon>();
       const speciesToMon = new Map<string, Pokemon[]>();
       for (const mon of allPokemon) {
@@ -251,25 +248,28 @@ export function Layout(): ReactNode {
         list.push(mon);
       }
       const dexSlugs: string[] = (versionsData.monstersInVersionGroup as any)[
-        versionGroup
+        settings.versionGroup
       ];
       allPokemon = dexSlugs.flatMap((slug) => {
         const mons = speciesToMon.get(slug);
         if (mons === undefined) {
           throw new Error(`Failed to find Pokémon species ${slug}`);
         }
-        return mons.map((m) => restorePastTypesByVersionGroup(m, versionGroup));
+        return mons.map((m) =>
+          restorePastTypesByVersionGroup(m, settings.versionGroup),
+        );
       });
       allPokemon = restoreRegionalVariantsInPokedex({
         dex: allPokemon,
         slugToMon: slugToMon,
-        versionGroup,
+        versionGroup: settings.versionGroup,
       });
     }
     const fallbackCoverageTypes = allPokemon.map<CoverageType>((pkmn) => {
       const name = formatPokemonName({
-        speciesName: pkmn.speciesNames[language] || pkmn.speciesNames.en,
-        formName: pkmn.formNames[language] || pkmn.formNames.en,
+        speciesName:
+          pkmn.speciesNames[settings.language] || pkmn.speciesNames.en,
+        formName: pkmn.formNames[settings.language] || pkmn.formNames.en,
       });
       const number = String(pkmn.number);
       const types = pkmn.types;
@@ -279,7 +279,7 @@ export function Layout(): ReactNode {
     setCoverageTypes(fallbackCoverageTypes);
     setFallbackCoverageTypes(fallbackCoverageTypes);
     setAllPokemon(allPokemon);
-  }, [allPokemonResponse, language, versionGroup]);
+  }, [allPokemonResponse, settings.language, settings.versionGroup]);
 
   // Show/hide dialog based on history
   useEffect(() => {

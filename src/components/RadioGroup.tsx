@@ -28,8 +28,8 @@ export function RadioGroup<S extends string>({
   const name = useId();
 
   return (
-    <div className={styles.root}>
-      <div className={styles.label}>{label}</div>
+    <fieldset className={styles.root}>
+      <legend className={styles.label}>{label}</legend>
       <div className={styles.itemsContainer}>
         {options.map((option) => (
           <label
@@ -60,6 +60,6 @@ export function RadioGroup<S extends string>({
           {helpText}
         </FancyText>
       )}
-    </div>
+    </fieldset>
   );
 }

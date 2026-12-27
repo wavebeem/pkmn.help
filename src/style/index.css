@@ -1,4 +1,7 @@
-@import "normalize.css";
+@layer normalize, hacks;
+
+@import "normalize.css" layer(normalize);
+@import "hacks.css" layer(hacks);
 @import "fonts.css";
 @import "vars.css";
 @import "stellar.css";
