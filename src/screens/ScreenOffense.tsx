@@ -1,9 +1,8 @@
-import { Str } from "../components/Str";
 import { clsx } from "clsx";
-import { ReactNode, useCallback, useEffect } from "react";
+import { ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useSessionStorage } from "usehooks-ts";
+import * as v from "valibot";
 import { Card } from "../components/Card";
 import {
   CheckboxGroup,
@@ -19,23 +18,39 @@ import { Matchups } from "../components/Matchups";
 import { MultiTypeSelector } from "../components/MultiTypeSelector";
 import { PageTitle } from "../components/PageTitle";
 import { PlainBadge } from "../components/PlainBadge";
+import { Str } from "../components/Str";
 import { IconEdit, IconSettings } from "../components/icons";
 import { useAppContext } from "../hooks/useAppContext";
 import { useGeneration } from "../hooks/useGeneration";
 import { useSearch } from "../hooks/useSearch";
+import { useSettings } from "../hooks/useSettings";
+import { createStorage } from "../hooks/useStorage";
 import { useVersionGroupName } from "../hooks/useVersionGroupName";
 import { compare } from "../misc/compare";
 import {
   AbilityName,
   SpecialMove,
   Type,
+  abilitySchema,
   hasAbilities,
+  isAbility,
+  isSpecialMove,
   removeInvalidOffenseTypesForGeneration,
+  specialMoveSchema,
   splitTokens,
   typesFromString,
 } from "../misc/data-types";
 import styles from "./ScreenOffense.module.css";
-import { useSettings } from "../hooks/useSettings";
+
+const store = createStorage({
+  key: "offense",
+  storage: "session",
+  schema: v.object({
+    types: v.fallback(v.optional(v.array(v.enum(Type)), []), []),
+    specialMoves: v.fallback(v.optional(v.array(specialMoveSchema), []), []),
+    abilities: v.fallback(v.optional(v.array(abilitySchema), []), []),
+  }),
+});
 
 export type ScreenOffenseProps = {
   mode: "combination" | "single";
@@ -43,7 +58,6 @@ export type ScreenOffenseProps = {
 
 export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
   const typeLimit = Infinity;
-  // const typeLimit = mode === "single" ? 1 : Infinity;
 
   const settings = useSettings();
 
@@ -53,36 +67,42 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
   const search = useSearch();
   const navigate = useNavigate();
   const location = useLocation();
-  const [offenseTypes, setOffenseTypes] = useSessionStorage<Type[]>(
-    "offense.types",
-    [],
-  );
+  const { types: offenseTypes, specialMoves, abilities } = store.useStorage();
   const versionGroupName = useVersionGroupName();
 
   useEffect(() => {
-    setOffenseTypes((types) => types.slice(-typeLimit));
-  }, [typeLimit, setOffenseTypes]);
+    store.update({ types: store.get().types.slice(-typeLimit) });
+  }, [typeLimit]);
 
   useEffect(() => {
     if (!location.search) {
       return;
     }
     if (search.has("types")) {
-      setOffenseTypes(typesFromString(search.get("types") || ""));
+      store.update({ types: typesFromString(search.get("types") || "") });
     }
     if (search.has("moves")) {
-      setSpecialMoves(splitTokens(search.get("moves") || "") as any);
+      store.update({
+        specialMoves: splitTokens(search.get("moves") || "").filter(
+          isSpecialMove,
+        ),
+      });
     }
     if (search.has("abilities")) {
-      setAbilities(splitTokens(search.get("abilities") || "") as any);
+      store.update({
+        abilities: splitTokens(search.get("abilities") || "").filter(isAbility),
+      });
     }
     navigate({ ...location, search: "" }, { replace: true });
   }, [search, location]);
 
   useEffect(() => {
-    setOffenseTypes((offenseTypes) =>
-      removeInvalidOffenseTypesForGeneration(generation, offenseTypes),
-    );
+    store.update({
+      types: removeInvalidOffenseTypesForGeneration(
+        generation,
+        store.get().types,
+      ),
+    });
   }, [generation]);
 
   const listLength = coverageTypes?.length ?? 0;
@@ -106,11 +126,6 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
     return compare(a.name, b.name);
   });
 
-  const [specialMoves, setSpecialMoves] = useSessionStorage<SpecialMove[]>(
-    "offense.specialMoves",
-    [],
-  );
-
   const abilitiesOptions: CheckboxGroupOption<AbilityName>[] = [
     {
       id: "tinted_lens",
@@ -122,20 +137,15 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
     return compare(a.name, b.name);
   });
 
-  const [abilities, setAbilities] = useSessionStorage<AbilityName[]>(
-    "offense.abilities",
-    [],
-  );
-
-  const resetOffense = useCallback((): void => {
-    setOffenseTypes([]);
-    setAbilities([]);
-    setSpecialMoves([]);
+  function resetOffense(): void {
+    store.update({ types: [], abilities: [], specialMoves: [] });
     navigate({ ...location, search: "" }, { replace: true });
-  }, [setOffenseTypes, setAbilities, setSpecialMoves, navigate, location]);
+  }
 
   useEffect(() => {
-    setAbilities([]);
+    if (!hasAbilities(settings.versionGroup)) {
+      store.update({ abilities: [] });
+    }
   }, [settings.versionGroup]);
 
   const permalink = new URL(window.location.href);
@@ -167,7 +177,7 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
           <MultiTypeSelector
             versionGroup={settings.versionGroup}
             value={offenseTypes}
-            onChange={setOffenseTypes}
+            onChange={(types) => store.update({ types })}
             limit={typeLimit}
           />
         </Flex>
@@ -178,7 +188,9 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
           <CheckboxGroup
             options={specialMovesOptions}
             value={specialMoves}
-            onChange={setSpecialMoves}
+            onChange={(specialMoves) => {
+              store.update({ specialMoves });
+            }}
           />
         </Flex>
         {hasAbilities(settings.versionGroup) && (
@@ -189,7 +201,9 @@ export function ScreenOffense({ mode }: ScreenOffenseProps): ReactNode {
             <CheckboxGroup
               options={abilitiesOptions}
               value={abilities}
-              onChange={setAbilities}
+              onChange={(abilities) => {
+                store.update({ abilities });
+              }}
             />
           </Flex>
         )}

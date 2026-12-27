@@ -2,6 +2,13 @@
 
 A list of user-facing changes to PKMN.help, from newest to oldest.
 
+## 2026-12-26
+
+- Fixed a bug where the Pokédex would reset back to page 1, scrolled to the top,
+  any time you left the screen
+
+- Added missing separators in Tera type selector in Team defense screen
+
 ## 2026-12-25
 
 - More updates to fix browser bugs with automatic translation crashes, ugh

@@ -6,6 +6,7 @@ import versionsData from "../../data/versions.json";
 import { VersionGroup } from "./data-version-groups";
 import { versionGroupToGeneration } from "./versionGroupToGeneration";
 import { assertNever } from "./assertNever";
+import * as v from "valibot";
 
 export interface Pokemon {
   id: string;
@@ -59,6 +60,7 @@ export const Type = {
   stellar: "stellar",
   none: "none",
 } as const;
+export const typeSchema = v.enum(Type);
 
 const typeSet = new Set(Object.values(Type));
 
@@ -68,6 +70,13 @@ export const specialMoves = [
   "freeze-dry",
   "flying_press",
 ] as const;
+const specialMovesSet = new Set<string>(specialMoves);
+
+export function isSpecialMove(x: unknown): x is SpecialMove {
+  return typeof x === "string" && specialMovesSet.has(x);
+}
+
+export const specialMoveSchema = v.custom<SpecialMove>(isSpecialMove);
 
 interface AbilityInfo {
   type: Type;
@@ -79,6 +88,8 @@ export type Ability = AbilityInfo[];
 function createAbility(...abilityInfo: AbilityInfo[]): Ability {
   return abilityInfo;
 }
+
+export const abilitySchema = v.custom<AbilityName>(isAbility);
 
 export const abilities = {
   none: createAbility(),
@@ -122,8 +133,8 @@ export const abilities = {
 
 const abilitySet = new Set(Object.keys(abilities));
 
-function isAbility(str: string): str is AbilityName {
-  return abilitySet.has(str);
+export function isAbility(x: unknown): x is AbilityName {
+  return typeof x === "string" && abilitySet.has(x);
 }
 
 export type AbilityName = keyof typeof abilities;

@@ -1,9 +1,8 @@
-import { Str } from "../components/Str";
 import { clsx } from "clsx";
-import { ReactNode, useCallback, useEffect, useState } from "react";
+import { Fragment, ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useSessionStorage } from "usehooks-ts";
+import * as v from "valibot";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -19,60 +18,52 @@ import { PageTitle } from "../components/PageTitle";
 import { PlainBadge } from "../components/PlainBadge";
 import { Select } from "../components/Select";
 import { SelectDivider } from "../components/SelectDivider";
+import { Str } from "../components/Str";
 import { useGeneration } from "../hooks/useGeneration";
 import { useSearch } from "../hooks/useSearch";
+import { useSettings } from "../hooks/useSettings";
+import { createStorage } from "../hooks/useStorage";
 import {
-  AbilityName,
   Type,
   abilities,
   abilityNameFromString,
+  abilitySchema,
   hasAbilities,
   hasTeraTypes,
   normalizeTypes,
   removeInvalidDefenseTypesForGeneration,
+  typeSchema,
   typesFromString,
   typesWithoutNone,
 } from "../misc/data-types";
-import { updateArrayAt } from "../misc/updateArrayAt";
 import styles from "./ScreenDefenseTeam.module.css";
-import { useSettings } from "../hooks/useSettings";
 
-function setAbilityAt({
-  list,
-  index,
-  value,
-  length,
-}: {
-  list: AbilityName[];
-  index: number;
-  value: AbilityName;
-  length: number;
-}): AbilityName[] {
-  const sparseArray = updateArrayAt(list, index, value);
-  if (sparseArray.length < length) {
-    sparseArray.length = length;
-  }
-  const fullArray = Array.from(sparseArray);
-  return fullArray.map((v) => v || "none");
+const memberSchema = v.object({
+  types: v.fallback(v.optional(v.array(typeSchema), []), []),
+  teraType: v.fallback(v.optional(typeSchema, Type.none), Type.none),
+  ability: v.fallback(v.optional(abilitySchema, "none"), "none"),
+});
+
+type Member = v.InferOutput<typeof memberSchema>;
+
+const store = createStorage({
+  key: "defenseTeam",
+  storage: "session",
+  schema: v.object({
+    members: v.fallback(v.optional(v.array(memberSchema), []), []),
+  }),
+});
+
+function newMember(types: Type[] = []): Member {
+  return { types, teraType: Type.none, ability: "none" };
 }
 
-function setTeraTypeAt({
-  list,
-  index,
-  value,
-  length,
-}: {
-  list: Type[];
-  index: number;
-  value: Type;
-  length: number;
-}): Type[] {
-  const sparseArray = updateArrayAt(list, index, value);
-  if (sparseArray.length < length) {
-    sparseArray.length = length;
-  }
-  const fullArray = Array.from(sparseArray);
-  return fullArray.map((v) => v || Type.none);
+function mapMembers(fn: (member: Member, index: number) => Member): void {
+  store.update({ members: store.get().members.map(fn) });
+}
+
+function updateMemberAt(index: number, patch: Partial<Member>): void {
+  mapMembers((member, i) => (i === index ? { ...member, ...patch } : member));
 }
 
 export function ScreenDefenseTeam(): ReactNode {
@@ -82,118 +73,82 @@ export function ScreenDefenseTeam(): ReactNode {
   const search = useSearch();
   const navigate = useNavigate();
   const location = useLocation();
-  const [teamTypes, setTeamTypes] = useSessionStorage<Type[][]>(
-    "defenseTeam.types",
-    [],
-  );
-  const [teamTeraTypes, setTeamTeraTypes] = useSessionStorage<Type[]>(
-    "defenseTeam.teraTypes",
-    [],
-  );
-  const [teamAbilities, setTeamAbilities] = useSessionStorage<AbilityName[]>(
-    "defenseTeam.abilities",
-    [],
-  );
+  const { members } = store.useStorage();
   const [teamIndex, setTeamIndex] = useState(-1);
 
   useEffect(() => {
-    setTeamTypes((teamTypes) => {
-      return teamTypes.map((types) =>
-        types.slice(0, Number(settings.typeCount)),
-      );
-    });
+    mapMembers((member) => ({
+      ...member,
+      types: member.types.slice(0, Number(settings.typeCount)),
+    }));
   }, [settings.typeCount]);
 
   useEffect(() => {
     if (!location.search) {
       return;
     }
+    const parseTypes = (str: string): Type[] =>
+      typesFromString(str).slice(0, Number(settings.typeCount));
+    let next = store.get().members;
     if (search.has("types")) {
-      setTeamTypes(
-        search.getAll("types").map((type) => {
-          return typesFromString(type).slice(0, Number(settings.typeCount));
-        }),
-      );
+      next = search.getAll("types").map((str) => newMember(parseTypes(str)));
     }
     if (search.has("add_types")) {
-      const newTypes = typesFromString(search.get("add_types") || "").slice(
-        0,
-        Number(settings.typeCount),
-      );
-      setTeamTypes((teamTypes) => [...teamTypes, newTypes]);
+      next = [...next, newMember(parseTypes(search.get("add_types") || ""))];
     }
     if (search.has("tera")) {
-      setTeamTeraTypes(
-        search.getAll("tera").map((type) => {
-          return typesFromString(type)[0];
-        }),
-      );
+      const teras = search.getAll("tera");
+      next = next.map((member, i) => ({
+        ...member,
+        teraType: typesFromString(teras[i] || "none")[0] ?? Type.none,
+      }));
     }
     if (search.has("abilities")) {
-      setTeamAbilities(
-        (search.get("abilities") || "")
-          .split(/\s+/)
-          .filter((str) => str)
-          .map(abilityNameFromString),
-      );
+      const names = (search.get("abilities") || "")
+        .split(/\s+/)
+        .filter(Boolean);
+      next = next.map((member, i) => ({
+        ...member,
+        ability: abilityNameFromString(names[i]) || "none",
+      }));
     }
+    store.update({ members: next });
     navigate({ ...location, search: "" }, { replace: true });
   }, [search, location]);
 
   useEffect(() => {
-    setTeamTypes((teamTypes) => {
-      return teamTypes.map((type) => {
-        return removeInvalidDefenseTypesForGeneration(generation, type);
-      });
-    });
+    mapMembers((member) => ({
+      ...member,
+      types: removeInvalidDefenseTypesForGeneration(generation, member.types),
+    }));
   }, [generation]);
 
   useEffect(() => {
     if (!hasAbilities(settings.versionGroup)) {
-      setTeamAbilities((xs) => xs.map(() => "none"));
+      mapMembers((member) => ({ ...member, ability: "none" }));
     }
     if (!hasTeraTypes(settings.versionGroup)) {
-      setTeamTeraTypes((xs) => xs.map(() => "none"));
+      mapMembers((member) => ({ ...member, teraType: Type.none }));
     }
   }, [settings.versionGroup]);
 
-  function updateTeamTypesAt(listIndex: number): (newTypes: Type[]) => void {
-    return (newTypes) => {
-      setTeamTypes(
-        teamTypes.map((types, i) => {
-          if (i === listIndex) {
-            return normalizeTypes(newTypes);
-          }
-          return normalizeTypes(types);
-        }),
-      );
-    };
-  }
-
-  const resetTeam = useCallback((): void => {
-    setTeamTypes([]);
-    setTeamTeraTypes([]);
-    setTeamAbilities([]);
+  function resetTeam(): void {
+    store.update({ members: [] });
     setTeamIndex(-1);
     navigate({ ...location, search: "" }, { replace: true });
-  }, [
-    setTeamTypes,
-    setTeamTeraTypes,
-    setTeamAbilities,
-    setTeamIndex,
-    navigate,
-    location,
-  ]);
+  }
+
+  const teamTypes = members.map((member) => member.types);
+  const teamTeraTypes = members.map((member) => member.teraType);
+  const teamAbilities = members.map((member) => member.ability);
 
   const permalink = new URL(window.location.href);
   {
-    for (const types of teamTypes) {
-      permalink.searchParams.append("types", types.join(" "));
+    for (const member of members) {
+      permalink.searchParams.append("types", member.types.join(" "));
+      permalink.searchParams.append("tera", member.teraType);
     }
-    for (const type of teamTeraTypes) {
-      permalink.searchParams.append("tera", type);
-    }
-    if (teamAbilities.length > 0) {
+    if (members.length > 0) {
       permalink.searchParams.append("abilities", teamAbilities.join(" "));
     }
   }
@@ -219,7 +174,7 @@ export function ScreenDefenseTeam(): ReactNode {
               <Str id="defense.team.heading" />
             </FancyText>
             <Flex direction="column" gap="medium">
-              {teamTypes.map((types, typeIndex) => {
+              {members.map(({ types, teraType, ability }, typeIndex) => {
                 const name = String(typeIndex + 1);
                 return (
                   <Card key={typeIndex} size="small">
@@ -261,12 +216,11 @@ export function ScreenDefenseTeam(): ReactNode {
                           aria-label={t("defense.team.remove")}
                           onClick={() => {
                             setTeamIndex(-1);
-                            const teamTypesList = [...teamTypes];
-                            teamTypesList.splice(typeIndex, 1);
-                            const teamAbilityList = [...teamAbilities];
-                            teamAbilityList.splice(typeIndex, 1);
-                            setTeamTypes(teamTypesList);
-                            setTeamAbilities(teamAbilityList);
+                            store.update({
+                              members: members.filter(
+                                (_, i) => i !== typeIndex,
+                              ),
+                            });
                           }}
                         >
                           <IconRemove size={24} />
@@ -291,7 +245,11 @@ export function ScreenDefenseTeam(): ReactNode {
                           hideStellar
                           versionGroup={settings.versionGroup}
                           value={types}
-                          onChange={updateTeamTypesAt(typeIndex)}
+                          onChange={(newTypes) => {
+                            updateMemberAt(typeIndex, {
+                              types: normalizeTypes(newTypes),
+                            });
+                          }}
                           limit={Number(settings.typeCount)}
                         />
                       </Flex>
@@ -299,7 +257,7 @@ export function ScreenDefenseTeam(): ReactNode {
                       {hasAbilities(settings.versionGroup) && (
                         <Select
                           label={t("defense.chooseAbility")}
-                          value={teamAbilities[typeIndex]}
+                          value={ability}
                           onChange={(event) => {
                             const ability = abilityNameFromString(
                               event.target.value,
@@ -307,14 +265,7 @@ export function ScreenDefenseTeam(): ReactNode {
                             if (!ability) {
                               return;
                             }
-                            setTeamAbilities(
-                              setAbilityAt({
-                                list: teamAbilities,
-                                index: typeIndex,
-                                value: ability,
-                                length: teamTypes.length,
-                              }),
-                            );
+                            updateMemberAt(typeIndex, { ability });
                           }}
                         >
                           <option value="">
@@ -333,29 +284,29 @@ export function ScreenDefenseTeam(): ReactNode {
                       {hasTeraTypes(settings.versionGroup) && (
                         <Select
                           label={t("defense.chooseTeraType")}
-                          value={teamTeraTypes[typeIndex]}
+                          value={teraType}
                           onChange={(event) => {
                             const type = typesFromString(event.target.value)[0];
                             if (!type) {
                               return;
                             }
-                            setTeamTeraTypes(
-                              setTeraTypeAt({
-                                list: teamTeraTypes,
-                                index: typeIndex,
-                                value: type,
-                                length: teamTypes.length,
-                              }),
-                            );
+                            updateMemberAt(typeIndex, { teraType: type });
                           }}
                         >
                           <option value={Type.none}>{t("types.none")}</option>
                           <SelectDivider />
+
                           {typesWithoutNone.map((name) => {
                             return (
-                              <option key={name} value={name}>
-                                {t(`types.${name}`)}
-                              </option>
+                              <Fragment key={name}>
+                                {/* Add dividers before these types, to ease reading */}
+                                {name === "fire" || name === "stellar" ? (
+                                  <SelectDivider />
+                                ) : null}
+                                <option value={name}>
+                                  {t(`types.${name}`)}
+                                </option>
+                              </Fragment>
                             );
                           })}
                         </Select>
@@ -370,9 +321,8 @@ export function ScreenDefenseTeam(): ReactNode {
             <Button
               variant="filled"
               onClick={() => {
-                const newTypes = [...teamTypes, []];
-                setTeamTypes(newTypes);
-                setTeamIndex(newTypes.length - 1);
+                store.update({ members: [...members, newMember()] });
+                setTeamIndex(members.length);
               }}
             >
               <IconAdd size={24} />
