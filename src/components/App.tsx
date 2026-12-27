@@ -127,18 +127,16 @@ const router = createBrowserRouter([
           {
             index: true,
             async lazy() {
-              const { ScreenDevIndex } = await import(
-                "../screens/ScreenDevIndex"
-              );
+              const { ScreenDevIndex } =
+                await import("../screens/ScreenDevIndex");
               return { Component: ScreenDevIndex };
             },
           },
           {
             path: "style-guide",
             async lazy() {
-              const { ScreenDevStyleGuide } = await import(
-                "../screens/ScreenDevStyleGuide"
-              );
+              const { ScreenDevStyleGuide } =
+                await import("../screens/ScreenDevStyleGuide");
               return { Component: ScreenDevStyleGuide };
             },
           },

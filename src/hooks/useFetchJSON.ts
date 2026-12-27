@@ -2,9 +2,7 @@ import { useState, useEffect } from "react";
 import { unregisterServiceWorker } from "../misc/unregisterServiceWorker";
 
 type FetchJSONResponse<T> =
-  | { type: "pending" }
-  | { type: "loading" }
-  | { type: "done"; data: T };
+  { type: "pending" } | { type: "loading" } | { type: "done"; data: T };
 
 // One-shot guard so a genuinely broken JSON file (not just a stale SW cache)
 // can't reload the page forever.
