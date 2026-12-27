@@ -28,6 +28,7 @@ import {
   abilities,
   abilityNameFromString,
   abilitySchema,
+  getTypeEmoji,
   hasAbilities,
   hasTeraTypes,
   normalizeTypes,
@@ -304,7 +305,7 @@ export function ScreenDefenseTeam(): ReactNode {
                                   <SelectDivider />
                                 ) : null}
                                 <option value={name}>
-                                  {t(`types.${name}`)}
+                                  {`${t(`types.${name}`)} ${getTypeEmoji(name)}`}
                                 </option>
                               </Fragment>
                             );

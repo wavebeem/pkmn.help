@@ -593,3 +593,33 @@ const regionalVariantTokens = new Set(["alola", "galar", "hisui", "paldea"]);
 function isRegionalVariant(pkmn: Pokemon): boolean {
   return pkmn.name.split("-").some((part) => regionalVariantTokens.has(part));
 }
+
+export function getTypeEmoji(type: Type): string {
+  return typeEmoji[type] ?? "";
+}
+
+const typeEmoji: Record<Type, string> = {
+  none: "",
+
+  normal: "⚪",
+  fighting: "👊",
+  flying: "🪶",
+  poison: "☠️",
+  ground: "⛰️",
+  rock: "🪨",
+  bug: "🐛",
+  ghost: "👻",
+  steel: "🔩",
+
+  fire: "🔥",
+  water: "💧",
+  grass: "🌿",
+  electric: "⚡",
+  psychic: "🔮",
+  ice: "❄️",
+  dragon: "🐲",
+  dark: "🌙",
+  fairy: "🌸",
+
+  stellar: "🌈",
+};
