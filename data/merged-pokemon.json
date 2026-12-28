@@ -1396,9 +1396,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガライチュウX",
+      "zh-Hant": "超級雷丘Ｘ",
       "fr": "Méga-Raichu X",
       "en": "Mega Raichu X",
-      "ja": "メガライチュウX"
+      "ja": "メガライチュウX",
+      "zh-Hans": "超级雷丘Ｘ"
     },
     "number": 26,
     "images": {
@@ -1417,7 +1419,8 @@
     "types": [
       "electric"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "raichu-mega-y",
@@ -1436,9 +1439,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガライチュウY",
+      "zh-Hant": "超級雷丘Ｙ",
       "fr": "Méga-Raichu Y",
       "en": "Mega Raichu Y",
-      "ja": "メガライチュウY"
+      "ja": "メガライチュウY",
+      "zh-Hans": "超级雷丘Ｙ"
     },
     "number": 26,
     "images": {
@@ -1457,7 +1462,8 @@
     "types": [
       "electric"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "sandshrew",
@@ -1646,9 +1652,9 @@
     "number": 29,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 55,
     "attack": 47,
@@ -1682,9 +1688,9 @@
     "number": 30,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 70,
     "attack": 62,
@@ -1718,9 +1724,9 @@
     "number": 31,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 90,
     "attack": 92,
@@ -1942,9 +1948,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガピクシー",
+      "zh-Hant": "超級皮可西",
       "fr": "Méga-Mélodelfe",
       "en": "Mega Clefable",
-      "ja": "メガピクシー"
+      "ja": "メガピクシー",
+      "zh-Hans": "超级皮可西"
     },
     "number": 36,
     "images": {
@@ -1964,7 +1972,8 @@
       "fairy",
       "flying"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "vulpix",
@@ -3126,10 +3135,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 58,
     "images": {
@@ -3205,10 +3216,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 59,
     "images": {
@@ -3731,9 +3744,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガウツボット",
+      "zh-Hant": "超級大食花",
       "fr": "Méga-Empiflor",
       "en": "Mega Victreebel",
-      "ja": "メガウツボット"
+      "ja": "メガウツボット",
+      "zh-Hans": "超级大食花"
     },
     "number": 71,
     "images": {
@@ -3753,7 +3768,8 @@
       "grass",
       "poison"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "tentacool",
@@ -5415,10 +5431,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 100,
     "images": {
@@ -5494,10 +5512,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 101,
     "images": {
@@ -6083,9 +6103,9 @@
     "number": 113,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 250,
     "attack": 5,
@@ -6155,9 +6175,9 @@
     "number": 115,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 105,
     "attack": 95,
@@ -6202,9 +6222,9 @@
     "number": 115,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 105,
     "attack": 125,
@@ -6453,9 +6473,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガスターミー",
+      "zh-Hant": "超級寶石海星",
       "fr": "Méga-Staross",
       "en": "Mega Starmie",
-      "ja": "メガスターミー"
+      "ja": "メガスターミー",
+      "zh-Hans": "超级宝石海星"
     },
     "number": 121,
     "images": {
@@ -6475,7 +6497,8 @@
       "water",
       "psychic"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "mr-mime",
@@ -6622,9 +6645,9 @@
     "number": 124,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 65,
     "attack": 50,
@@ -6849,9 +6872,11 @@
     },
     "formNames": {
       "ja-Hrkt": "パルデアのすがた",
-      "fr": "Forme de Paldéa",
+      "zh-Hant": "帕底亞的樣子（鬥戰種）",
+      "fr": "Forme de Paldea (Race Combative)",
       "en": "Paldean Form (Combat Breed)",
-      "ja": "パルデアのすがた"
+      "ja": "パルデアのすがた",
+      "zh-Hans": "帕底亚的样子（斗战种）"
     },
     "number": 128,
     "images": {
@@ -6890,9 +6915,11 @@
     },
     "formNames": {
       "ja-Hrkt": "パルデアのすがた",
-      "fr": "Forme de Paldéa",
+      "zh-Hant": "帕底亞的樣子（火熾種）",
+      "fr": "Forme de Paldea (Race Flamboyante)",
       "en": "Paldean Form (Blaze Breed)",
-      "ja": "パルデアのすがた"
+      "ja": "パルデアのすがた",
+      "zh-Hans": "帕底亚的样子（火炽种）"
     },
     "number": 128,
     "images": {
@@ -6932,9 +6959,11 @@
     },
     "formNames": {
       "ja-Hrkt": "パルデアのすがた",
-      "fr": "Forme de Paldéa",
+      "zh-Hant": "帕底亞的樣子（水瀾種）",
+      "fr": "Forme de Paldea (Race Aquatique)",
       "en": "Paldean Form (Aqua Breed)",
-      "ja": "パルデアのすがた"
+      "ja": "パルデアのすがた",
+      "zh-Hans": "帕底亚的样子（水澜种）"
     },
     "number": 128,
     "images": {
@@ -7981,9 +8010,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガカイリュー",
+      "zh-Hant": "超級快龍",
       "fr": "Méga-Dracolosse",
       "en": "Mega Dragonite",
-      "ja": "メガカイリュー"
+      "ja": "メガカイリュー",
+      "zh-Hans": "超级快龙"
     },
     "number": 149,
     "images": {
@@ -8003,7 +8034,8 @@
       "dragon",
       "flying"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "mewtwo",
@@ -8297,9 +8329,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガメガニウム",
+      "zh-Hant": "超級大竺葵",
       "fr": "Méga-Méganium",
       "en": "Mega Meganium",
-      "ja": "メガメガニウム"
+      "ja": "メガメガニウム",
+      "zh-Hans": "超级大竺葵"
     },
     "number": 154,
     "images": {
@@ -8319,7 +8353,8 @@
       "grass",
       "fairy"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "cyndaquil",
@@ -8446,10 +8481,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 157,
     "images": {
@@ -8597,9 +8634,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガオーダイル",
+      "zh-Hant": "超級大力鱷",
       "fr": "Méga-Aligatueur",
       "en": "Mega Feraligatr",
-      "ja": "メガオーダイル"
+      "ja": "メガオーダイル",
+      "zh-Hans": "超级大力鳄"
     },
     "number": 160,
     "images": {
@@ -8619,7 +8658,8 @@
       "water",
       "dragon"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "sentret",
@@ -8956,8 +8996,8 @@
     "name": "chinchou",
     "species": "chinchou",
     "speciesNames": {
-      "ko": "초라기",
       "ja-Hrkt": "チョンチー",
+      "ko": "초라기",
       "zh-Hant": "燈籠魚",
       "fr": "Loupio",
       "de": "Lampi",
@@ -9955,9 +9995,11 @@
     },
     "formNames": {
       "ja-Hrkt": "パルデアのすがた",
-      "fr": "Forme de Paldéa",
+      "zh-Hant": "帕底亞的樣子",
+      "fr": "Forme de Paldea",
       "en": "Paldean Form",
-      "ja": "パルデアのすがた"
+      "ja": "パルデアのすがた",
+      "zh-Hans": "帕底亚的样子"
     },
     "number": 194,
     "images": {
@@ -10730,10 +10772,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 211,
     "images": {
@@ -11017,10 +11061,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 215,
     "images": {
@@ -11546,9 +11592,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガエアームド",
+      "zh-Hant": "超級盔甲鳥",
       "fr": "Méga-Airmure",
       "en": "Mega Skarmory",
-      "ja": "メガエアームド"
+      "ja": "メガエアームド",
+      "zh-Hans": "超级盔甲鸟"
     },
     "number": 227,
     "images": {
@@ -11568,7 +11616,8 @@
       "steel",
       "flying"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "houndour",
@@ -12000,9 +12049,9 @@
     "number": 238,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 45,
     "attack": 30,
@@ -12109,9 +12158,9 @@
     "number": 241,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 95,
     "attack": 80,
@@ -12145,9 +12194,9 @@
     "number": 242,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 255,
     "attack": 10,
@@ -15291,7 +15340,7 @@
       "it": "Minun",
       "en": "Minun",
       "ja": "マイナン",
-      "zh-Hans": "負电拍拍"
+      "zh-Hans": "负电拍拍"
     },
     "formNames": {},
     "number": 312,
@@ -15369,9 +15418,9 @@
     "number": 314,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 65,
     "attack": 47,
@@ -17352,9 +17401,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガチリーン",
+      "zh-Hant": "超級風鈴鈴",
       "fr": "Méga-Éoko",
       "en": "Mega Chimecho",
-      "ja": "メガチリーン"
+      "ja": "メガチリーン",
+      "zh-Hans": "超级风铃铃"
     },
     "number": 358,
     "images": {
@@ -17374,7 +17425,8 @@
       "psychic",
       "steel"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "absol",
@@ -17476,9 +17528,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガアブソルZ",
+      "zh-Hant": "超級阿勃梭魯Ｚ",
       "fr": "Méga-Absol Z",
       "en": "Mega Absol Z",
-      "ja": "メガアブソルZ"
+      "ja": "メガアブソルZ",
+      "zh-Hans": "超级阿勃梭鲁Ｚ"
     },
     "number": 359,
     "images": {
@@ -17498,7 +17552,8 @@
       "dark",
       "ghost"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "wynaut",
@@ -18390,9 +18445,9 @@
     "number": 380,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 80,
     "attack": 80,
@@ -18438,9 +18493,9 @@
     "number": 380,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 80,
     "attack": 100,
@@ -19494,9 +19549,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガムクホーク",
+      "zh-Hant": "超級姆克鷹",
       "fr": "Méga-Étouraptor",
       "en": "Mega Staraptor",
-      "ja": "メガムクホーク"
+      "ja": "メガムクホーク",
+      "zh-Hans": "超级姆克鹰"
     },
     "number": 398,
     "images": {
@@ -19516,7 +19573,8 @@
       "fighting",
       "flying"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "bidoof",
@@ -20009,12 +20067,14 @@
     "formNames": {
       "ja-Hrkt": "くさきのミノ",
       "ko": "초목도롱",
+      "zh-Hant": "草木蓑衣",
       "fr": "Cape Plante",
       "de": "Pflanzenumhang",
       "es": "Tronco Planta",
       "it": "Manto Pianta",
       "en": "Plant Cloak",
-      "ja": "くさきのミノ"
+      "ja": "くさきのミノ",
+      "zh-Hans": "草木蓑衣"
     },
     "number": 412,
     "images": {
@@ -20066,9 +20126,9 @@
     "number": 413,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 60,
     "attack": 59,
@@ -20114,9 +20174,9 @@
     "number": 413,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 60,
     "attack": 79,
@@ -20162,9 +20222,9 @@
     "number": 413,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 60,
     "attack": 69,
@@ -20273,9 +20333,9 @@
     "number": 416,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 70,
     "attack": 80,
@@ -20920,12 +20980,12 @@
     "name": "purugly",
     "species": "purugly",
     "speciesNames": {
-      "es": "Purugly",
       "ja-Hrkt": "ブニャット",
       "ko": "몬냥이",
       "zh-Hant": "東施喵",
       "fr": "Chaffreux",
       "de": "Shnurgarst",
+      "es": "Purugly",
       "it": "Purugly",
       "en": "Purugly",
       "ja": "ブニャット",
@@ -21232,9 +21292,9 @@
     "number": 440,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 100,
     "attack": 5,
@@ -21499,9 +21559,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガガブリアスZ",
+      "zh-Hant": "超級烈咬陸鯊Ｚ",
       "fr": "Méga-Carchacrok Z",
       "en": "Mega Garchomp Z",
-      "ja": "メガガブリアスZ"
+      "ja": "メガガブリアスZ",
+      "zh-Hans": "超级烈咬陆鲨Ｚ"
     },
     "number": 445,
     "images": {
@@ -21520,7 +21582,8 @@
     "types": [
       "dragon"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "munchlax",
@@ -21696,9 +21759,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガルカリオZ",
+      "zh-Hant": "超級路卡利歐Ｚ",
       "fr": "Méga-Lucario Z",
       "en": "Mega Lucario Z",
-      "ja": "メガルカリオZ"
+      "ja": "メガルカリオZ",
+      "zh-Hans": "超级路卡利欧Ｚ"
     },
     "number": 448,
     "images": {
@@ -21718,7 +21783,8 @@
       "fighting",
       "steel"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "hippopotas",
@@ -22900,9 +22966,9 @@
     "number": 478,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 70,
     "attack": 80,
@@ -22935,16 +23001,18 @@
     },
     "formNames": {
       "ja-Hrkt": "メガユキメノコ",
+      "zh-Hant": "超級雪妖女",
       "fr": "Méga-Momartik",
       "en": "Mega Froslass",
-      "ja": "メガユキメノコ"
+      "ja": "メガユキメノコ",
+      "zh-Hans": "超级雪妖女"
     },
     "number": 478,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 70,
     "attack": 80,
@@ -22957,7 +23025,8 @@
       "ice",
       "ghost"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "rotom",
@@ -23434,10 +23503,12 @@
     },
     "formNames": {
       "ja-Hrkt": "オリジンフォルム",
+      "zh-Hant": "起源形態",
       "fr": "Forme Originelle",
       "de": "Urform",
       "en": "Origin Forme",
-      "ja": "オリジンフォルム"
+      "ja": "オリジンフォルム",
+      "zh-Hans": "起源形态"
     },
     "number": 483,
     "images": {
@@ -23514,10 +23585,12 @@
     },
     "formNames": {
       "ja-Hrkt": "オリジンフォルム",
+      "zh-Hant": "起源形態",
       "fr": "Forme Originelle",
       "de": "Urform",
       "en": "Origin Forme",
-      "ja": "オリジンフォルム"
+      "ja": "オリジンフォルム",
+      "zh-Hans": "起源形态"
     },
     "number": 484,
     "images": {
@@ -23594,9 +23667,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガヒードラン",
+      "zh-Hant": "超級席多藍恩",
       "fr": "Méga-Heatran",
       "en": "Mega Heatran",
-      "ja": "メガヒードラン"
+      "ja": "メガヒードラン",
+      "zh-Hans": "超级席多蓝恩"
     },
     "number": 485,
     "images": {
@@ -23616,7 +23691,8 @@
       "fire",
       "steel"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "regigigas",
@@ -23769,9 +23845,9 @@
     "number": 488,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 120,
     "attack": 70,
@@ -23911,9 +23987,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガダークライ",
+      "zh-Hant": "超級達克萊伊",
       "fr": "Méga-Darkrai",
       "en": "Mega Darkrai",
-      "ja": "メガダークライ"
+      "ja": "メガダークライ",
+      "zh-Hans": "超级达克莱伊"
     },
     "number": 491,
     "images": {
@@ -23932,7 +24010,8 @@
     "types": [
       "dark"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "shaymin-land",
@@ -24345,9 +24424,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガエンブオー",
+      "zh-Hant": "超級炎武王",
       "fr": "Méga-Roitiflam",
       "en": "Mega Emboar",
-      "ja": "メガエンブオー"
+      "ja": "メガエンブオー",
+      "zh-Hans": "超级炎武王"
     },
     "number": 500,
     "images": {
@@ -24367,7 +24448,8 @@
       "fire",
       "fighting"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "oshawott",
@@ -24494,10 +24576,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 503,
     "images": {
@@ -24560,12 +24644,12 @@
     "name": "watchog",
     "species": "watchog",
     "speciesNames": {
-      "es": "Watchog",
       "ja-Hrkt": "ミルホッグ",
       "ko": "보르그",
       "zh-Hant": "步哨鼠",
       "fr": "Miradar",
       "de": "Kukmarda",
+      "es": "Watchog",
       "it": "Watchog",
       "en": "Watchog",
       "ja": "ミルホッグ",
@@ -25515,9 +25599,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガドリュウズ",
+      "zh-Hant": "超級龍頭地鼠",
       "fr": "Méga-Minotaupe",
       "en": "Mega Excadrill",
-      "ja": "メガドリュウズ"
+      "ja": "メガドリュウズ",
+      "zh-Hans": "超级龙头地鼠"
     },
     "number": 530,
     "images": {
@@ -25537,7 +25623,8 @@
       "ground",
       "steel"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "audino",
@@ -26152,9 +26239,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガペンドラー",
+      "zh-Hant": "超級蜈蚣王",
       "fr": "Méga-Brutapode",
       "en": "Mega Scolipede",
-      "ja": "メガペンドラー"
+      "ja": "メガペンドラー",
+      "zh-Hans": "超级蜈蚣王"
     },
     "number": 545,
     "images": {
@@ -26174,7 +26263,8 @@
       "bug",
       "poison"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "cottonee",
@@ -26277,9 +26367,9 @@
     "number": 548,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 45,
     "attack": 35,
@@ -26313,9 +26403,9 @@
     "number": 549,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 70,
     "attack": 60,
@@ -26347,17 +26437,19 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 549,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 70,
     "attack": 105,
@@ -27005,9 +27097,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガズルズキン",
+      "zh-Hant": "超級頭巾混混",
       "fr": "Méga-Baggaïd",
       "en": "Mega Scrafty",
-      "ja": "メガズルズキン"
+      "ja": "メガズルズキン",
+      "zh-Hans": "超级头巾混混"
     },
     "number": 560,
     "images": {
@@ -27027,7 +27121,8 @@
       "dark",
       "fighting"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "sigilyph",
@@ -27459,10 +27554,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 570,
     "images": {
@@ -27538,10 +27635,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 571,
     "images": {
@@ -28052,12 +28151,14 @@
     "formNames": {
       "ja-Hrkt": "はるのすがた",
       "ko": "봄의 모습",
+      "zh-Hant": "春天的樣子",
       "fr": "Forme Printemps",
       "de": "Frühlingsform",
       "es": "Forma Primavera",
       "it": "Forma Primavera",
       "en": "Spring Form",
-      "ja": "はるのすがた"
+      "ja": "はるのすがた",
+      "zh-Hans": "春天的样子"
     },
     "number": 585,
     "images": {
@@ -28098,12 +28199,14 @@
     "formNames": {
       "ja-Hrkt": "はるのすがた",
       "ko": "봄의 모습",
+      "zh-Hant": "春天的樣子",
       "fr": "Forme Printemps",
       "de": "Frühlingsform",
       "es": "Forma Primavera",
       "it": "Forma Primavera",
       "en": "Spring Form",
-      "ja": "はるのすがた"
+      "ja": "はるのすがた",
+      "zh-Hans": "春天的样子"
     },
     "number": 586,
     "images": {
@@ -28823,9 +28926,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガシビルドン",
+      "zh-Hant": "超級麻麻鰻魚王",
       "fr": "Méga-Ohmassacre",
       "en": "Mega Eelektross",
-      "ja": "メガシビルドン"
+      "ja": "メガシビルドン",
+      "zh-Hans": "超级麻麻鳗鱼王"
     },
     "number": 604,
     "images": {
@@ -28844,7 +28949,8 @@
     "types": [
       "electric"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "elgyem",
@@ -29046,9 +29152,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガシャンデラ",
+      "zh-Hant": "超級水晶燈火靈",
       "fr": "Méga-Lugulabre",
       "en": "Mega Chandelure",
-      "ja": "メガシャンデラ"
+      "ja": "メガシャンデラ",
+      "zh-Hans": "超级水晶灯火灵"
     },
     "number": 609,
     "images": {
@@ -29068,7 +29176,8 @@
       "ghost",
       "fire"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "axew",
@@ -29642,9 +29751,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガゴルーグ",
+      "zh-Hant": "超級泥偶巨人",
       "fr": "Méga-Golemastoc",
       "en": "Mega Golurk",
-      "ja": "メガゴルーグ"
+      "ja": "メガゴルーグ",
+      "zh-Hans": "超级泥偶巨人"
     },
     "number": 623,
     "images": {
@@ -29664,7 +29775,8 @@
       "ground",
       "ghost"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "pawniard",
@@ -29867,10 +29979,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 628,
     "images": {
@@ -29912,9 +30026,9 @@
     "number": 629,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 70,
     "attack": 55,
@@ -29949,9 +30063,9 @@
     "number": 630,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 110,
     "attack": 65,
@@ -31147,9 +31261,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガブリガロン",
+      "zh-Hant": "超級布里卡隆",
       "fr": "Méga-Blindépique",
       "en": "Mega Chesnaught",
-      "ja": "メガブリガロン"
+      "ja": "メガブリガロン",
+      "zh-Hans": "超级布里卡隆"
     },
     "number": 652,
     "images": {
@@ -31169,7 +31285,8 @@
       "grass",
       "fighting"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "fennekin",
@@ -31297,9 +31414,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガマフォクシー",
+      "zh-Hant": "超級妖火紅狐",
       "fr": "Méga-Goupelin",
       "en": "Mega Delphox",
-      "ja": "メガマフォクシー"
+      "ja": "メガマフォクシー",
+      "zh-Hans": "超级妖火红狐"
     },
     "number": 655,
     "images": {
@@ -31319,7 +31438,8 @@
       "fire",
       "psychic"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "froakie",
@@ -31495,9 +31615,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガゲッコウガ",
+      "zh-Hant": "超級甲賀忍蛙",
       "fr": "Méga-Amphinobi",
       "en": "Mega Greninja",
-      "ja": "メガゲッコウガ"
+      "ja": "メガゲッコウガ",
+      "zh-Hans": "超级甲贺忍蛙"
     },
     "number": 658,
     "images": {
@@ -31517,7 +31639,8 @@
       "water",
       "dark"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "bunnelby",
@@ -31793,12 +31916,14 @@
     "formNames": {
       "ja-Hrkt": "はなぞののもよう",
       "ko": "화원의 모양",
+      "zh-Hant": "花園花紋",
       "fr": "Motif Floraison",
       "de": "Blumenmeermuster",
       "es": "Motivo Floral",
       "it": "Motivo Giardinfiore",
       "en": "Meadow Pattern",
-      "ja": "はなぞののもよう"
+      "ja": "はなぞののもよう",
+      "zh-Hans": "花园花纹"
     },
     "number": 666,
     "images": {
@@ -31923,9 +32048,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガカエンジシ",
+      "zh-Hant": "超級火炎獅",
       "fr": "Méga-Némélios",
       "en": "Mega Pyroar",
-      "ja": "メガカエンジシ"
+      "ja": "メガカエンジシ",
+      "zh-Hans": "超级火炎狮"
     },
     "number": 668,
     "images": {
@@ -31945,7 +32072,8 @@
       "fire",
       "normal"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "flabebe",
@@ -31965,19 +32093,21 @@
     "formNames": {
       "ja-Hrkt": "あかいはな",
       "ko": "빨간 꽃",
+      "zh-Hant": "紅花",
       "fr": "Fleur Rouge",
       "de": "Rotblütler",
       "es": "Flor Roja",
       "it": "Fiore Rosso",
       "en": "Red Flower",
-      "ja": "あかいはな"
+      "ja": "あかいはな",
+      "zh-Hans": "红花"
     },
     "number": 669,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 44,
     "attack": 38,
@@ -32010,19 +32140,21 @@
     "formNames": {
       "ja-Hrkt": "あかいはな",
       "ko": "빨간 꽃",
+      "zh-Hant": "紅花",
       "fr": "Fleur Rouge",
       "de": "Rotblütler",
       "es": "Flor Roja",
       "it": "Fiore Rosso",
       "en": "Red Flower",
-      "ja": "あかいはな"
+      "ja": "あかいはな",
+      "zh-Hans": "红花"
     },
     "number": 670,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 54,
     "attack": 45,
@@ -32055,19 +32187,21 @@
     "formNames": {
       "ja-Hrkt": "えいえんのはな",
       "ko": "영원의 꽃",
+      "zh-Hant": "永恆之花",
       "fr": "Fleur Éternelle",
       "de": "Ewigblütler",
       "es": "Flor Eterna",
       "it": "Fiore Eterno",
       "en": "Eternal Flower",
-      "ja": "えいえんのはな"
+      "ja": "えいえんのはな",
+      "zh-Hans": "永恒之花"
     },
     "number": 670,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 74,
     "attack": 65,
@@ -32099,16 +32233,18 @@
     },
     "formNames": {
       "ja-Hrkt": "メガフラエッテ",
+      "zh-Hant": "超級花葉蒂",
       "fr": "Méga-Floette",
       "en": "Mega Floette",
-      "ja": "メガフラエッテ"
+      "ja": "メガフラエッテ",
+      "zh-Hans": "超级花叶蒂"
     },
     "number": 670,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 74,
     "attack": 85,
@@ -32120,7 +32256,8 @@
     "types": [
       "fairy"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "florges",
@@ -32140,19 +32277,21 @@
     "formNames": {
       "ja-Hrkt": "あかいはな",
       "ko": "빨간 꽃",
+      "zh-Hant": "紅花",
       "fr": "Fleur Rouge",
       "de": "Rotblütler",
       "es": "Flor Roja",
       "it": "Fiore Rosso",
       "en": "Red Flower",
-      "ja": "あかいはな"
+      "ja": "あかいはな",
+      "zh-Hans": "红花"
     },
     "number": 671,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 78,
     "attack": 65,
@@ -32330,12 +32469,14 @@
     "formNames": {
       "ja-Hrkt": "やせいのすがた",
       "ko": "야생의 모습",
+      "zh-Hant": "野生的樣子",
       "fr": "Forme Sauvage",
       "de": "Zottelform",
       "es": "Forma Salvaje",
       "it": "Forma Selvatica",
       "en": "Natural Form",
-      "ja": "やせいのすがた"
+      "ja": "やせいのすがた",
+      "zh-Hans": "野生的样子"
     },
     "number": 676,
     "images": {
@@ -32441,7 +32582,7 @@
     "hasCry": true
   },
   {
-    "name": "meowstic-mega",
+    "name": "meowstic-male-mega",
     "species": "meowstic",
     "speciesNames": {
       "ja-Hrkt": "ニャオニクス",
@@ -32457,9 +32598,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガニャオニクス",
+      "zh-Hant": "超級超能妙喵",
       "fr": "Méga-Mistigrix",
       "en": "Mega Meowstic",
-      "ja": "メガニャオニクス"
+      "ja": "メガニャオニクス",
+      "zh-Hans": "超级超能妙喵"
     },
     "number": 678,
     "images": {
@@ -32478,7 +32621,8 @@
     "types": [
       "psychic"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "honedge",
@@ -32885,9 +33029,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガカラマネロ",
+      "zh-Hant": "超級烏賊王",
       "fr": "Méga-Sepiatroce",
       "en": "Mega Malamar",
-      "ja": "メガカラマネロ"
+      "ja": "メガカラマネロ",
+      "zh-Hans": "超级乌贼王"
     },
     "number": 687,
     "images": {
@@ -32907,7 +33053,8 @@
       "dark",
       "psychic"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "binacle",
@@ -33000,9 +33147,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガガメノデス",
+      "zh-Hant": "超級龜足巨鎧",
       "fr": "Méga-Golgopathe",
       "en": "Mega Barbaracle",
-      "ja": "メガガメノデス"
+      "ja": "メガガメノデス",
+      "zh-Hans": "超级龟足巨铠"
     },
     "number": 689,
     "images": {
@@ -33022,7 +33171,8 @@
       "rock",
       "fighting"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "skrelp",
@@ -33115,9 +33265,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガドラミドロ",
+      "zh-Hant": "超級毒藻龍",
       "fr": "Méga-Kravarech",
       "en": "Mega Dragalge",
-      "ja": "メガドラミドロ"
+      "ja": "メガドラミドロ",
+      "zh-Hans": "超级毒藻龙"
     },
     "number": 691,
     "images": {
@@ -33137,7 +33289,8 @@
       "poison",
       "dragon"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "clauncher",
@@ -33523,9 +33676,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガルチャブル",
+      "zh-Hant": "超級摔角鷹人",
       "fr": "Méga-Brutalibré",
       "en": "Mega Hawlucha",
-      "ja": "メガルチャブル"
+      "ja": "メガルチャブル",
+      "zh-Hans": "超级摔角鹰人"
     },
     "number": 701,
     "images": {
@@ -33545,7 +33700,8 @@
       "fighting",
       "flying"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "dedenne",
@@ -33710,10 +33866,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 705,
     "images": {
@@ -33789,10 +33947,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 706,
     "images": {
@@ -34399,10 +34559,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 713,
     "images": {
@@ -34744,9 +34906,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガジガルデ",
+      "zh-Hant": "超級基格爾德",
       "fr": "Méga-Zygarde",
       "en": "Mega Zygarde",
-      "ja": "メガジガルデ"
+      "ja": "メガジガルデ",
+      "zh-Hans": "超级基格尔德"
     },
     "number": 718,
     "images": {
@@ -34766,7 +34930,8 @@
       "dragon",
       "ground"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "diancie",
@@ -35114,10 +35279,12 @@
     },
     "formNames": {
       "ja-Hrkt": "ヒスイのすがた",
+      "zh-Hant": "洗翠的樣子",
       "fr": "Forme de Hisui",
       "de": "Hisui-Form",
       "en": "Hisuian Form",
-      "ja": "ヒスイのすがた"
+      "ja": "ヒスイのすがた",
+      "zh-Hans": "洗翠的样子"
     },
     "number": 724,
     "images": {
@@ -35741,9 +35908,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガケケンカニ",
+      "zh-Hant": "超級好勝毛蟹",
       "fr": "Méga-Crabominable",
       "en": "Mega Crabominable",
-      "ja": "メガケケンカニ"
+      "ja": "メガケケンカニ",
+      "zh-Hans": "超级好胜毛蟹"
     },
     "number": 740,
     "images": {
@@ -35763,7 +35932,8 @@
       "fighting",
       "ice"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "oricorio-baile",
@@ -36724,9 +36894,9 @@
     "number": 758,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 68,
     "attack": 64,
@@ -36835,9 +37005,9 @@
     "number": 761,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 42,
     "attack": 30,
@@ -36856,13 +37026,13 @@
     "name": "steenee",
     "species": "steenee",
     "speciesNames": {
-      "it": "Steenee",
       "ja-Hrkt": "アママイコ",
       "ko": "달무리나",
       "zh-Hant": "甜舞妮",
       "fr": "Candine",
       "de": "Frubaila",
       "es": "Steenee",
+      "it": "Steenee",
       "en": "Steenee",
       "ja": "アママイコ",
       "zh-Hans": "甜舞妮"
@@ -36871,9 +37041,9 @@
     "number": 762,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 52,
     "attack": 40,
@@ -36907,9 +37077,9 @@
     "number": 763,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 72,
     "attack": 120,
@@ -37124,9 +37294,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガグソクムシャ",
+      "zh-Hant": "超級具甲武者",
       "fr": "Méga-Sarmuraï",
       "en": "Mega Golisopod",
-      "ja": "メガグソクムシャ"
+      "ja": "メガグソクムシャ",
+      "zh-Hans": "超级具甲武者"
     },
     "number": 768,
     "images": {
@@ -37146,7 +37318,8 @@
       "bug",
       "steel"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "sandygast",
@@ -37686,9 +37859,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガジジーロン",
+      "zh-Hant": "超級老翁龍",
       "fr": "Méga-Draïeul",
       "en": "Mega Drampa",
-      "ja": "メガジジーロン"
+      "ja": "メガジジーロン",
+      "zh-Hans": "超级老翁龙"
     },
     "number": 780,
     "images": {
@@ -37708,7 +37883,8 @@
       "normal",
       "dragon"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "dhelmise",
@@ -38643,9 +38819,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガマギアナ",
+      "zh-Hant": "超級瑪機雅娜",
       "fr": "Méga-Magearna",
       "en": "Mega Magearna",
-      "ja": "メガマギアナ"
+      "ja": "メガマギアナ",
+      "zh-Hans": "超级玛机雅娜"
     },
     "number": 801,
     "images": {
@@ -38665,7 +38843,8 @@
       "steel",
       "fairy"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "marshadow",
@@ -38904,9 +39083,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガゼラオラ",
+      "zh-Hant": "超級捷拉奧拉",
       "fr": "Méga-Zeraora",
       "en": "Mega Zeraora",
-      "ja": "メガゼラオラ"
+      "ja": "メガゼラオラ",
+      "zh-Hans": "超级捷拉奥拉"
     },
     "number": 807,
     "images": {
@@ -38925,7 +39106,8 @@
     "types": [
       "electric"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "meltan",
@@ -40625,10 +40807,12 @@
     },
     "formNames": {
       "ja-Hrkt": "がんさくフォルム",
+      "zh-Hant": "贗品形態",
       "fr": "Forme Contrefaçon",
       "de": "Fälschungsform",
       "en": "Phony Form",
-      "ja": "がんさくフォルム"
+      "ja": "がんさくフォルム",
+      "zh-Hans": "赝品形态"
     },
     "number": 854,
     "images": {
@@ -40667,10 +40851,12 @@
     },
     "formNames": {
       "ja-Hrkt": "がんさくフォルム",
+      "zh-Hant": "贗品形態",
       "fr": "Forme Contrefaçon",
       "de": "Fälschungsform",
       "en": "Phony Form",
-      "ja": "がんさくフォルム"
+      "ja": "がんさくフォルム",
+      "zh-Hans": "赝品形态"
     },
     "number": 855,
     "images": {
@@ -40711,9 +40897,9 @@
     "number": 856,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 42,
     "attack": 30,
@@ -40747,9 +40933,9 @@
     "number": 857,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 57,
     "attack": 40,
@@ -40783,9 +40969,9 @@
     "number": 858,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 57,
     "attack": 90,
@@ -41150,9 +41336,9 @@
     "number": 868,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 45,
     "attack": 40,
@@ -41197,9 +41383,9 @@
     "number": 869,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 65,
     "attack": 60,
@@ -41267,9 +41453,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガタイレーツ",
+      "zh-Hant": "超級列陣兵",
       "fr": "Méga-Hexadron",
       "en": "Mega Falinks",
-      "ja": "メガタイレーツ"
+      "ja": "メガタイレーツ",
+      "zh-Hans": "超级列阵兵"
     },
     "number": 870,
     "images": {
@@ -41288,7 +41476,8 @@
     "types": [
       "fighting"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "pincurchin",
@@ -42939,9 +43128,11 @@
     },
     "formNames": {
       "ja-Hrkt": "オスのすがた",
+      "zh-Hant": "雄性的樣子",
       "fr": "Mâle",
       "en": "Male",
-      "ja": "オスのすがた"
+      "ja": "オスのすがた",
+      "zh-Hans": "雄性的样子"
     },
     "number": 902,
     "images": {
@@ -42981,10 +43172,12 @@
     },
     "formNames": {
       "ja-Hrkt": "メスのすがた",
+      "zh-Hant": "雌性的樣子",
       "fr": "Femelle",
       "de": "Weiblich",
       "en": "Female",
-      "ja": "メスのすがた"
+      "ja": "メスのすがた",
+      "zh-Hans": "雌性的样子"
     },
     "number": 902,
     "images": {
@@ -43098,16 +43291,18 @@
     },
     "formNames": {
       "ja-Hrkt": "けしんフォルム",
+      "zh-Hant": "化身形態",
       "fr": "Forme Avatar",
       "en": "Incarnate Forme",
-      "ja": "けしんフォルム"
+      "ja": "けしんフォルム",
+      "zh-Hans": "化身形态"
     },
     "number": 905,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 74,
     "attack": 115,
@@ -43140,17 +43335,19 @@
     },
     "formNames": {
       "ja-Hrkt": "れいじゅうフォルム",
+      "zh-Hant": "靈獸形態",
       "fr": "Forme Totémique",
       "de": "Tiergeistform",
       "en": "Therian Forme",
-      "ja": "れいじゅうフォルム"
+      "ja": "れいじゅうフォルム",
+      "zh-Hans": "灵兽形态"
     },
     "number": 905,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 74,
     "attack": 115,
@@ -43546,9 +43743,11 @@
     },
     "formNames": {
       "ja-Hrkt": "オスのすがた",
+      "zh-Hant": "雄性的樣子",
       "fr": "Mâle",
       "en": "Male",
-      "ja": "オスのすがた"
+      "ja": "オスのすがた",
+      "zh-Hans": "雄性的样子"
     },
     "number": 916,
     "images": {
@@ -43587,9 +43786,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メスのすがた",
+      "zh-Hant": "雌性的樣子",
       "fr": "Femelle",
       "en": "Female",
-      "ja": "メスのすがた"
+      "ja": "メスのすがた",
+      "zh-Hans": "雌性的样子"
     },
     "number": 916,
     "images": {
@@ -43615,11 +43816,11 @@
     "name": "tarountula",
     "species": "tarountula",
     "speciesNames": {
-      "de": "Tarundel",
       "ja-Hrkt": "タマンチュラ",
       "ko": "타랜툴라",
       "zh-Hant": "團珠蛛",
       "fr": "Tissenboule",
+      "de": "Tarundel",
       "es": "Tarountula",
       "it": "Tarountula",
       "en": "Tarountula",
@@ -43919,9 +44120,11 @@
     },
     "formNames": {
       "ja-Hrkt": "４ひきかぞく",
+      "zh-Hant": "四隻家庭",
       "fr": "Famille de Quatre",
       "en": "Family of Four",
-      "ja": "４ひきかぞく"
+      "ja": "４ひきかぞく",
+      "zh-Hans": "四只家庭"
     },
     "number": 925,
     "images": {
@@ -44143,9 +44346,11 @@
     },
     "formNames": {
       "ja-Hrkt": "グリーンフェザー",
+      "zh-Hant": "綠羽毛",
       "fr": "Plumage Vert",
       "en": "Green Plumage",
-      "ja": "グリーンフェザー"
+      "ja": "グリーンフェザー",
+      "zh-Hans": "绿羽毛"
     },
     "number": 931,
     "images": {
@@ -44952,9 +45157,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガスコヴィラン",
+      "zh-Hant": "超級狠辣椒",
       "fr": "Méga-Scovilain",
       "en": "Mega Scovillain",
-      "ja": "メガスコヴィラン"
+      "ja": "メガスコヴィラン",
+      "zh-Hans": "超级狠辣椒"
     },
     "number": 952,
     "images": {
@@ -44974,7 +45181,8 @@
       "grass",
       "fire"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "rellor",
@@ -45091,7 +45299,7 @@
     "speciesNames": {
       "ja-Hrkt": "クエスパトラ",
       "ko": "클레스퍼트라",
-      "zh-Hant": "超能艷鴕",
+      "zh-Hant": "超能豔鴕",
       "fr": "Cléopsytra",
       "de": "Psiopatra",
       "es": "Espathra",
@@ -45140,9 +45348,9 @@
     "number": 957,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 50,
     "attack": 45,
@@ -45177,9 +45385,9 @@
     "number": 958,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 65,
     "attack": 55,
@@ -45214,9 +45422,9 @@
     "number": 959,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 85,
     "attack": 75,
@@ -45394,9 +45602,11 @@
     },
     "formNames": {
       "ja-Hrkt": "ナイーブフォルム",
+      "zh-Hant": "平凡形態",
       "fr": "Forme Ordinaire",
       "en": "Zero Form",
-      "ja": "ナイーブフォルム"
+      "ja": "ナイーブフォルム",
+      "zh-Hans": "平凡形态"
     },
     "number": 964,
     "images": {
@@ -45435,9 +45645,11 @@
     },
     "formNames": {
       "ja-Hrkt": "マイティフォルム",
+      "zh-Hant": "全能形態",
       "fr": "Forme Super",
       "en": "Hero Form",
-      "ja": "マイティフォルム"
+      "ja": "マイティフォルム",
+      "zh-Hans": "全能形态"
     },
     "number": 964,
     "images": {
@@ -45697,9 +45909,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガキラフロル",
+      "zh-Hant": "超級晶光花",
       "fr": "Méga-Floréclat",
       "en": "Mega Glimmora",
-      "ja": "メガキラフロル"
+      "ja": "メガキラフロル",
+      "zh-Hans": "超级晶光花"
     },
     "number": 970,
     "images": {
@@ -45719,7 +45933,8 @@
       "rock",
       "poison"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "greavard",
@@ -45806,7 +46021,7 @@
       "it": "Flamigo",
       "en": "Flamigo",
       "ja": "カラミンゴ",
-      "zh-Hans": "纏红鹤"
+      "zh-Hans": "缠红鹤"
     },
     "formNames": {},
     "number": 973,
@@ -45992,9 +46207,11 @@
     },
     "formNames": {
       "ja-Hrkt": "そったすがた",
+      "zh-Hant": "上弓姿勢",
       "fr": "Forme Courbée",
       "en": "Curly Form",
-      "ja": "そったすがた"
+      "ja": "そったすがた",
+      "zh-Hans": "上弓姿势"
     },
     "number": 978,
     "images": {
@@ -46034,9 +46251,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガシャリタツ",
+      "zh-Hant": "超級米立龍",
       "fr": "Méga-Nigirigon Forme Courbée",
       "en": "Mega Curly Tatsugiri",
-      "ja": "メガシャリタツ"
+      "ja": "メガシャリタツ",
+      "zh-Hans": "超级米立龙"
     },
     "number": 978,
     "images": {
@@ -46056,7 +46275,8 @@
       "dragon",
       "water"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "annihilape",
@@ -46186,9 +46406,11 @@
     },
     "formNames": {
       "ja-Hrkt": "ふたふしフォルム",
+      "zh-Hant": "二節形態",
       "fr": "Forme Double",
       "en": "Two-Segment Form",
-      "ja": "ふたふしフォルム"
+      "ja": "ふたふしフォルム",
+      "zh-Hans": "二节形态"
     },
     "number": 982,
     "images": {
@@ -46216,7 +46438,7 @@
     "speciesNames": {
       "ja-Hrkt": "ドドゲザン",
       "ko": "대도각참",
-      "zh-Hant": "仆刀將軍",
+      "zh-Hant": "仆斬將軍",
       "fr": "Scalpereur",
       "de": "Gladimperio",
       "es": "Kingambit",
@@ -46482,7 +46704,7 @@
       "it": "Solcoferreo",
       "en": "Iron Treads",
       "ja": "テツノワダチ",
-      "zh-Hans": "铁轍迹"
+      "zh-Hans": "铁辙迹"
     },
     "formNames": {},
     "number": 990,
@@ -46819,9 +47041,11 @@
     },
     "formNames": {
       "ja-Hrkt": "メガセグレイブ",
+      "zh-Hant": "超級戟脊龍",
       "fr": "Méga-Glaivodo",
       "en": "Mega Baxcalibur",
-      "ja": "メガセグレイブ"
+      "ja": "メガセグレイブ",
+      "zh-Hans": "超级戟脊龙"
     },
     "number": 998,
     "images": {
@@ -46841,7 +47065,8 @@
       "dragon",
       "ice"
     ],
-    "typesByGeneration": {}
+    "typesByGeneration": {},
+    "hasCry": true
   },
   {
     "name": "gimmighoul",
@@ -46860,9 +47085,11 @@
     },
     "formNames": {
       "ja-Hrkt": "はこフォルム",
+      "zh-Hant": "寶箱形態",
       "fr": "Forme Coffre",
       "en": "Chest Form",
-      "ja": "はこフォルム"
+      "ja": "はこフォルム",
+      "zh-Hans": "宝箱形态"
     },
     "number": 999,
     "images": {
@@ -46901,9 +47128,11 @@
     },
     "formNames": {
       "ja-Hrkt": "とほフォルム",
+      "zh-Hant": "徒步形態",
       "fr": "Forme Marche",
       "en": "Roaming Form",
-      "ja": "とほフォルム"
+      "ja": "とほフォルム",
+      "zh-Hans": "徒步形态"
     },
     "number": 999,
     "images": {
@@ -47201,9 +47430,11 @@
     },
     "formNames": {
       "ja-Hrkt": "かんぜんけいたい",
+      "zh-Hant": "完全形態",
       "fr": "Forme Finale",
       "en": "Apex Build",
-      "ja": "かんぜんけいたい"
+      "ja": "かんぜんけいたい",
+      "zh-Hans": "完全形态"
     },
     "number": 1007,
     "images": {
@@ -47243,9 +47474,11 @@
     },
     "formNames": {
       "ja-Hrkt": "コンプリートモード",
+      "zh-Hant": "完整模式",
       "fr": "Mode Ultime",
       "en": "Ultimate Mode",
-      "ja": "コンプリートモード"
+      "ja": "コンプリートモード",
+      "zh-Hans": "完整模式"
     },
     "number": 1008,
     "images": {
@@ -47404,7 +47637,7 @@
       "it": "Forma Taroccata",
       "en": "Counterfeit Form",
       "ja": "マガイモノのすがた",
-      "zh-Hans": "高檔貨的樣子"
+      "zh-Hans": "冒牌货的样子"
     },
     "number": 1012,
     "images": {
@@ -47616,9 +47849,9 @@
     "number": 1017,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 80,
     "attack": 120,
@@ -47663,9 +47896,9 @@
     "number": 1017,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 80,
     "attack": 120,
@@ -47711,9 +47944,9 @@
     "number": 1017,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 80,
     "attack": 120,
@@ -47754,14 +47987,14 @@
       "it": "Maschera Fondamenta",
       "en": "Cornerstone Mask",
       "ja": "いしずえのめん",
-      "zh-Hans": "礎石面具"
+      "zh-Hans": "础石面具"
     },
     "number": 1017,
     "images": {
       "default": true,
-      "female": false,
+      "female": true,
       "shiny": true,
-      "shinyFemale": false
+      "shinyFemale": true
     },
     "hp": 80,
     "attack": 120,
@@ -47931,14 +48164,14 @@
     "speciesNames": {
       "ja-Hrkt": "テツノイワオ",
       "ko": "무쇠암석",
-      "zh-Hant": "铁磐岩",
+      "zh-Hant": "鐵磐岩",
       "fr": "Roc-de-Fer",
       "de": "Eisenfels",
       "es": "Ferromole",
       "it": "Massoferreo",
       "en": "Iron Boulder",
       "ja": "テツノイワオ",
-      "zh-Hans": "鐵磐岩"
+      "zh-Hans": "铁磐岩"
     },
     "formNames": {},
     "number": 1022,
@@ -47968,14 +48201,14 @@
     "speciesNames": {
       "ja-Hrkt": "テツノカシラ",
       "ko": "무쇠감투",
-      "zh-Hant": "铁头壳",
+      "zh-Hant": "鐵頭殼",
       "fr": "Chef-de-Fer",
       "de": "Eisenhaupt",
       "es": "Ferrotesta",
       "it": "Capoferreo",
       "en": "Iron Crown",
       "ja": "テツノカシラ",
-      "zh-Hans": "鐵頭殼"
+      "zh-Hans": "铁头壳"
     },
     "formNames": {},
     "number": 1023,
@@ -48016,11 +48249,13 @@
     },
     "formNames": {
       "ja-Hrkt": "ノーマルフォルム",
+      "zh-Hant": "普通形態",
       "fr": "Forme Normale",
       "es": "Forma normal",
       "it": "Forma Normale",
       "en": "Normal Form",
-      "ja": "ノーマルフォルム"
+      "ja": "ノーマルフォルム",
+      "zh-Hans": "普通形态"
     },
     "number": 1024,
     "images": {
@@ -48059,12 +48294,14 @@
     },
     "formNames": {
       "ja-Hrkt": "テラスタルフォルム",
+      "zh-Hant": "太晶形態",
       "fr": "Forme Téracristal",
       "de": "Terakristall-Form",
       "es": "Forma teracristal",
       "it": "Forma Teracristal",
       "en": "Terastal Form",
-      "ja": "テラスタルフォルム"
+      "ja": "テラスタルフォルム",
+      "zh-Hans": "太晶形态"
     },
     "number": 1024,
     "images": {
@@ -48103,11 +48340,13 @@
     },
     "formNames": {
       "ja-Hrkt": "ステラフォルム",
+      "zh-Hant": "星晶形態",
       "fr": "Forme Stellaire",
       "de": "Stellarform",
       "es": "Forma astral",
       "en": "Stellar Form",
-      "ja": "ステラフォルム"
+      "ja": "ステラフォルム",
+      "zh-Hans": "星晶形态"
     },
     "number": 1024,
     "images": {

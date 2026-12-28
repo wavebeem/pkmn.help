@@ -58,9 +58,8 @@ export function ScreenTranslation(): ReactNode {
           </FancyText>
           <Flex direction="column" gap="medium">
             {supportedLanguages
-              .slice(0)
               .filter((lang) => !(lang === "en" || lang === "ja-Hrkt"))
-              .sort((a, b) => {
+              .toSorted((a, b) => {
                 return (
                   compare(languageBounty[b], languageBounty[a]) ||
                   compare(
@@ -77,7 +76,7 @@ export function ScreenTranslation(): ReactNode {
               .map((lang) => {
                 return (
                   <Card size="small" key={lang}>
-                    <TranslationCard key={lang} lang={lang} />
+                    <TranslationCard lang={lang} />
                   </Card>
                 );
               })}

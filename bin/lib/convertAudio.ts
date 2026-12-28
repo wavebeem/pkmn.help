@@ -1,41 +1,51 @@
 /* eslint-disable no-console */
-import fs from "fs";
-import path from "path";
-import { execFileSync } from "child_process";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { $ } from "execa";
+import pMap from "p-map";
+import { availableParallelism } from "node:os";
 
-const CRY_SRC = "public/cry";
-const CRY_DEST = "public/cry";
+const run = $({ stdio: "inherit" });
 
-async function convertTo(src: string, dest: string) {
-  if (!fs.existsSync(dest)) {
-    execFileSync("ffmpeg", [
-      // Suppress output
-      "-v",
-      "quiet",
-      // Don't ask questions
-      "-y",
-      // Input file
-      "-i",
-      src,
-      // Output file
-      dest,
-    ]);
-  }
+const crySrc = "public/cry";
+const cryDest = "public/cry";
+
+/**
+ * Ogg codec inside the .ogg container is actually available in all browsers
+ * circa March 2025. Let's keep M4A around a little bit longer just to be nice.
+ *
+ * https://caniuse.com/ogg-vorbis
+ *
+ * https://caniuse.com/aac
+ *
+ */
+export async function convertFile(name: string): Promise<void> {
+  const baseName = path.basename(name, ".ogg");
+  const fullName = path.join(crySrc, name);
+  const output = path.join(cryDest, `${baseName}.m4a`);
+  console.log("Converting", name, "...");
+  await run("ffmpeg", [
+    // Suppress output
+    "-v",
+    "error",
+
+    // Don't ask questions
+    // "-y",
+
+    // Don't overwrite files
+    "-n",
+
+    // Input file
+    "-i",
+    fullName,
+
+    // Output file
+    output,
+  ]);
 }
 
 export async function convertAudio(): Promise<void> {
-  for (const name of fs.readdirSync(CRY_SRC)) {
-    if (!name.endsWith(".ogg")) {
-      continue;
-    }
-    const baseName = path.basename(name, ".ogg");
-    const fullName = path.join(CRY_SRC, name);
-    const outputAac = path.join(CRY_DEST, `${baseName}.aac`);
-    const outputM4a = path.join(CRY_DEST, `${baseName}.m4a`);
-    console.log("Converting", name, "...");
-    await Promise.all([
-      convertTo(fullName, outputAac),
-      convertTo(fullName, outputM4a),
-    ]);
-  }
+  let names = await fs.readdir(crySrc);
+  names = names.filter((n) => n.endsWith(".ogg"));
+  await pMap(names, convertFile, { concurrency: availableParallelism() });
 }

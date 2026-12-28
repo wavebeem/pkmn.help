@@ -286,7 +286,7 @@
       "es": "Rojo",
       "it": "Rossa",
       "en": "Red",
-      "zh-Hans": "紅",
+      "zh-Hans": "红",
       "ja": "赤"
     },
     "blue": {
@@ -297,7 +297,7 @@
       "es": "Azul",
       "it": "Blu",
       "en": "Blue",
-      "zh-Hans": "藍",
+      "zh-Hans": "蓝",
       "ja": "青"
     },
     "yellow": {
@@ -357,7 +357,7 @@
       "es": "Plata",
       "it": "Argento",
       "en": "Silver",
-      "zh-Hans": "銀",
+      "zh-Hans": "银",
       "ja": "銀"
     },
     "crystal": {
@@ -379,7 +379,7 @@
       "es": "Rubí",
       "it": "Rubino",
       "en": "Ruby",
-      "zh-Hans": "紅寶石",
+      "zh-Hans": "红宝石",
       "ja": "ルビー"
     },
     "sapphire": {
@@ -390,7 +390,7 @@
       "es": "Zafiro",
       "it": "Zaffiro",
       "en": "Sapphire",
-      "zh-Hans": "藍寶石",
+      "zh-Hans": "蓝宝石",
       "ja": "サファイア"
     },
     "emerald": {
@@ -401,7 +401,7 @@
       "es": "Esmeralda",
       "it": "Smeraldo",
       "en": "Emerald",
-      "zh-Hans": "綠寶石",
+      "zh-Hans": "绿宝石",
       "ja": "エメラルド"
     },
     "firered": {
@@ -412,7 +412,7 @@
       "es": "Rojo Fuego",
       "it": "Rosso Fuoco",
       "en": "FireRed",
-      "zh-Hans": "火紅",
+      "zh-Hans": "火红",
       "ja": "ファイアレッド"
     },
     "leafgreen": {
@@ -423,7 +423,7 @@
       "es": "Verde Hoja",
       "it": "Verde Foglia",
       "en": "LeafGreen",
-      "zh-Hans": "葉綠",
+      "zh-Hans": "叶绿",
       "ja": "リーフグリーン"
     },
     "diamond": {
@@ -478,7 +478,7 @@
       "es": "Plata SoulSilver",
       "it": "Argento SoulSilver",
       "en": "SoulSilver",
-      "zh-Hans": "魂銀",
+      "zh-Hans": "魂银",
       "ja": "ソウルシルバー"
     },
     "black": {
@@ -7109,15 +7109,25 @@
       "sharpedo",
       "camerupt",
       "torkoal",
+      "grumpig",
+      "flygon",
       "altaria",
+      "zangoose",
+      "seviper",
       "milotic",
       "castform",
+      "kecleon",
       "banette",
       "chimecho",
       "absol",
       "glalie",
       "salamence",
       "metagross",
+      "regirock",
+      "regice",
+      "registeel",
+      "latias",
+      "latios",
       "torterra",
       "infernape",
       "empoleon",
@@ -7139,9 +7149,12 @@
       "glaceon",
       "gliscor",
       "mamoswine",
+      "porygon-z",
       "gallade",
       "froslass",
       "rotom",
+      "heatran",
+      "regigigas",
       "serperior",
       "emboar",
       "samurott",
@@ -7167,10 +7180,14 @@
       "eelektross",
       "chandelure",
       "beartic",
+      "cryogonal",
       "stunfisk",
       "golurk",
       "hydreigon",
       "volcarona",
+      "cobalion",
+      "terrakion",
+      "virizion",
       "chesnaught",
       "delphox",
       "greninja",
@@ -7243,6 +7260,8 @@
       "indeedee",
       "morpeko",
       "dragapult",
+      "regieleki",
+      "regidrago",
       "wyrdeer",
       "kleavor",
       "basculegion",
@@ -7260,6 +7279,7 @@
       "ceruledge",
       "bellibolt",
       "mabosstiff",
+      "grafaiai",
       "scovillain",
       "espathra",
       "tinkaton",
@@ -7267,6 +7287,9 @@
       "orthworm",
       "glimmora",
       "houndstone",
+      "flamigo",
+      "dondozo",
+      "tatsugiri",
       "annihilape",
       "farigiraf",
       "kingambit",

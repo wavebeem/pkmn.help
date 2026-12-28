@@ -1,8 +1,8 @@
 import { clsx } from "clsx";
-import { useState, useCallback, ReactNode } from "react";
-import { Gender, getPngSrc, getWebpSrcSet } from "../misc/getImage";
-import styles from "./MonsterImage.module.css";
+import { ReactNode, useCallback, useState } from "react";
 import { customProperties } from "../misc/customProperties";
+import { Gender, getWebpSrc, getWebpSrcSet } from "../misc/getImage";
+import styles from "./MonsterImage.module.css";
 
 type State = "loaded" | "loading" | "errored";
 
@@ -53,7 +53,7 @@ export function MonsterImage({
         />
         <img
           loading="lazy"
-          src={getPngSrc({ id: pokemonID, shiny, gender })}
+          src={getWebpSrc({ id: pokemonID, shiny, gender })}
           role="presentation"
           alt=""
           data-shiny={shiny && state === "loaded"}

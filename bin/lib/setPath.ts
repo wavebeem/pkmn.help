@@ -7,7 +7,7 @@
 export function setPath(
   object: Record<string, any>,
   keys: string[],
-  value: any
+  value: unknown,
 ): void {
   switch (keys.length) {
     case 0:

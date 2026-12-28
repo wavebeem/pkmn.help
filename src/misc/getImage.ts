@@ -40,7 +40,7 @@ export function getWebpSrcSet({
   return `${webp256} 1x, ${webp512} 2x`;
 }
 
-export function getPngSrc({
+export function getWebpSrc({
   id,
   shiny,
   gender,
@@ -49,5 +49,5 @@ export function getPngSrc({
   shiny: boolean;
   gender: Gender;
 }): string {
-  return getImage({ id, shiny, size: 256, gender, fileType: "png" });
+  return getImage({ id, shiny, size: 256, gender, fileType: "webp" });
 }

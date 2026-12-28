@@ -1,4 +1,4 @@
-import fs from "fs";
+import fs from "node:fs";
 import Papa from "papaparse";
 import { saveJSON } from "./util.js";
 import { setPath } from "./lib/setPath.js";

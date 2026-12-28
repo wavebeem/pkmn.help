@@ -1,13 +1,9 @@
 /* eslint-disable no-console */
-import path from "path";
-import { MainClient, consoleLogger } from "pokenode-ts";
+import path from "node:path";
 import { saveJSON, simplifyTranslations } from "../util.js";
+import { pokeapi } from "./pokeapi.js";
 
-const api = new MainClient({
-  baseURL: process.env.API,
-  logger: consoleLogger,
-});
-const DEST = "data";
+const dest = "data";
 
 const generationsToVersionGroups: Record<string, string[]> = {};
 const versionGroupsToVersions: Record<string, string[]> = {};
@@ -17,10 +13,10 @@ const generationNames: Record<string, Record<string, string>> = {};
 const monstersInVersionGroup: Record<string, string[]> = {};
 const generations: string[] = [];
 
-// DLC version groups whose Pokédex is already folded into the base game's
-// (see the merge below), so they shouldn't also be listed as their own
-// separately selectable Pokédex. Colosseum and XD have no Pokédex data in
-// PokeAPI at all, so they're skipped too.
+// DLC version groups whose Pokédex is already folded into the base game's (see
+// the merge below), so they shouldn't also be listed as their own separately
+// selectable Pokédex. Colosseum and XD have no Pokédex data in PokeAPI at all,
+// so they're skipped too.
 const skipVersionGroups = new Set([
   "the-isle-of-armor",
   "the-crown-tundra",
@@ -32,7 +28,7 @@ const skipVersionGroups = new Set([
 ]);
 
 async function fetchNationalNumbers(): Promise<Map<string, number>> {
-  const dex = await api.game.getPokedexByName("national");
+  const dex = await pokeapi.game.getPokedexByName("national");
   const numbers = new Map<string, number>();
   for (const mon of dex.pokemon_entries) {
     numbers.set(mon.pokemon_species.name, mon.entry_number);
@@ -44,7 +40,7 @@ export async function scrapeVersions(): Promise<void> {
   const nationalNumbers = await fetchNationalNumbers();
   const limit = Number(process.env.LIMIT || "Infinity");
   let genCount = 0;
-  for await (const gen of api.game.paginate("listGenerations", {
+  for await (const gen of pokeapi.game.paginate("listGenerations", {
     resolve: true,
   })) {
     if (genCount++ >= limit) {
@@ -53,18 +49,18 @@ export async function scrapeVersions(): Promise<void> {
     generationNames[gen.name] = simplifyTranslations(gen.names);
     generations.push(gen.name);
     for (const vgRef of gen.version_groups) {
-      const vg = await api.resolve(vgRef);
+      const vg = await pokeapi.resolve(vgRef);
       if (skipVersionGroups.has(vg.name)) {
         continue;
       }
       versionGroupsToGenerations[vg.name] = gen.name;
 
-      // Union every Pokédex a version group has (base game + DLC, or a
-      // single game's sub-regional Pokédexes), numbered by National Dex
-      // number instead of each one's own regional numbering.
+      // Union every Pokédex a version group has (base game + DLC, or a single
+      // game's sub-regional Pokédexes), numbered by National Dex number instead
+      // of each one's own regional numbering.
       const species = new Set<string>();
       for (const dexRef of vg.pokedexes) {
-        const dex = await api.resolve(dexRef);
+        const dex = await pokeapi.resolve(dexRef);
         for (const mon of dex.pokemon_entries) {
           species.add(mon.pokemon_species.name);
         }
@@ -85,7 +81,7 @@ export async function scrapeVersions(): Promise<void> {
       generationsToVersionGroups[gen.name].push(vg.name);
 
       for (const vRef of vg.versions) {
-        const v = await api.resolve(vRef);
+        const v = await pokeapi.resolve(vRef);
         versionGroupsToVersions[vg.name] ||= [];
         versionGroupsToVersions[vg.name].push(v.name);
         versionNames[v.name] = simplifyTranslations(v.names);
@@ -101,7 +97,7 @@ export async function scrapeVersions(): Promise<void> {
     versionNames,
     monstersInVersionGroup,
   };
-  saveJSON(path.resolve(DEST, "versions.json"), output, {
+  saveJSON(path.resolve(dest, "versions.json"), output, {
     indent: 2,
   });
 }
