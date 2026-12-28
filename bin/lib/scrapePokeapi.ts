@@ -1,12 +1,8 @@
 /* eslint-disable no-console */
-import path from "path";
-import { MainClient, consoleLogger } from "pokenode-ts";
+import path from "node:path";
 import { saveJSON, simplifyTranslations, toObject } from "../util.js";
+import { pokeapi } from "./pokeapi.js";
 
-const api = new MainClient({
-  baseURL: process.env.API,
-  logger: consoleLogger,
-});
 const DEST = "data";
 
 export interface PokemonSimple {
@@ -37,15 +33,18 @@ export async function scrapePokeapi(): Promise<void> {
   const limit = Number(process.env.LIMIT || "Infinity");
   const pokemonSimpleList: PokemonSimple[] = [];
   let speciesCount = 0;
-  for await (const speciesDetail of api.pokemon.paginate("listPokemonSpecies", {
-    resolve: true,
-  })) {
+  for await (const speciesDetail of pokeapi.pokemon.paginate(
+    "listPokemonSpecies",
+    {
+      resolve: true,
+    },
+  )) {
     if (speciesCount++ >= limit) {
       break;
     }
     const speciesNames = simplifyTranslations(speciesDetail.names);
     for (const variety of speciesDetail.varieties) {
-      const detail = await api.resolve(variety.pokemon);
+      const detail = await pokeapi.resolve(variety.pokemon);
       const stats = toObject({
         data: detail.stats,
         key: (item) => item.stat.name,
@@ -53,7 +52,7 @@ export async function scrapePokeapi(): Promise<void> {
       });
       let formNames = {};
       if (detail.forms.length > 0) {
-        const form = await api.resolve(detail.forms[0]);
+        const form = await pokeapi.resolve(detail.forms[0]);
         formNames = simplifyTranslations(form.form_names);
       }
       const home = detail.sprites.other?.home;

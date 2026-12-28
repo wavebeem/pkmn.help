@@ -1,4 +1,4 @@
-import fs from "fs";
+import fs from "node:fs";
 import Papa from "papaparse";
 import { readJSON } from "./util.js";
 

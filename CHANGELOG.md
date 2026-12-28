@@ -2,6 +2,17 @@
 
 A list of user-facing changes to PKMN.help, from newest to oldest.
 
+## 2026-12-28
+
+- Updated the Pokédex entries
+
+- Removed PNG images from Pokédex ([WebP support](https://caniuse.com/webp) is
+  ancient now)
+
+- Removed `.aac` cries ([M4A support](https://caniuse.com/aac) covers AAC codec
+  in every browser, and even
+  [Ogg container support](https://caniuse.com/ogg-vorbis) is universal now)
+
 ## 2026-12-26
 
 - Fixed a bug where the Pokédex would reset back to page 1, scrolled to the top,

@@ -95,7 +95,6 @@ export function Monster({ pokemon, setQuery }: MonsterProps): ReactNode {
             >
               <source src={`/cry/${pokemon.id}.ogg`} type="audio/ogg" />
               <source src={`/cry/${pokemon.id}.m4a`} type="audio/mp4" />
-              <source src={`/cry/${pokemon.id}.aac`} type="audio/aac" />
             </audio>
             <IconButton
               title={t("pokedex.cry.text")}

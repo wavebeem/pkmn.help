@@ -1,13 +1,13 @@
 /* eslint-disable no-console */
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import { readJSON, saveJSON } from "../util.js";
 import { PokemonSimple } from "./scrapePokeapi.js";
 
-const SRC = "data/pokemon.json";
-const CRY_DEST = "public/cry";
-const IMG_DEST = "pokedex-img";
-const DATA_DEST = "public/data-pkmn.json";
+const src = "data/pokemon.json";
+const cryDest = "public/cry";
+const imgDest = "pokedex-img";
+const dataDest = "public/data-pkmn.json";
 
 async function fetchBytes(url: string): Promise<Uint8Array> {
   const resp = await fetch(url);
@@ -19,16 +19,16 @@ async function fetchBytes(url: string): Promise<Uint8Array> {
 }
 
 export async function downloadMedia(): Promise<void> {
-  const list = readJSON(SRC);
+  const list = readJSON(src);
   for (const item of list) {
     await downloadSprites(item);
     await downloadCry(item);
   }
-  saveJSON(DATA_DEST, list);
+  saveJSON(dataDest, list);
 }
 
 async function downloadCry(item: PokemonSimple): Promise<void> {
-  const cryFilename = path.resolve(CRY_DEST, `${item.id}.ogg`);
+  const cryFilename = path.resolve(cryDest, `${item.id}.ogg`);
   if (item.cryURL && !fs.existsSync(cryFilename)) {
     console.log("Cry", item.id);
     const cry = await fetchBytes(item.cryURL);
@@ -47,7 +47,7 @@ async function downloadSprites(item: PokemonSimple): Promise<void> {
     ["shinyFemale", `${item.id}-shiny-female.png`],
   ] as const);
   for (const [type, filename] of map.entries()) {
-    const imgFilename = path.resolve(IMG_DEST, filename);
+    const imgFilename = path.resolve(imgDest, filename);
     if (item.images[type] && !fs.existsSync(imgFilename)) {
       console.log(type, item.id);
       const img = await fetchBytes(item.images[type]);

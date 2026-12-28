@@ -1,4 +1,4 @@
-import fs from "fs";
+import fs from "node:fs";
 import { isLang } from "../src/misc/detectLanguage.js";
 
 export function saveJSON(
